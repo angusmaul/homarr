@@ -23,6 +23,8 @@ type ProxyReader = {
   getDefaultLocaleAsync: () => Promise<string>;
 };
 
+const proxyPoolConnectionLimit = 2;
+
 const createProxyReader = (database: unknown, schema: ProxySchema): ProxyReader => {
   const queryDatabase = database as ProxyDatabase;
 
@@ -84,11 +86,18 @@ const createProxyReaderAsync = async (): Promise<ProxyReader> => {
             database: dbEnv.NAME,
             user: dbEnv.USER,
             password: dbEnv.PASSWORD,
-            maxIdle: 0,
+            connectionLimit: proxyPoolConnectionLimit,
+            maxIdle: 1,
             idleTimeout: 60_000,
             enableKeepAlive: true,
           })
-        : mysql.createPool({ uri: dbEnv.URL, maxIdle: 0, idleTimeout: 60_000, enableKeepAlive: true });
+        : mysql.createPool({
+            uri: dbEnv.URL,
+            connectionLimit: proxyPoolConnectionLimit,
+            maxIdle: 1,
+            idleTimeout: 60_000,
+            enableKeepAlive: true,
+          });
       const database = drizzle(connection, { schema: proxySchema, mode: "default" });
       return createProxyReader(database, proxySchema);
     }
@@ -105,11 +114,16 @@ const createProxyReaderAsync = async (): Promise<ProxyReader> => {
             database: dbEnv.NAME,
             user: dbEnv.USER,
             password: dbEnv.PASSWORD,
-            max: 0,
+            max: proxyPoolConnectionLimit,
             idleTimeoutMillis: 60_000,
             allowExitOnIdle: false,
           })
-        : new Pool({ connectionString: dbEnv.URL, max: 0, idleTimeoutMillis: 60_000, allowExitOnIdle: false });
+        : new Pool({
+            connectionString: dbEnv.URL,
+            max: proxyPoolConnectionLimit,
+            idleTimeoutMillis: 60_000,
+            allowExitOnIdle: false,
+          });
       const database = drizzle({ client: connection, schema: proxySchema });
       return createProxyReader(database, proxySchema);
     }

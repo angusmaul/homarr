@@ -2,6 +2,7 @@ import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from "nod
 import { spawn } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { join, resolve } from "node:path";
+import type { Browser } from "@playwright/test";
 
 import {
   compileDuration,
@@ -492,9 +493,11 @@ const runHmrIteration = async (iteration: number): Promise<HmrMeasurement> => {
 };
 
 const measureBrowser = async (targetUrl: string, options: { measureBoard: boolean }): Promise<BrowserMeasurement> => {
+  let browser: Browser | undefined;
+
   try {
     const { chromium } = await import("@playwright/test");
-    const browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({
       storageState: process.env.DEV_BENCHMARK_STORAGE_STATE,
     });
@@ -593,7 +596,6 @@ const measureBrowser = async (targetUrl: string, options: { measureBoard: boolea
       };
     });
     const finalUrl = page.url();
-    await browser.close();
 
     const trpcPaths = trpcRequests.map(({ url: requestUrl }) => normalizeTrpcPath(requestUrl));
     const idleMs =
@@ -644,6 +646,8 @@ const measureBrowser = async (targetUrl: string, options: { measureBoard: boolea
       trpcIdleMs: null,
       error: describeError(error),
     };
+  } finally {
+    await browser?.close().catch(() => undefined);
   }
 };
 
