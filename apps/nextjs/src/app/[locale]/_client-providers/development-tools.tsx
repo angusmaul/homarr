@@ -95,7 +95,12 @@ const HomarrDevtoolsPanel = () => {
         <p style={{ marginBlock: "4px 0", opacity: 0.7 }}>Live application state for this browser tab.</p>
       </header>
       <div
-        style={{ display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))", marginBottom: 20 }}
+        style={{
+          display: "grid",
+          gap: 8,
+          gridTemplateColumns: "repeat(auto-fit, minmax(100px, 1fr))",
+          marginBottom: 20,
+        }}
       >
         <Metric label="Queries" value={queryDiagnostics.total} />
         <Metric label="Active" value={queryDiagnostics.active} />
