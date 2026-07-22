@@ -105,6 +105,8 @@ jobs:
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || 'HEAD~1' }}
       TURBO_SCM_HEAD: ${{ github.sha }}
       TURBO_PLATFORM: linux/amd64
+      # Ten concurrent TypeScript processes can exhaust the GitHub-hosted runner.
+      TURBO_CONCURRENCY: 4
     steps:
       - uses: actions/checkout@v7
         if: "!env.ACT"
