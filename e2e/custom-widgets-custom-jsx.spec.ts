@@ -46,7 +46,9 @@ describe("Custom JSX custom widgets", () => {
       await page.getByLabel("Username").fill(adminCredentials.username);
       await page.locator("#password").fill(adminCredentials.password);
       await page.locator("css=button[type='submit']").click();
-      await page.waitForURL(baseUrl, { timeout: 15_000 });
+      await page.waitForURL((url) => url.origin === baseUrl && !url.pathname.startsWith("/auth/login"), {
+        timeout: 15_000,
+      });
 
       await page.goto(`${baseUrl}/manage/custom-widgets/new`);
       await page.waitForURL("**/manage/custom-widgets/new", { timeout: 15_000 });

@@ -194,6 +194,7 @@ jobs:
       contents: read
       issues: write
       packages: write
+      pull-requests: write
     outputs:
       image_ref: ${{ steps.preview.outputs.image_ref }}
       digest: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}
@@ -203,7 +204,7 @@ jobs:
         if: "!env.ACT"
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+          ref: ${{ github.event.pull_request.head.sha || inputs.ref || '' }}
 
       - name: Validate manual inputs
         if: github.event_name == 'workflow_dispatch'
@@ -359,7 +360,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR for preview pull
-        if: ${{ !env.ACT && needs.preview-image.result == 'success' }}
+        if: ${{ !env.ACT && needs.preview-image.outputs.digest != '' }}
         uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
@@ -367,7 +368,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull exact preview image
-        if: ${{ !env.ACT && needs.preview-image.result == 'success' }}
+        if: ${{ !env.ACT && needs.preview-image.outputs.digest != '' }}
         env:
           IMAGE_REF: ${{ needs.preview-image.outputs.image_ref }}
           IMAGE_DIGEST: ${{ needs.preview-image.outputs.digest }}
@@ -376,7 +377,7 @@ jobs:
           docker tag "${IMAGE_REF}@${IMAGE_DIGEST}" homarr-e2e
 
       - name: Build container locally for E2E
-        if: ${{ !env.ACT && needs.preview-image.result != 'success' }}
+        if: ${{ !env.ACT && needs.preview-image.outputs.digest == '' }}
         uses: docker/build-push-action@v7
         with:
           context: .
