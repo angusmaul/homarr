@@ -2,7 +2,7 @@ import type { RestEndpointMethodTypes } from "@octokit/plugin-rest-endpoint-meth
 import { Octokit } from "octokit";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { getAvailableUpdatesAsync } from "../update-checker";
+import { getAvailableUpdatesAsync, updateCheckerRequestHandler } from "../update-checker";
 
 const mockEnv = vi.hoisted(() => ({
   NO_EXTERNAL_CONNECTION: false,
@@ -29,7 +29,20 @@ vi.mock("octokit", () => {
 
 describe("getAvailableUpdatesAsync", () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     mockEnv.NO_EXTERNAL_CONNECTION = false;
+    updateCheckerRequestHandler.invalidateCache();
+  });
+
+  test("should cache the fallback when GitHub is unavailable", async () => {
+    const listReleasesSpy = vi.spyOn(new Octokit().rest.repos, "listReleases");
+    listReleasesSpy.mockRejectedValue(new Error("API rate limit exceeded"));
+    const handler = updateCheckerRequestHandler.handler({});
+
+    await expect(handler.getDataAsync()).resolves.toMatchObject({ data: { availableUpdates: [] } });
+    await expect(handler.getDataAsync()).resolves.toMatchObject({ data: { availableUpdates: [] } });
+
+    expect(listReleasesSpy).toHaveBeenCalledTimes(1);
   });
 
   test("should return available non pre-release updates", async () => {

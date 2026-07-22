@@ -27,7 +27,9 @@ export const UserButtonClient = ({ avatar, isAdmin, isDockerEnabled }: UserButto
 
   const { data: availableUpdates } = clientApi.updateChecker.getAvailableUpdates.useQuery(undefined, {
     enabled: canCheckForUpdates,
-    staleTime: 30 * 60 * 1_000,
+    refetchOnWindowFocus: false,
+    retry: false,
+    staleTime: 60 * 60 * 1_000,
   });
 
   return (
