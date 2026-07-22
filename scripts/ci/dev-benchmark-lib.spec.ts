@@ -5,6 +5,7 @@ import {
   countDuplicateTrpcPaths,
   describeError,
   normalizeTrpcPath,
+  parseCookiePair,
   parseDuration,
   processTerminationTarget,
   requestTiming,
@@ -18,6 +19,11 @@ describe("development benchmark measurements", () => {
   it("parses Next duration units without truncating seconds", () => {
     expect(parseDuration("1.2", "s")).toBe(1200);
     expect(parseDuration("197", "ms")).toBe(197);
+  });
+
+  it("preserves cookie values containing equals signs", () => {
+    expect(parseCookiePair("session=header.payload=signature==")).toEqual(["session", "header.payload=signature=="]);
+    expect(parseCookiePair("invalid-cookie")).toBeNull();
   });
 
   it("extracts request, proxy, and application timings for the requested route", () => {

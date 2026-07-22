@@ -325,10 +325,14 @@ jobs:
             }
 
       - name: Show preview image result
+        env:
+          IMAGE_REF: ${{ steps.preview.outputs.image_ref }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}
         run: |
-          echo "Preview image: ${{ steps.preview.outputs.image_ref }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Source: ${{ steps.source.outputs.sha }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Digest: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview image: ${IMAGE_REF}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: ${SOURCE_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Digest: ${IMAGE_DIGEST}" >> "$GITHUB_STEP_SUMMARY"
 
   container:
     name: Container and E2E

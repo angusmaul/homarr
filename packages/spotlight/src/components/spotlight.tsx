@@ -11,6 +11,7 @@ import { hotkeys } from "@homarr/definitions";
 import type { TranslationObject } from "@homarr/translation";
 import { useI18n } from "@homarr/translation/client";
 
+import { consumePendingMediaRequestSearch } from "../open";
 import type { OpenMediaRequestSearchOptions } from "../open";
 import type { inferSearchInteractionOptions } from "../lib/interaction";
 import type { SearchMode } from "../lib/mode";
@@ -84,8 +85,7 @@ const SpotlightWithActiveMode = ({ modeState, queryState, activeMode }: Spotligh
   }, [setQuery]);
 
   useEffect(() => {
-    const handleMediaRequestSearch = (event: Event) => {
-      const { integrationIds, query } = (event as CustomEvent<OpenMediaRequestSearchOptions>).detail ?? {};
+    const applyMediaRequestSearch = ({ integrationIds, query }: OpenMediaRequestSearchOptions) => {
       setMediaRequestSearchScope({ integrationIds });
       setMode("media");
       clearChildrenStack();
@@ -94,7 +94,15 @@ const SpotlightWithActiveMode = ({ modeState, queryState, activeMode }: Spotligh
       setTimeout(() => selectAction(0, spotlightStore));
     };
 
+    const handleMediaRequestSearch = (event: Event) => {
+      consumePendingMediaRequestSearch();
+      applyMediaRequestSearch((event as CustomEvent<OpenMediaRequestSearchOptions>).detail ?? {});
+    };
+
     window.addEventListener(mediaRequestSearchEvent, handleMediaRequestSearch);
+    const pendingSearch = consumePendingMediaRequestSearch();
+    if (pendingSearch) applyMediaRequestSearch(pendingSearch);
+
     return () => {
       window.removeEventListener(mediaRequestSearchEvent, handleMediaRequestSearch);
     };

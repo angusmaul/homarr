@@ -8,6 +8,7 @@ import {
   countDuplicateTrpcPaths,
   describeError,
   normalizeTrpcPath,
+  parseCookiePair,
   parseDuration,
   processTerminationTarget,
   requestTiming,
@@ -200,12 +201,13 @@ const fetchRoute = async (targetUrl: string, serverOutput: () => string): Promis
           .split(";")
           .map((entry) => entry.trim())
           .filter(Boolean)
-          .map((entry) => entry.split("=", 2) as [string, string]),
+          .map(parseCookiePair)
+          .filter((entry): entry is [string, string] => entry !== null),
       );
       for (const setCookie of setCookies) {
         const [entry] = setCookie.split(";", 1);
-        const [name, value] = entry?.split("=", 2) ?? [];
-        if (name && value !== undefined) cookies.set(name, value);
+        const cookiePair = entry ? parseCookiePair(entry) : null;
+        if (cookiePair) cookies.set(...cookiePair);
       }
       cookie = [...cookies].map(([name, value]) => `${name}=${value}`).join("; ");
     }

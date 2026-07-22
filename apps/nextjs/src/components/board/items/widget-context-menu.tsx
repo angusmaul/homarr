@@ -2,6 +2,7 @@
 
 import type { MutableRefObject, ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { Menu } from "@mantine/core";
 
 import { useSession } from "@homarr/auth/client";
 import { useSettings } from "@homarr/settings";
@@ -23,5 +24,10 @@ export const WidgetContextMenu = (props: WidgetContextMenuProps) => {
   const settings = useSettings();
   if (!session || !settings.enableRightClickOnWidgets) return <>{props.children}</>;
 
-  return <LazyWidgetContextMenuContent {...props} />;
+  return (
+    <Menu shadow="md" width={300} closeOnItemClick={false} position="right-start" offset={4}>
+      <Menu.ContextMenu>{props.children}</Menu.ContextMenu>
+      <LazyWidgetContextMenuContent item={props.item} widgetStateRef={props.widgetStateRef} />
+    </Menu>
+  );
 };

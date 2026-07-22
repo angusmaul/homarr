@@ -34,6 +34,12 @@ export const describeError = (error: unknown): string => {
   return cause === undefined ? error.message : `${error.message}; cause: ${describeError(cause)}`;
 };
 
+export const parseCookiePair = (entry: string): [string, string] | null => {
+  const separatorIndex = entry.indexOf("=");
+  if (separatorIndex <= 0) return null;
+  return [entry.slice(0, separatorIndex), entry.slice(separatorIndex + 1)];
+};
+
 export const parseDuration = (value: string, unit: string | undefined) =>
   Math.round(Number(value) * (unit?.toLowerCase() === "s" ? 1_000 : 1));
 
