@@ -16,7 +16,6 @@ const typescriptMode = process.env.BENCHMARK_TYPESCRIPT_MODE ?? "ts7";
 const nextVersion = process.env.BENCHMARK_NEXT_VERSION ?? "workspace";
 const typescriptPreviewVersion = process.env.BENCHMARK_TYPESCRIPT_VERSION ?? "7.0.2";
 const typescriptCompatibilityVersion = process.env.BENCHMARK_TYPESCRIPT_COMPATIBILITY_VERSION ?? "6.0.2";
-const typescriptCheckers = process.env.BENCHMARK_TYPESCRIPT_CHECKERS;
 const useTypeScriptCli = process.env.BENCHMARK_NEXT_USE_TYPESCRIPT_CLI !== "false";
 const outputDir = resolve(process.env.BENCHMARK_OUTPUT_DIR ?? join(root, "benchmark-results"));
 const rootPackage = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
@@ -183,7 +182,6 @@ const writeResults = async (error?: unknown) => {
       useTypeScriptCli,
       filesystemCache: process.env.NEXT_BUILD_FS_CACHE === "true",
       distDir: nextDistDir,
-      buildCpus: process.env.BENCHMARK_NEXT_BUILD_CPUS ?? null,
       prerenderSourceMaps: process.env.BENCHMARK_NEXT_PRERENDER_SOURCE_MAPS ?? null,
     },
     docker: {
@@ -441,7 +439,6 @@ async function runTypecheckDiagnostics() {
           "--extendedDiagnostics",
           "--pretty",
           "false",
-          ...(typescriptCheckers ? ["--checkers", typescriptCheckers] : []),
         ],
         { captureOutput: true },
       );
@@ -492,7 +489,6 @@ async function runNext({ clean = true, profile = true }: { clean?: boolean; prof
     HOMARR_VERSION: rootPackage.version,
     HOMARR_USE_TYPESCRIPT_CLI: useTypeScriptCli ? "true" : "false",
     HOMARR_NEXT_DIST_DIR: nextDistDir,
-    HOMARR_NEXT_BUILD_CPUS: process.env.BENCHMARK_NEXT_BUILD_CPUS,
     HOMARR_NEXT_PRERENDER_SOURCE_MAPS: process.env.BENCHMARK_NEXT_PRERENDER_SOURCE_MAPS,
   };
   const build = nextCommand(modeFlag ? [modeFlag] : [], "build");

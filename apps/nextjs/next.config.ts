@@ -6,7 +6,6 @@ import "@homarr/core/infrastructure/logs/env";
 import "@homarr/docker/env";
 
 import type { NextConfig } from "next";
-import { availableParallelism } from "node:os";
 import createNextIntlPlugin from "next-intl/plugin";
 
 // Package path does not work... so we need to use relative path
@@ -19,23 +18,7 @@ const useTypeScriptCli = process.env.HOMARR_USE_TYPESCRIPT_CLI !== "false";
 const transpileWorkspacePackages = process.env.HOMARR_TRANSPILE_WORKSPACE_PACKAGES !== "false";
 const optimizePackageImports = process.env.HOMARR_OPTIMIZE_PACKAGE_IMPORTS !== "false";
 const benchmarkDistDir = process.env.HOMARR_NEXT_DIST_DIR;
-const configuredBuildCpus = Number(process.env.HOMARR_NEXT_BUILD_CPUS);
-const buildCpus =
-  Number.isInteger(configuredBuildCpus) && configuredBuildCpus > 0
-    ? configuredBuildCpus
-    : Math.max(1, Math.min(4, availableParallelism() - 1));
 const prerenderSourceMaps = process.env.HOMARR_NEXT_PRERENDER_SOURCE_MAPS;
-const turbopackMemoryEviction = (() => {
-  const value = process.env.HOMARR_TURBOPACK_MEMORY_EVICTION;
-  if (value === "full" || value === "auto") return value;
-  if (value === "false") return false;
-  return undefined;
-})();
-const turbopackPluginRuntimeStrategy = (() => {
-  const value = process.env.HOMARR_TURBOPACK_PLUGIN_RUNTIME_STRATEGY;
-  if (value === "workerThreads" || value === "childProcesses") return value;
-  return process.env.NODE_ENV === "development" ? "workerThreads" : undefined;
-})();
 
 // Next 16.3 preview adds this option for the TypeScript 7 native compiler. Keep
 // it enabled for the TypeScript 7 toolchain. The environment switch remains
@@ -53,10 +36,6 @@ const experimental: HomarrExperimentalConfig = {
   serverComponentsHmrCache: process.env.HOMARR_SERVER_COMPONENTS_HMR_CACHE !== "false",
   turbopackFileSystemCacheForDev: process.env.HOMARR_TURBOPACK_FS_CACHE !== "false",
   turbopackFileSystemCacheForBuild: process.env.NEXT_BUILD_FS_CACHE === "true",
-  webpackMemoryOptimizations: true,
-  cpus: buildCpus,
-  ...(turbopackMemoryEviction === undefined ? {} : { turbopackMemoryEviction }),
-  ...(turbopackPluginRuntimeStrategy === undefined ? {} : { turbopackPluginRuntimeStrategy }),
   ...(useTypeScriptCli ? { useTypeScriptCli: true } : {}),
 };
 
