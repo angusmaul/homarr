@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import type { RestEndpointMethodTypes } from "@octokit/plugin-rest-endpoint-methods";
 import { Octokit } from "octokit";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -38,15 +40,38 @@ describe("getAvailableUpdatesAsync", () => {
     vi.restoreAllMocks();
   });
 
-  test("should cache the fallback when GitHub is unavailable", async () => {
+  test("should not cache an initial provider failure", async () => {
     const listReleasesSpy = vi.spyOn(new Octokit().rest.repos, "listReleases");
     listReleasesSpy.mockRejectedValue(new Error("API rate limit exceeded"));
     const handler = updateCheckerRequestHandler.handler({});
 
-    await expect(handler.getDataAsync()).resolves.toMatchObject({ data: { availableUpdates: [] } });
-    await expect(handler.getDataAsync()).resolves.toMatchObject({ data: { availableUpdates: [] } });
+    await expect(handler.getDataAsync()).rejects.toThrow("API rate limit exceeded");
+    await expect(handler.getDataAsync()).rejects.toThrow("API rate limit exceeded");
 
-    expect(listReleasesSpy).toHaveBeenCalledTimes(1);
+    expect(listReleasesSpy).toHaveBeenCalledTimes(2);
+  });
+
+  test("should serve stale updates without extending their cache lifetime", async () => {
+    const nowSpy = vi.spyOn(Date, "now").mockReturnValue(1_000);
+    const listReleasesSpy = vi.spyOn(new Octokit().rest.repos, "listReleases");
+    listReleasesSpy
+      .mockResolvedValueOnce({
+        data: fakeReleases(["v99.0.0", false]),
+        status: 200,
+        headers: {},
+        url: "",
+      })
+      .mockRejectedValue(new Error("API rate limit exceeded"));
+    const handler = updateCheckerRequestHandler.handler({});
+
+    const fresh = await handler.getDataAsync();
+    nowSpy.mockReturnValue(60 * 60 * 1_000 + 1_001);
+    const firstStaleFallback = await handler.getDataAsync();
+    const secondStaleFallback = await handler.getDataAsync();
+
+    expect(firstStaleFallback).toEqual(fresh);
+    expect(secondStaleFallback).toEqual(fresh);
+    expect(listReleasesSpy).toHaveBeenCalledTimes(3);
   });
 
   test("should return available non pre-release updates", async () => {

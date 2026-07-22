@@ -36,8 +36,9 @@ const DevelopmentTools =
   process.env.NODE_ENV === "development"
     ? dynamic(() => import("./development-tools").then(({ DevelopmentTools: Tools }) => Tools), { ssr: false })
     : () => null;
-const PersistedQueryContent = dynamic(() =>
-  import("./persisted-query-content").then(({ PersistedQueryContent: Content }) => Content),
+const PersistedQueryContent = dynamic(
+  () => import("./persisted-query-content").then(({ PersistedQueryContent: Content }) => Content),
+  { ssr: false },
 );
 
 const getWebSocketProtocol = () => {

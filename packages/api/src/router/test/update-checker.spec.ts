@@ -17,10 +17,6 @@ vi.mock("@homarr/request-handler/update-checker", () => ({
   },
 }));
 
-vi.mock("@homarr/core/infrastructure/logs", () => ({
-  createLogger: () => ({ error: vi.fn() }),
-}));
-
 const adminSession = {
   user: {
     id: "admin",

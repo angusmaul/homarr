@@ -2,6 +2,7 @@
 
 import { Suspense, use } from "react";
 import { Avatar, Text, Tooltip } from "@mantine/core";
+import { ErrorBoundary } from "react-error-boundary";
 
 import { useEditMode } from "@homarr/boards/edit-mode";
 import { getIconUrl } from "@homarr/definitions";
@@ -22,9 +23,11 @@ export const WidgetHoverOverlay = ({ item, integrations }: WidgetHoverOverlayPro
   if (!isEditMode) return null;
 
   return (
-    <Suspense fallback={null}>
-      <WidgetHoverOverlayContent item={item} integrations={integrations} />
-    </Suspense>
+    <ErrorBoundary fallback={null} resetKeys={[item.kind]}>
+      <Suspense fallback={null}>
+        <WidgetHoverOverlayContent item={item} integrations={integrations} />
+      </Suspense>
+    </ErrorBoundary>
   );
 };
 

@@ -149,8 +149,12 @@ export const useLazyModalAction = <TModal extends ModalDefinition>(loadModal: ()
 
   return {
     openModal: async (innerProps: inferInnerProps<TModal>, options: OpenModalOptions | void) => {
-      const modal = await loadModal();
-      context.openModalInner({ modal, innerProps, options: options ?? {} });
+      try {
+        const modal = await loadModal();
+        context.openModalInner({ modal, innerProps, options: options ?? {} });
+      } catch (error) {
+        console.error("Failed to load modal", error);
+      }
     },
   };
 };

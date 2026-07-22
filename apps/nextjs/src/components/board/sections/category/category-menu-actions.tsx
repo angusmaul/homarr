@@ -108,7 +108,8 @@ export const useCategoryMenuActions = (category: CategorySection) => {
           item.kind === "app" &&
           item.layouts.find((layout) => layout.layoutId === currentLayoutId)?.sectionId === category.id,
       )
-      .map((item) => item.options.appId as string);
+      .map((item) => item.options.appId)
+      .filter((appId): appId is string => typeof appId === "string");
 
     const apps = await fetchApi.app.byIds.query(appIds);
     const appsWithUrls = apps.filter((app) => app.href && app.href.length > 0);

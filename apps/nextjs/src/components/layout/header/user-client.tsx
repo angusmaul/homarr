@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { UnstyledButton } from "@mantine/core";
 
 import { clientApi } from "@homarr/api/client";
+import { useSession } from "@homarr/auth/client";
 
 import { UserAvatarMenu } from "~/components/user-avatar-menu";
 import { UpdateIndicator } from "./update";
@@ -17,13 +18,19 @@ interface UserButtonClientProps {
 
 export const UserButtonClient = ({ avatar, isAdmin, isDockerEnabled }: UserButtonClientProps) => {
   const [canCheckForUpdates, setCanCheckForUpdates] = useState(false);
+  const session = useSession();
+  const isCurrentSessionAdmin =
+    isAdmin && session.status === "authenticated" && session.data.user.permissions.includes("admin");
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!isCurrentSessionAdmin) {
+      setCanCheckForUpdates(false);
+      return;
+    }
 
     const timeout = window.setTimeout(() => setCanCheckForUpdates(true), 2_000);
     return () => window.clearTimeout(timeout);
-  }, [isAdmin]);
+  }, [isCurrentSessionAdmin]);
 
   const { data: availableUpdates } = clientApi.updateChecker.getAvailableUpdates.useQuery(undefined, {
     enabled: canCheckForUpdates,
@@ -31,11 +38,12 @@ export const UserButtonClient = ({ avatar, isAdmin, isDockerEnabled }: UserButto
     retry: false,
     staleTime: 60 * 60 * 1_000,
   });
+  const visibleUpdates = isCurrentSessionAdmin ? availableUpdates : undefined;
 
   return (
-    <UserAvatarMenu availableUpdates={availableUpdates} isDockerEnabled={isDockerEnabled}>
+    <UserAvatarMenu availableUpdates={visibleUpdates} isDockerEnabled={isDockerEnabled}>
       <UnstyledButton>
-        <UpdateIndicator availableUpdates={availableUpdates} disabled={!isAdmin}>
+        <UpdateIndicator availableUpdates={visibleUpdates} disabled={!isCurrentSessionAdmin}>
           {avatar}
         </UpdateIndicator>
       </UnstyledButton>

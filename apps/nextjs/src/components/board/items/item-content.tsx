@@ -66,7 +66,17 @@ export const BoardItemContent = ({ item }: BoardItemContentProps) => {
             }}
             p={0}
           >
-            <InnerContent item={item} width={width} height={height} widgetStateRef={widgetStateRef} />
+            <ErrorBoundary
+              resetKeys={[item.kind]}
+              fallbackRender={({ resetErrorBoundary, error }) => (
+                <>
+                  <BoardItemMenu offset={4} item={item} resetErrorBoundary={resetErrorBoundary} />
+                  <WidgetError error={error} resetErrorBoundary={resetErrorBoundary} />
+                </>
+              )}
+            >
+              <InnerContent item={item} width={width} height={height} widgetStateRef={widgetStateRef} />
+            </ErrorBoundary>
           </Card>
         </WidgetContextMenu>
       </Suspense>
@@ -128,7 +138,7 @@ const InnerContent = ({ item, ...dimensions }: InnerContentProps) => {
           fallbackRender={({ resetErrorBoundary, error }) => (
             <>
               <BoardItemMenu offset={4} item={newItem} resetErrorBoundary={resetErrorBoundary} />
-              <WidgetError kind={item.kind} error={error} resetErrorBoundary={resetErrorBoundary} />
+              <WidgetError definition={definition} error={error} resetErrorBoundary={resetErrorBoundary} />
             </>
           )}
         >

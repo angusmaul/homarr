@@ -30,6 +30,7 @@ development and hosts both the TanStack Query inspector and Homarr-specific diag
 | `HOMARR_EMBEDDED_SERVICES`                 | Start the task runner and WebSocket server inside Next.js. Use `pnpm dev:full` when needed.               | `false` in development         |
 | `NEXT_PUBLIC_HOMARR_TRPC_LOGGING`          | Log every browser-side tRPC request.                                                                      | `false`                        |
 | `NEXT_PUBLIC_HOMARR_DEVTOOLS`              | Load the unified TanStack Devtools shell. Set to `false` to disable it.                                   | `true` in development          |
+| `NEXT_PUBLIC_HOMARR_DEV_PERF`              | Expose deterministic performance marks used by the development benchmark.                                 | `false`                        |
 | `NEXT_PUBLIC_HOMARR_PERSIST_WIDGET_CACHE`  | Persist widget query results through the server.                                                          | `false` in development         |
 | `HOMARR_DEV_STRICT_MODE`                   | Disable React Strict Mode for an isolated development benchmark. Keep enabled for normal development.     | `true`                         |
 | `HOMARR_SERVER_COMPONENTS_HMR_CACHE`       | Toggle Next.js Server Components HMR cache for A/B testing.                                               | `true`                         |
@@ -53,10 +54,12 @@ and records the compiler and Next versions separately from compile duration.
 
 ## Build performance
 
-| Environment Variable     | Description                                                                                                              | Default           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------------- |
-| `HOMARR_NEXT_BUILD_CPUS` | Override the bounded number of Next.js build workers. Increase only after measuring wall time and peak memory.           | Up to `4`         |
-| `NEXT_BUILD_FS_CACHE`    | Enable Turbopack's experimental production-build filesystem cache. `pnpm build` enables it for incremental local builds. | `false` otherwise |
+| Environment Variable                  | Description                                                                                                              | Default           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| `HOMARR_NEXT_BUILD_CPUS`              | Override the bounded number of Next.js build workers. Increase only after measuring wall time and peak memory.           | Up to `4`         |
+| `HOMARR_TRANSPILE_WORKSPACE_PACKAGES` | Toggle transpilation of Homarr workspace packages for controlled build benchmarks.                                       | `true`            |
+| `HOMARR_OPTIMIZE_PACKAGE_IMPORTS`     | Toggle optimized imports for Mantine and Tabler packages for controlled build benchmarks.                                | `true`            |
+| `NEXT_BUILD_FS_CACHE`                 | Enable Turbopack's experimental production-build filesystem cache. `pnpm build` enables it for incremental local builds. | `false` otherwise |
 
 Run `pnpm ci:benchmark` to record phase durations and aggregate process-tree peak RSS. Use `pnpm build:cold` when a
 clean comparison is required. The production filesystem cache is not uploaded by default: it can make a same-checkout

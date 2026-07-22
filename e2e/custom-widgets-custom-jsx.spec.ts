@@ -42,15 +42,10 @@ describe("Custom JSX custom widgets", () => {
     const page = await context.newPage();
 
     try {
-      await page.goto(`${baseUrl}/auth/login`);
+      await page.goto(`${baseUrl}/auth/login?callbackUrl=${encodeURIComponent("/manage/custom-widgets/new")}`);
       await page.getByLabel("Username").fill(adminCredentials.username);
       await page.locator("#password").fill(adminCredentials.password);
       await page.locator("css=button[type='submit']").click();
-      await page.waitForURL((url) => url.origin === baseUrl && !url.pathname.startsWith("/auth/login"), {
-        timeout: 15_000,
-      });
-
-      await page.goto(`${baseUrl}/manage/custom-widgets/new`);
       await page.waitForURL("**/manage/custom-widgets/new", { timeout: 15_000 });
       await page.getByRole("textbox", { name: "Name" }).fill("E2E Custom JSX");
       await page.getByRole("textbox", { name: "URL", exact: true }).fill(`${mockApi.url}/status`);

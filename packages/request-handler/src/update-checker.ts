@@ -10,22 +10,21 @@ import { createRequestHandler } from "./lib/request-handler";
 import packageJson from "../../../package.json";
 
 const logger = createLogger({ module: "updateCheckerRequestHandler" });
-let lastAvailableUpdates: Update[] = [];
 
 export const updateCheckerRequestHandler = createRequestHandler({
   async requestAsync(_) {
     try {
       const availableUpdates = await getAvailableUpdatesAsync(packageJson.version);
-      lastAvailableUpdates = availableUpdates;
       return { availableUpdates };
     } catch (error) {
-      logger.warn("Failed to fetch available updates; using the last known result", {
+      logger.warn("Failed to fetch available updates", {
         error: error instanceof Error ? error.message : String(error),
       });
-      return { availableUpdates: lastAvailableUpdates };
+      throw error;
     }
   },
   cacheTtlMs: 60 * 60 * 1000,
+  fallbackToStaleOnError: true,
 });
 
 interface Update {
