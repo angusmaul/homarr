@@ -11,6 +11,7 @@
     "./client": "./src/client.ts",
     "./board-server": "./src/board-server.ts",
     "./query-cache": "./src/query-cache.ts",
+    "./onboarding-server": "./src/onboarding-server.ts",
     "./server": "./src/server.ts",
     "./server-query-client": "./src/server-query-client.ts",
     "./update-checker": "./src/update-checker.ts",

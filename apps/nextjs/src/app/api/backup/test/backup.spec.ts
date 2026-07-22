@@ -11,6 +11,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { DB_CASING } from "@homarr/core/infrastructure/db/constants";
 
+import { findMigrationsFolder } from "../shared";
+
 const ALGORITHM = "aes-256-cbc";
 const MIGRATIONS_FOLDER = "./packages/db/migrations/sqlite";
 
@@ -52,6 +54,12 @@ describe("SQLite backup", () => {
 
   afterEach(() => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it("finds migrations when Next.js runs from the app workspace", () => {
+    const appWorkspace = path.resolve("apps/nextjs");
+
+    expect(findMigrationsFolder(appWorkspace)).toBe(path.resolve("packages/db/migrations/sqlite"));
   });
 
   describe("export ZIP structure", () => {

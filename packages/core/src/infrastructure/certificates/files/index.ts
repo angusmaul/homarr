@@ -1,4 +1,4 @@
-import { X509Certificate } from "node:crypto";
+import crypto from "node:crypto";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -52,7 +52,7 @@ export const removeCustomRootCertificateAsync = async (fileName: string) => {
 
   await fs.rm(fullPath);
   try {
-    return new X509Certificate(content);
+    return new crypto.X509Certificate(content);
   } catch {
     return null;
   }

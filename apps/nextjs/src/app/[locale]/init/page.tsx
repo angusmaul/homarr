@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { Box, Center, Stack, Text, Title } from "@mantine/core";
 
-import { api } from "@homarr/api/server";
+import { getCurrentOnboardingStepAsync } from "@homarr/api/onboarding-server";
 import type { MaybePromise } from "@homarr/common/types";
 import type { OnboardingStep } from "@homarr/definitions";
 import { getScopedI18n } from "@homarr/translation/server";
@@ -31,7 +31,7 @@ const stepComponents: Record<OnboardingStep, null | (() => MaybePromise<JSX.Elem
 
 export default async function InitPage() {
   const t = await getScopedI18n("init.step");
-  const currentStep = await api.onboard.currentStep();
+  const currentStep = await getCurrentOnboardingStepAsync();
 
   const CurrentComponent = stepComponents[currentStep.current];
 

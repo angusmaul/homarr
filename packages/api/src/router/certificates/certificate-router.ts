@@ -1,4 +1,4 @@
-import { X509Certificate } from "node:crypto";
+import crypto from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { zfd } from "zod-form-data";
 import { z } from "zod/v4";
@@ -28,9 +28,9 @@ export const certificateRouter = createTRPCRouter({
       const content = await input.file.text();
 
       // Validate the certificate
-      let x509Certificate: X509Certificate;
+      let x509Certificate: InstanceType<typeof crypto.X509Certificate>;
       try {
-        x509Certificate = new X509Certificate(content);
+        x509Certificate = new crypto.X509Certificate(content);
         logger.info("Adding trusted certificate", {
           subject: x509Certificate.subject,
           issuer: x509Certificate.issuer,
@@ -54,9 +54,9 @@ export const certificateRouter = createTRPCRouter({
     .input(z.object({ hostname: z.string(), certificate: z.string() }))
     .mutation(async ({ ctx, input }) => {
       // Validate the certificate
-      let x509Certificate: X509Certificate;
+      let x509Certificate: InstanceType<typeof crypto.X509Certificate>;
       try {
-        x509Certificate = new X509Certificate(input.certificate);
+        x509Certificate = new crypto.X509Certificate(input.certificate);
         logger.info("Adding trusted hostname", {
           subject: x509Certificate.subject,
           issuer: x509Certificate.issuer,
