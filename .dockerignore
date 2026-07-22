@@ -10,6 +10,8 @@ README.md
 **/.pnpm-store
 coverage
 **/coverage
+benchmark-results
+**/.next-benchmark*
 **/.docusaurus
 **/build
 .git

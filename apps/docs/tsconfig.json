@@ -14,17 +14,11 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
     "paths": {
       "@site/*": ["./*"]
-    },
+    }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.jsx",
-    "**/*.js",
-    "**/*.tsx",
-    "**/*.md",
-    "**/*.mdx",
-  ],
-  "exclude": ["node_modules"],
+  "include": ["**/*.ts", "**/*.jsx", "**/*.js", "**/*.tsx", "**/*.md", "**/*.mdx"],
+  "exclude": ["node_modules", "build", ".docusaurus"]
 }

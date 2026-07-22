@@ -12,6 +12,7 @@ coverage
 
 # next.js
 .next/
+.next-benchmark*/
 out/
 next-env.d.ts
 

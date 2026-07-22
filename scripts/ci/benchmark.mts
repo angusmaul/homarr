@@ -2,22 +2,40 @@ import { createWriteStream } from "node:fs";
 import { copyFile, cp, lstat, mkdir, readFile, readdir, rm, stat, symlink, unlink, writeFile } from "node:fs/promises";
 import { execFileSync, spawn } from "node:child_process";
 import { performance } from "node:perf_hooks";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+
+import { createProcessTreeMemorySampler } from "./process-memory.mts";
+import type { ProcessTreeMemory } from "./process-memory.mts";
 
 const root = process.cwd();
+const appDir = join(root, "apps", "nextjs");
 const argv = new Set(process.argv.slice(2));
 const mode =
   process.env.BENCHMARK_MODE ?? process.argv.find((value) => value.startsWith("--mode="))?.split("=")[1] ?? "all";
 const typescriptMode = process.env.BENCHMARK_TYPESCRIPT_MODE ?? "ts7";
 const nextVersion = process.env.BENCHMARK_NEXT_VERSION ?? "workspace";
 const typescriptPreviewVersion = process.env.BENCHMARK_TYPESCRIPT_VERSION ?? "7.0.2";
+const typescriptCompatibilityVersion = process.env.BENCHMARK_TYPESCRIPT_COMPATIBILITY_VERSION ?? "6.0.2";
+const typescriptCheckers = process.env.BENCHMARK_TYPESCRIPT_CHECKERS;
 const useTypeScriptCli = process.env.BENCHMARK_NEXT_USE_TYPESCRIPT_CLI !== "false";
 const outputDir = resolve(process.env.BENCHMARK_OUTPUT_DIR ?? join(root, "benchmark-results"));
+const rootPackage = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as {
+  packageManager?: string;
+  version: string;
+};
+const nextDistDir = process.env.BENCHMARK_NEXT_DIST_DIR ?? ".next";
+const nextOutputDir = resolve(appDir, nextDistDir);
+const nextOutputRelative = relative(appDir, nextOutputDir);
+if (!nextOutputRelative || nextOutputRelative.startsWith("..") || isAbsolute(nextOutputRelative)) {
+  throw new Error(`BENCHMARK_NEXT_DIST_DIR must stay inside ${appDir}`);
+}
 const readWorkspaceNextVersion = async () => {
   try {
-    return (JSON.parse(await readFile(join(root, "node_modules", "next", "package.json"), "utf8")) as {
-      version?: string;
-    }).version;
+    return (
+      JSON.parse(await readFile(join(root, "node_modules", "next", "package.json"), "utf8")) as {
+        version?: string;
+      }
+    ).version;
   } catch {
     return undefined;
   }
@@ -62,6 +80,13 @@ const cacheStatus = (output: string) => {
   const bypasses = (output.match(/cache bypass/gi) ?? []).length;
   if (hits === 0 && misses === 0 && bypasses === 0) return "unknown";
   return `${hits} hit, ${misses} miss, ${bypasses} bypass`;
+};
+
+const controlledChangeTarget = () => {
+  if (process.env.BENCHMARK_SYNTHETIC_CHANGES === "false") return null;
+  if (mode === "app-change") return join(root, "apps", "nextjs", "src", "constants.ts");
+  if (mode === "dependency-change") return join(root, "packages", "common", "src", "index.ts");
+  return null;
 };
 
 const readJson = async (path: string) => {
@@ -138,7 +163,7 @@ const writeResults = async (error?: unknown) => {
   const dockerBuildMetadata = await readJson(join(outputDir, "docker-metadata.json"));
   const dockerRepeatMetadata = await readJson(join(outputDir, "docker-metadata-repeat.json"));
   const result = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     status: error ? "failed" : "passed",
     error: error instanceof Error ? error.message : error ? String(error) : undefined,
     mode,
@@ -157,6 +182,9 @@ const writeResults = async (error?: unknown) => {
       requestedVersion: nextVersion,
       useTypeScriptCli,
       filesystemCache: process.env.NEXT_BUILD_FS_CACHE === "true",
+      distDir: nextDistDir,
+      buildCpus: process.env.BENCHMARK_NEXT_BUILD_CPUS ?? null,
+      prerenderSourceMaps: process.env.BENCHMARK_NEXT_PRERENDER_SOURCE_MAPS ?? null,
     },
     docker: {
       cache: process.env.BENCHMARK_DOCKER_CACHE ?? "local",
@@ -165,10 +193,11 @@ const writeResults = async (error?: unknown) => {
     },
     versions: {
       node: process.version,
-      pnpm: commandVersion("pnpm", ["--version"]),
-      turbo: commandVersion("pnpm", ["exec", "turbo", "--version"]),
-      next:
-        useWorkspaceNext ? commandVersion("pnpm", ["exec", "next", "--version"]) : `Next.js ${nextVersion}`,
+      pnpm: rootPackage.packageManager?.replace(/^pnpm@/, "") ?? "unavailable",
+      turbo: commandVersion(join(root, "node_modules", ".bin", "turbo"), ["--version"]),
+      next: useWorkspaceNext
+        ? commandVersion(join(root, "node_modules", ".bin", "next"), ["--version"])
+        : `Next.js ${nextVersion}`,
       typescript: commandVersion(join(root, "node_modules", ".bin", "tsc"), ["--version"]),
       docker: commandVersion("docker", ["version", "--format", "{{.Server.Version}}"]),
     },
@@ -227,6 +256,8 @@ async function runPhase(
   const timeoutMs = Number(process.env.BENCHMARK_PHASE_TIMEOUT_MS ?? 1_800_000);
   let stdout = "";
   let stderr = "";
+  let memory: ProcessTreeMemory | null = null;
+  let memorySampler: ReturnType<typeof createProcessTreeMemorySampler> | null = null;
 
   const exitCode = await new Promise<number>((resolveExit, reject) => {
     const child = spawn(command, args, {
@@ -234,6 +265,12 @@ async function runPhase(
       env: { ...process.env, ...options.env },
       stdio: ["ignore", "pipe", "pipe"],
     });
+    if (child.pid !== undefined) {
+      memorySampler = createProcessTreeMemorySampler(
+        child.pid,
+        Number(process.env.BENCHMARK_MEMORY_SAMPLE_INTERVAL_MS ?? 100),
+      );
+    }
     let timedOut = false;
     const timeout =
       timeoutMs > 0
@@ -266,6 +303,8 @@ async function runPhase(
       if (timeout) clearTimeout(timeout);
       resolveExit(timedOut ? 124 : (code ?? 1));
     });
+  }).finally(async () => {
+    memory = (await memorySampler?.stop()) ?? null;
   });
   await new Promise<void>((resolveClose) => log.end(resolveClose));
 
@@ -276,6 +315,7 @@ async function runPhase(
     startedAt,
     durationMs,
     exitCode,
+    memory,
     cacheStatus: cacheStatus(`${stdout}\n${stderr}`),
     log: relative(root, logPath),
   });
@@ -304,7 +344,7 @@ async function cleanBuildOutputs() {
 async function copyProfiles() {
   const destinations = [
     [join(root, ".next", "cpu-profiles"), join(outputDir, "next-cpu-profiles-root")],
-    [join(root, "apps", "nextjs", ".next", "cpu-profiles"), join(outputDir, "next-cpu-profiles")],
+    [join(nextOutputDir, "cpu-profiles"), join(outputDir, "next-cpu-profiles")],
   ];
   for (const [source, destination] of destinations) {
     try {
@@ -328,29 +368,43 @@ async function copyProfiles() {
 async function runTurbo() {
   const affected = mode === "app-change" || mode === "dependency-change";
   const affectedArgs = affected ? ["--affected"] : [];
-  const dryOutput = await runPhase("turbo-dry", "pnpm", ["turbo", "run", "build", ...affectedArgs, "--dry=json"], {
-    captureOutput: true,
-  });
-  await writeFile(join(outputDir, "turbo-dry.json"), dryOutput);
+  const changeTarget = controlledChangeTarget();
+  const original = changeTarget ? await readFile(changeTarget, "utf8") : null;
 
-  const profilePath = join(outputDir, "turbo-profile.json");
-  await runPhase("turbo-build", "pnpm", [
-    "turbo",
-    "run",
-    "build",
-    ...affectedArgs,
-    "--summarize",
-    `--profile=${profilePath}`,
-    "--output-logs=errors-only",
-  ]);
-  await runPhase("turbo-repeat", "pnpm", [
-    "turbo",
-    "run",
-    "build",
-    ...affectedArgs,
-    "--summarize",
-    "--output-logs=errors-only",
-  ]);
+  try {
+    if (changeTarget && original !== null) {
+      await writeFile(changeTarget, `${original}\n// Controlled ${mode} benchmark input.\n`);
+    }
+
+    const dryOutput = await runPhase(
+      "turbo-dry",
+      join(root, "node_modules", ".bin", "turbo"),
+      ["run", "build", "build:migrations", ...affectedArgs, "--dry=json"],
+      { captureOutput: true },
+    );
+    await writeFile(join(outputDir, "turbo-dry.json"), dryOutput);
+
+    const profilePath = join(outputDir, "turbo-profile.json");
+    await runPhase("turbo-build", join(root, "node_modules", ".bin", "turbo"), [
+      "run",
+      "build",
+      "build:migrations",
+      ...affectedArgs,
+      "--summarize",
+      `--profile=${profilePath}`,
+      "--output-logs=errors-only",
+    ]);
+    await runPhase("turbo-repeat", join(root, "node_modules", ".bin", "turbo"), [
+      "run",
+      "build",
+      "build:migrations",
+      ...affectedArgs,
+      "--summarize",
+      "--output-logs=errors-only",
+    ]);
+  } finally {
+    if (changeTarget && original !== null) await writeFile(changeTarget, original);
+  }
 }
 
 async function runTypecheckDiagnostics() {
@@ -364,15 +418,18 @@ async function runTypecheckDiagnostics() {
   for (const cache of ["cold", "warm"] as const) {
     for (const project of projects) {
       const projectPath = resolve(root, project);
-      if (!projectPath.startsWith(`${root}/`))
+      const projectRelative = relative(root, projectPath);
+      if (!projectRelative || projectRelative.startsWith("..") || isAbsolute(projectRelative))
         throw new Error(`Typecheck project must be inside the repository: ${project}`);
       if (cache === "cold") {
         await rm(join(projectPath, "node_modules", ".cache", "tsbuildinfo.json"), { force: true });
       }
 
-      const compilerCommand = typescriptMode === "ts7" ? "pnpm" : join(root, "node_modules", ".bin", "tsc");
+      const compilerCommand = typescriptMode === "ts7" ? join(root, "node_modules", ".bin", "tsc") : "pnpm";
       const compilerArgs =
-        typescriptMode === "ts7" ? ["dlx", "--package", `typescript@${typescriptPreviewVersion}`, "tsc"] : [];
+        typescriptMode === "ts7"
+          ? []
+          : ["dlx", "--package", `@typescript/typescript6@${typescriptCompatibilityVersion}`, "tsc"];
       const output = await runPhase(
         `typecheck-${cache}-${project.replaceAll("/", "-")}`,
         compilerCommand,
@@ -384,6 +441,7 @@ async function runTypecheckDiagnostics() {
           "--extendedDiagnostics",
           "--pretty",
           "false",
+          ...(typescriptCheckers ? ["--checkers", typescriptCheckers] : []),
         ],
         { captureOutput: true },
       );
@@ -393,18 +451,23 @@ async function runTypecheckDiagnostics() {
 }
 
 async function runNext({ clean = true, profile = true }: { clean?: boolean; profile?: boolean } = {}) {
-  if (clean) await rm(join(root, "apps", "nextjs", ".next"), { force: true, recursive: true });
+  if (clean) await rm(nextOutputDir, { force: true, recursive: true });
   const nextMode = process.env.BENCHMARK_NEXT_MODE ?? "default";
   const modeFlag = nextMode === "webpack" || nextMode === "turbopack" ? `--${nextMode}` : null;
   const nextCommand = (args: string[], kind: "build" | "exec") =>
     useWorkspaceNext
       ? {
-          command: "pnpm",
-          args:
-            kind === "build"
-              ? ["--filter", "@homarr/nextjs", "build", ...(args.length > 0 ? ["--", ...args] : [])]
-              : ["--filter", "@homarr/nextjs", "exec", "next", ...args],
-          cwd: root,
+          command: join(root, "node_modules", ".bin", "dotenv"),
+          args: [
+            "-e",
+            "../../.env",
+            "--",
+            process.execPath,
+            join(root, "node_modules", "next", "dist", "bin", "next"),
+            ...(kind === "build" ? ["build"] : []),
+            ...args,
+          ],
+          cwd: appDir,
         }
       : {
           command: join(root, "node_modules", ".bin", "dotenv"),
@@ -423,18 +486,43 @@ async function runNext({ clean = true, profile = true }: { clean?: boolean; prof
             ...(kind === "build" ? ["build"] : []),
             ...args,
           ],
-          cwd: join(root, "apps", "nextjs"),
+          cwd: appDir,
         };
+  const nextEnv = {
+    HOMARR_VERSION: rootPackage.version,
+    HOMARR_USE_TYPESCRIPT_CLI: useTypeScriptCli ? "true" : "false",
+    HOMARR_NEXT_DIST_DIR: nextDistDir,
+    HOMARR_NEXT_BUILD_CPUS: process.env.BENCHMARK_NEXT_BUILD_CPUS,
+    HOMARR_NEXT_PRERENDER_SOURCE_MAPS: process.env.BENCHMARK_NEXT_PRERENDER_SOURCE_MAPS,
+  };
   const build = nextCommand(modeFlag ? [modeFlag] : [], "build");
   await runPhase("next-build", build.command, build.args, {
     cwd: build.cwd,
-    env: { HOMARR_USE_TYPESCRIPT_CLI: useTypeScriptCli ? "true" : "false" },
+    env: nextEnv,
   });
+  const runRepeat =
+    process.env.BENCHMARK_NEXT_REPEAT === "true" ||
+    process.env.NEXT_BUILD_FS_CACHE === "true" ||
+    mode === "app-change" ||
+    mode === "dependency-change";
+  if (runRepeat) {
+    const changeTarget = controlledChangeTarget();
+    const original = changeTarget ? await readFile(changeTarget, "utf8") : null;
+    try {
+      if (changeTarget && original !== null) {
+        await writeFile(changeTarget, `${original}\n// Controlled ${mode} benchmark input.\n`);
+      }
+      const phase = changeTarget ? `next-${mode}` : "next-repeat";
+      await runPhase(phase, build.command, build.args, { cwd: build.cwd, env: nextEnv });
+    } finally {
+      if (changeTarget && original !== null) await writeFile(changeTarget, original);
+    }
+  }
 
   if (profile && process.env.BENCHMARK_SKIP_ANALYZE !== "true") {
     const analyze = nextCommand(["experimental-analyze", "--output"], "exec");
     await runPhase("next-analyze", analyze.command, analyze.args, { cwd: analyze.cwd });
-    const analyzeSource = join(root, "apps", "nextjs", ".next", "diagnostics", "analyze");
+    const analyzeSource = join(nextOutputDir, "diagnostics", "analyze");
     const analyzeDestination = join(outputDir, "next-analysis");
     if (await stat(analyzeSource).catch(() => null)) {
       await cp(analyzeSource, analyzeDestination, { recursive: true });
@@ -442,14 +530,14 @@ async function runNext({ clean = true, profile = true }: { clean?: boolean; prof
   }
 
   if (profile) {
-    await rm(join(root, "apps", "nextjs", ".next"), { force: true, recursive: true });
+    await rm(nextOutputDir, { force: true, recursive: true });
     const profiled = nextCommand(
       [...(modeFlag ? [modeFlag] : []), "--debug", "--profile", "--experimental-cpu-prof"],
       "build",
     );
     await runPhase("next-profile", profiled.command, profiled.args, {
       cwd: profiled.cwd,
-      env: { HOMARR_USE_TYPESCRIPT_CLI: useTypeScriptCli ? "true" : "false" },
+      env: nextEnv,
     });
     await copyProfiles();
   }
@@ -571,7 +659,8 @@ try {
   if (mode === "typecheck" || mode === "all") await runTypecheckDiagnostics();
   await prepareNextTypeScript7();
   const profileNext = process.env.BENCHMARK_NEXT_PROFILE !== "false";
-  if (mode === "next" || mode === "all" || mode === "cold") await runNext({ profile: profileNext });
+  if (mode === "next" || mode === "all" || mode === "cold" || mode === "app-change" || mode === "dependency-change")
+    await runNext({ profile: profileNext });
   if (mode === "warm") await runNext({ clean: false, profile: false });
   if (mode === "docker" || mode === "cold" || mode === "all") await runDocker();
   if (mode === "all") await runE2E();
@@ -590,12 +679,14 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     "",
     `Mode: \`${mode}\``,
     "",
-    "| Phase | Duration | Cache | Result |",
-    "| --- | ---: | --- | --- |",
+    "| Phase | Duration | Peak RSS | Cache | Result |",
+    "| --- | ---: | ---: | --- | --- |",
     ...phases.map((phase) => {
       const duration = `${(Number(phase.durationMs) / 1000).toFixed(2)}s`;
+      const memory = phase.memory as ProcessTreeMemory | null | undefined;
+      const peakRss = memory ? `${(memory.peakRssKb / 1024).toFixed(0)} MB` : "n/a";
       const result = Number(phase.exitCode) === 0 ? "passed" : "failed";
-      return `| ${phase.name} | ${duration} | ${phase.cacheStatus} | ${result} |`;
+      return `| ${phase.name} | ${duration} | ${peakRss} | ${phase.cacheStatus} | ${result} |`;
     }),
     "",
     `Raw results: \`${relative(root, outputDir)}\``,

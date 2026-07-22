@@ -17,6 +17,8 @@ import {
   validateHmrMeasurement,
   validateRouteMeasurement,
 } from "./dev-benchmark-lib.mts";
+import { createProcessTreeMemorySampler } from "./process-memory.mts";
+import type { ProcessTreeMemory } from "./process-memory.mts";
 
 type RouteMeasurement = {
   status: number;
@@ -71,6 +73,7 @@ type ScenarioMeasurement = {
   warmRoute?: RouteMeasurement;
   browser?: BrowserMeasurement;
   diagnostics: string[];
+  memory: ProcessTreeMemory | null;
   serverLogPath: string;
 };
 
@@ -83,7 +86,12 @@ type HmrMeasurement = {
 
 const root = resolve(import.meta.dirname, "../..");
 const appDir = join(root, "apps", "nextjs");
-const devOutputDir = join(appDir, ".next", "dev");
+const benchmarkDistDir = process.env.DEV_BENCHMARK_DIST_DIR ?? ".next-benchmark";
+const nextOutputDir = resolve(appDir, benchmarkDistDir);
+if (!nextOutputDir.startsWith(`${appDir}/`)) {
+  throw new Error(`DEV_BENCHMARK_DIST_DIR must stay inside ${appDir}`);
+}
+const devOutputDir = join(nextOutputDir, "dev");
 const outputDir = resolve(process.env.DEV_BENCHMARK_OUTPUT_DIR ?? join(root, "benchmark-results", "dev"));
 const argv = new Set(process.argv.slice(2));
 const iterations = Math.max(1, Number(process.env.DEV_BENCHMARK_ITERATIONS ?? 7));
@@ -149,11 +157,11 @@ const collectFiles = async (directory: string, suffixes: string[], result: strin
 const copyDiagnostics = async (label: string) => {
   const artifactDir = join(outputDir, "artifacts", label);
   await mkdir(artifactDir, { recursive: true });
-  const paths = await collectFiles(join(appDir, ".next"), [".cpuprofile", "trace-turbopack"]);
+  const paths = await collectFiles(nextOutputDir, [".cpuprofile", "trace-turbopack"]);
   const copied: string[] = [];
 
   for (const source of paths) {
-    const destination = join(artifactDir, source.slice(join(appDir, ".next").length).replaceAll("/", "_"));
+    const destination = join(artifactDir, source.slice(nextOutputDir.length).replaceAll("/", "_"));
     try {
       const sourceStats = await stat(source);
       await cp(source, destination, { recursive: sourceStats.isDirectory() });
@@ -305,10 +313,17 @@ const startNextDev = async (options: { clean: boolean; profileLabel: string }) =
       HOMARR_SERVER_COMPONENTS_HMR_CACHE: process.env.DEV_BENCHMARK_SERVER_COMPONENTS_HMR_CACHE ?? "true",
       HOMARR_TURBOPACK_FS_CACHE: process.env.DEV_BENCHMARK_TURBOPACK_FS_CACHE ?? "true",
       HOMARR_USE_TYPESCRIPT_CLI: useTypeScriptCli ? "true" : "false",
+      HOMARR_NEXT_DIST_DIR: benchmarkDistDir,
+      HOMARR_TURBOPACK_MEMORY_EVICTION: process.env.DEV_BENCHMARK_TURBOPACK_MEMORY_EVICTION ?? "auto",
+      HOMARR_TURBOPACK_PLUGIN_RUNTIME_STRATEGY: process.env.DEV_BENCHMARK_TURBOPACK_PLUGIN_RUNTIME_STRATEGY,
       DEV_BENCHMARK_PROFILE_LABEL: options.profileLabel,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
+  const memorySampler =
+    server.pid === undefined
+      ? null
+      : createProcessTreeMemorySampler(server.pid, Number(process.env.DEV_BENCHMARK_MEMORY_SAMPLE_INTERVAL_MS ?? 100));
 
   const started = performance.now();
   let reportedReadyMs: number;
@@ -343,6 +358,7 @@ const startNextDev = async (options: { clean: boolean; profileLabel: string }) =
       });
     });
   } catch (error) {
+    await memorySampler?.stop();
     await stopNextDev(server);
     throw error;
   }
@@ -367,6 +383,7 @@ const startNextDev = async (options: { clean: boolean; profileLabel: string }) =
   return {
     server,
     getOutput: () => serverOutput,
+    memorySampler,
     startup: { reportedReadyMs, wallReadyMs: Math.round(performance.now() - started), readinessProbeMs },
   };
 };
@@ -469,6 +486,7 @@ const runHmrIteration = async (iteration: number): Promise<HmrMeasurement> => {
     };
   } finally {
     if (original !== undefined) await writeFile(hmrFile, original);
+    await next.memorySampler?.stop();
     await stopNextDev(next.server);
   }
 };
@@ -647,6 +665,7 @@ const runSyntheticIteration = async (
       coldRoute,
       warmRoute,
       diagnostics: await copyDiagnostics(`${cache}-${iteration}`),
+      memory: (await next.memorySampler?.snapshot()) ?? null,
       serverLogPath,
     } satisfies ScenarioMeasurement;
     results.push(measurement);
@@ -655,6 +674,7 @@ const runSyntheticIteration = async (
     return measurement;
   } finally {
     await writeFile(serverLogPath, next.getOutput());
+    await next.memorySampler?.stop();
     await stopNextDev(next.server);
   }
 };
@@ -680,10 +700,12 @@ const runBrowserIteration = async (iteration: number, warm: boolean) => {
       startup: next.startup,
       browser,
       diagnostics: await copyDiagnostics(`${cache}-${iteration}`),
+      memory: (await next.memorySampler?.snapshot()) ?? null,
       serverLogPath,
     } satisfies ScenarioMeasurement;
   } finally {
     await writeFile(serverLogPath, next.getOutput());
+    await next.memorySampler?.stop();
     await stopNextDev(next.server);
   }
 };
@@ -706,6 +728,8 @@ const summarizeScenario = (scenario: ScenarioMeasurement[]) => ({
   trpcRequests: summarize(scenario.map((measurement) => measurement.browser?.trpcRequestCount)),
   trpcDuplicates: summarize(scenario.map((measurement) => measurement.browser?.trpcDuplicateRequestCount)),
   trpcDuration: summarize(scenario.map((measurement) => measurement.browser?.trpcDurationMs)),
+  peakRssMb: summarize(scenario.map((measurement) => measurement.memory?.peakRssKb / 1024)),
+  peakProcessCount: summarize(scenario.map((measurement) => measurement.memory?.peakProcessCount)),
 });
 
 const synthetic: ScenarioMeasurement[] = [];
@@ -742,7 +766,7 @@ const scenarios = {
 };
 
 const result = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   status: failure === null ? "passed" : "failed",
   error: failure === null ? null : describeError(failure),
   startedAt,
@@ -766,7 +790,11 @@ const result = {
     readySettleMs,
     readinessUrl,
     browserColdUsesFreshServer: true,
+    distDir: benchmarkDistDir,
     embeddedServices: false,
+    memorySampleIntervalMs: Number(process.env.DEV_BENCHMARK_MEMORY_SAMPLE_INTERVAL_MS ?? 100),
+    turbopackMemoryEviction: process.env.DEV_BENCHMARK_TURBOPACK_MEMORY_EVICTION ?? "auto",
+    turbopackPluginRuntimeStrategy: process.env.DEV_BENCHMARK_TURBOPACK_PLUGIN_RUNTIME_STRATEGY ?? "workerThreads",
     useTypeScriptCli,
     storageStateUploaded: false,
   },
@@ -808,6 +836,8 @@ const table = {
     return median === null ? null : (median / 1_000_000).toFixed(2);
   })(),
   "duplicate tRPC requests median": summarize(browsers.map((m) => m.browser?.trpcDuplicateRequestCount)).medianMs,
+  "cold peak RSS median (MB)": result.summary.coldSyntheticRoute.peakRssMb.medianMs,
+  "restart peak RSS median (MB)": result.summary.restartWithFilesystemCache.peakRssMb.medianMs,
 };
 console.log("\nDev benchmark summary (median; JSON contains p95/stddev/outliers)");
 console.table(table);

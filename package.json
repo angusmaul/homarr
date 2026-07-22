@@ -3,7 +3,8 @@
   "version": "1.71.0",
   "private": true,
   "scripts": {
-    "build": "cross-env CI=true turbo build",
+    "build": "cross-env CI=true NEXT_BUILD_FS_CACHE=true turbo run build build:migrations",
+    "build:cold": "cross-env CI=true NEXT_BUILD_FS_CACHE=false turbo run build build:migrations --force",
     "ci:benchmark": "node --experimental-strip-types scripts/ci/benchmark.mts",
     "dev:benchmark": "node --experimental-strip-types scripts/ci/dev-benchmark.mts",
     "clean": "git clean -xdf node_modules",
@@ -38,7 +39,7 @@
     "test": "cross-env NODE_ENV=development CI=true vitest run --exclude e2e --coverage.enabled ",
     "test:e2e": "cross-env NODE_ENV=development CI=true vitest e2e",
     "test:ui": "cross-env NODE_ENV=development CI=true vitest --exclude e2e --ui --coverage.enabled",
-    "typecheck": "turbo typecheck",
+    "typecheck": "turbo typecheck --concurrency=4 -- --checkers 1",
     "with-env": "dotenv -e .env --"
   },
   "dependencies": {

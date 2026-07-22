@@ -16,7 +16,7 @@
     "./validationSchemas": "./validationSchemas.ts"
   },
   "scripts": {
-    "build": "pnpm run build:sqlite && pnpm run build:mysql && pnpm run build:postgresql",
+    "build:migrations": "pnpm run build:sqlite && pnpm run build:mysql && pnpm run build:postgresql",
     "build:mysql": "esbuild migrations/mysql/migrate.ts --bundle --platform=node --outfile=migrations/mysql/migrate.cjs",
     "build:postgresql": "esbuild migrations/postgresql/migrate.ts --bundle --platform=node --outfile=migrations/postgresql/migrate.cjs",
     "build:sqlite": "esbuild migrations/sqlite/migrate.ts --bundle --platform=node --outfile=migrations/sqlite/migrate.cjs",

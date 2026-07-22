@@ -11,6 +11,10 @@
       "dependsOn": ["^topo"],
       "inputs": ["package.json"]
     },
+    "typecheck-transit": {
+      "dependsOn": ["^typecheck-transit"],
+      "inputs": ["$TURBO_DEFAULT$"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "env": ["TURBO_PLATFORM"],
@@ -29,10 +33,61 @@
       ],
       "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts", ".output/**", ".vercel/output/**", "build/**"]
     },
+    "build-transit": {
+      "dependsOn": ["^build-transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/*.spec.ts",
+        "!**/__tests__/**",
+        "!**/*.md",
+        "!**/*.mdx",
+        "!**/README*",
+        "!**/CHANGELOG*",
+        "!**/LICENSE*",
+        "!**/*.stories.{ts,tsx}"
+      ]
+    },
+    "@homarr/nextjs#build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "TURBO_PLATFORM",
+        "HOMARR_OPTIMIZE_PACKAGE_IMPORTS",
+        "HOMARR_NEXT_PRERENDER_SOURCE_MAPS",
+        "HOMARR_TRANSPILE_WORKSPACE_PACKAGES",
+        "HOMARR_USE_TYPESCRIPT_CLI"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../.env",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/*.spec.ts",
+        "!**/__tests__/**",
+        "!**/*.md",
+        "!**/*.mdx",
+        "!**/README*",
+        "!**/CHANGELOG*",
+        "!**/LICENSE*",
+        "!**/*.stories.{ts,tsx}"
+      ],
+      "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]
+    },
     "@homarr/cli#build": {
+      "dependsOn": ["^build-transit"],
       "outputs": ["cli.cjs"]
     },
-    "@homarr/db#build": {
+    "@homarr/db#build:migrations": {
+      "dependsOn": ["^build-transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/*.spec.ts",
+        "!**/__tests__/**",
+        "!migrations/*/migrate.cjs"
+      ],
       "outputs": ["migrations/sqlite/migrate.cjs", "migrations/mysql/migrate.cjs", "migrations/postgresql/migrate.cjs"]
     },
     "@homarr/docs#build": {
@@ -52,7 +107,7 @@
       "inputs": ["$TURBO_DEFAULT$"]
     },
     "typecheck": {
-      "dependsOn": ["^topo"],
+      "dependsOn": ["^typecheck-transit"],
       "inputs": ["$TURBO_DEFAULT$"],
       "outputs": ["node_modules/.cache/tsbuildinfo.json"]
     },
