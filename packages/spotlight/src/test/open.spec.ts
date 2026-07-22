@@ -10,6 +10,7 @@ describe("media request Spotlight opening", () => {
   it("keeps the latest request until the lazy Spotlight consumes it", () => {
     const options = { integrationIds: ["integration-1"], query: "dune" };
 
+    openMediaRequestSearch({ query: "first" });
     openMediaRequestSearch(options);
 
     expect(consumePendingMediaRequestSearch()).toEqual(options);
