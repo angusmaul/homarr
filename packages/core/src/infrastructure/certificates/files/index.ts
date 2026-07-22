@@ -16,16 +16,16 @@ export const loadCustomRootCertificatesAsync = async () => {
     return [];
   }
 
-  if (!fsSync.existsSync(folder)) {
-    await fs.mkdir(folder, { recursive: true });
+  if (!fsSync.existsSync(/* turbopackIgnore: true */ folder)) {
+    await fs.mkdir(/* turbopackIgnore: true */ folder, { recursive: true });
   }
 
-  const dirContent = await fs.readdir(folder);
+  const dirContent = await fs.readdir(/* turbopackIgnore: true */ folder);
   return await Promise.all(
     dirContent
       .filter((file) => file.endsWith(".crt") || file.endsWith(".pem"))
       .map(async (file) => ({
-        content: await fs.readFile(path.join(folder, file), "utf8"),
+        content: await fs.readFile(path.join(/* turbopackIgnore: true */ folder, file), "utf8"),
         fileName: file,
       })),
   );
@@ -42,15 +42,15 @@ export const removeCustomRootCertificateAsync = async (fileName: string) => {
     return null;
   }
 
-  const existingFiles = await fs.readdir(folder, { withFileTypes: true });
+  const existingFiles = await fs.readdir(/* turbopackIgnore: true */ folder, { withFileTypes: true });
   if (!existingFiles.some((file) => file.isFile() && file.name === fileName)) {
     throw new Error(`File ${fileName} does not exist`);
   }
 
-  const fullPath = path.join(folder, fileName);
-  const content = await fs.readFile(fullPath, "utf8");
+  const fullPath = path.join(/* turbopackIgnore: true */ folder, fileName);
+  const content = await fs.readFile(/* turbopackIgnore: true */ fullPath, "utf8");
 
-  await fs.rm(fullPath);
+  await fs.rm(/* turbopackIgnore: true */ fullPath);
   try {
     return new crypto.X509Certificate(content);
   } catch {
@@ -70,5 +70,5 @@ export const addCustomRootCertificateAsync = async (fileName: string, content: s
     throw new Error("Invalid file name");
   }
 
-  await fs.writeFile(path.join(folder, fileName), content);
+  await fs.writeFile(path.join(/* turbopackIgnore: true */ folder, fileName), content);
 };

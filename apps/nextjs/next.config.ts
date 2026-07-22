@@ -60,6 +60,13 @@ const nextConfig: HomarrNextConfig = {
   serverExternalPackages: ["dockerode", "isomorphic-dompurify", "jsdom", "better-sqlite3"],
   experimental,
   turbopack: {
+    ignoreIssue: [
+      {
+        path: "**",
+        title: "unexpected export *",
+        description: /node:crypto/,
+      },
+    ],
     ...(useDevServiceAliases
       ? {
           resolveAlias: {

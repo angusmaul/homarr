@@ -172,7 +172,9 @@ export async function POST(req: Request) {
     for (const suffix of ["-wal", "-shm"] as const) {
       try {
         const sidecar = `${dbPath}${suffix}`;
-        if (fs.existsSync(sidecar)) fs.unlinkSync(sidecar);
+        if (fs.existsSync(/* turbopackIgnore: true */ sidecar)) {
+          fs.unlinkSync(/* turbopackIgnore: true */ sidecar);
+        }
       } catch (cleanupErr) {
         console.error(`Failed to remove ${suffix} file:`, cleanupErr);
       }
@@ -190,9 +192,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: `Restore failed: ${message}` }, { status: 500 });
   } finally {
     tempDb?.close();
-    if (fs.existsSync(tempPath)) {
+    if (fs.existsSync(/* turbopackIgnore: true */ tempPath)) {
       try {
-        fs.unlinkSync(tempPath);
+        fs.unlinkSync(/* turbopackIgnore: true */ tempPath);
       } catch {
         // temp file may have been renamed already
       }
