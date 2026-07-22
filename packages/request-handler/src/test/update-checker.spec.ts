@@ -1,6 +1,6 @@
 import type { RestEndpointMethodTypes } from "@octokit/plugin-rest-endpoint-methods";
 import { Octokit } from "octokit";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { getAvailableUpdatesAsync, updateCheckerRequestHandler } from "../update-checker";
 
@@ -32,6 +32,10 @@ describe("getAvailableUpdatesAsync", () => {
     vi.clearAllMocks();
     mockEnv.NO_EXTERNAL_CONNECTION = false;
     updateCheckerRequestHandler.invalidateCache();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   test("should cache the fallback when GitHub is unavailable", async () => {

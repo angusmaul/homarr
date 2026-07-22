@@ -41,8 +41,21 @@ const createProxyReader = (database: unknown, schema: ProxySchema): ProxyReader 
       const value = rows[0]?.value;
       if (typeof value !== "string") return defaultServerSettings.culture.defaultLocale;
 
-      const culture = parseSuperJson<{ defaultLocale?: string }>(value);
-      return culture.defaultLocale ?? defaultServerSettings.culture.defaultLocale;
+      try {
+        const culture: unknown = parseSuperJson(value);
+        if (
+          typeof culture === "object" &&
+          culture !== null &&
+          "defaultLocale" in culture &&
+          typeof culture.defaultLocale === "string"
+        ) {
+          return culture.defaultLocale;
+        }
+      } catch {
+        // Fall through to the default when a legacy or malformed value cannot be decoded.
+      }
+
+      return defaultServerSettings.culture.defaultLocale;
     },
   };
 };

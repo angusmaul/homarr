@@ -6,7 +6,11 @@ import { usePathname } from "next/navigation";
 
 import type { RouterOutputs } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
-import { getActiveQueryCacheBoardId, setActiveQueryCacheBoardId } from "@homarr/api/query-cache";
+import {
+  getActiveQueryCacheBoardId,
+  queryCacheDefaultStaleTimeMs,
+  setActiveQueryCacheBoardId,
+} from "@homarr/api/query-cache";
 
 import { updateBoardName } from "./updater";
 
@@ -24,8 +28,7 @@ export const BoardProvider = ({
     { name: initialBoard.name },
     {
       initialData: initialBoard,
-      staleTime: process.env.NODE_ENV === "development" ? 5_000 : 2_000,
-      refetchOnMount: false,
+      staleTime: queryCacheDefaultStaleTimeMs,
     },
   );
 

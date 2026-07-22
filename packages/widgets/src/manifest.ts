@@ -80,6 +80,9 @@ export const loadWidgetModule = (kind: WidgetKind) => {
 
   const promise = moduleLoaders[kind]();
   modulePromises.set(kind, promise);
+  void promise.catch(() => {
+    if (modulePromises.get(kind) === promise) modulePromises.delete(kind);
+  });
   return promise;
 };
 
@@ -89,17 +92,26 @@ export const loadWidgetDefinition = (kind: WidgetKind) => {
 
   const promise = loadWidgetModule(kind).then(({ definition }) => definition);
   definitionPromises.set(kind, promise);
+  void promise.catch(() => {
+    if (definitionPromises.get(kind) === promise) definitionPromises.delete(kind);
+  });
   return promise;
 };
 
 let allWidgetDefinitionsPromise: Promise<Map<WidgetKind, WidgetDefinition>> | undefined;
 
 export const loadAllWidgetDefinitions = () => {
-  allWidgetDefinitionsPromise ??= Promise.all(
-    widgetKinds.map(async (kind) => [kind, await loadWidgetDefinition(kind)] as const),
-  ).then((entries) => new Map(entries));
+  if (allWidgetDefinitionsPromise) return allWidgetDefinitionsPromise;
 
-  return allWidgetDefinitionsPromise;
+  const promise = Promise.all(widgetKinds.map(async (kind) => [kind, await loadWidgetDefinition(kind)] as const)).then(
+    (entries) => new Map(entries),
+  );
+  allWidgetDefinitionsPromise = promise;
+  void promise.catch(() => {
+    if (allWidgetDefinitionsPromise === promise) allWidgetDefinitionsPromise = undefined;
+  });
+
+  return promise;
 };
 
 export const reduceWidgetOptionsWithDefinition = (

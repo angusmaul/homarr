@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { ActionIcon, Loader } from "@mantine/core";
 
 import { useSession } from "@homarr/auth/client";
 import { useEditMode } from "@homarr/boards/edit-mode";
@@ -13,8 +14,15 @@ export interface BoardItemMenuProps {
   resetErrorBoundary?: () => void;
 }
 
-const LazyBoardItemMenuContent = dynamic(() =>
-  import("./item-menu-content").then(({ BoardItemMenuContent }) => BoardItemMenuContent),
+const LazyBoardItemMenuContent = dynamic(
+  () => import("./item-menu-content").then(({ BoardItemMenuContent }) => BoardItemMenuContent),
+  {
+    loading: () => (
+      <ActionIcon variant="default" radius="xl" pos="absolute" top={4} right={4} style={{ zIndex: 10 }} disabled>
+        <Loader size="1rem" />
+      </ActionIcon>
+    ),
+  },
 );
 
 export const BoardItemMenu = (props: BoardItemMenuProps) => {

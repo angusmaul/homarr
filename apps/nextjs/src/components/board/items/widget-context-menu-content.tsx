@@ -160,11 +160,15 @@ export const WidgetContextMenuContent = ({ item, widgetStateRef }: Omit<WidgetCo
     (key: string) => (checked: boolean) => {
       const newOptions = { ...options, [key]: checked };
       updateItemOptions({ itemId: item.id, newOptions });
-      persistBoard(
-        board.items.map((boardItem) => (boardItem.id !== item.id ? boardItem : { ...boardItem, options: newOptions })),
-      );
+      if (!isEditMode) {
+        persistBoard(
+          board.items.map((boardItem) =>
+            boardItem.id !== item.id ? boardItem : { ...boardItem, options: newOptions },
+          ),
+        );
+      }
     },
-    [options, item.id, updateItemOptions, persistBoard, board],
+    [options, item.id, updateItemOptions, isEditMode, persistBoard, board],
   );
 
   const visibleWidgetActions = widgetContextActions.filter((a) => !a.hidden);

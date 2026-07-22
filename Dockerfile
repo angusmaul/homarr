@@ -8,14 +8,15 @@ RUN apk add --no-cache libc6-compat curl bash && apk update
 
 RUN corepack enable pnpm
 # Keep dependency resolution independent from application source changes. The
-# docs workspace is intentionally omitted because it is excluded by
-# .dockerignore and is not part of the production image.
+# docs source is excluded from the production image, but its manifest is kept
+# so pnpm can resolve every declared workspace during dependency installation.
 COPY .npmrc pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY patches ./patches
 # @homarr/definitions runs documentation codegen during install. Keep its
 # small source tree available for that lifecycle script without copying the
 # rest of the application into the dependency layer.
 COPY packages/definitions/src ./packages/definitions/src
+COPY apps/docs/package.json apps/docs/package.json
 COPY apps/nextjs/package.json apps/nextjs/package.json
 COPY apps/tasks/package.json apps/tasks/package.json
 COPY apps/websocket/package.json apps/websocket/package.json

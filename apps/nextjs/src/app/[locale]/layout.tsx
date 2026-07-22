@@ -15,6 +15,7 @@ import { NextIntlClientProvider } from "next-intl";
 
 import { env } from "@homarr/auth/env";
 import { auth } from "@homarr/auth/next";
+import { createLogger } from "@homarr/core/infrastructure/logs";
 import { db } from "@homarr/db";
 import { eq } from "@homarr/db";
 import { getServerSettingsAsync } from "@homarr/db/queries";
@@ -43,6 +44,8 @@ const fontSans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
+
+const logger = createLogger({ module: "rootLayout" });
 
 // eslint-disable-next-line no-restricted-syntax
 export const generateMetadata = async (): Promise<Metadata> => ({
@@ -107,7 +110,10 @@ export default async function Layout(props: {
           },
           where: eq(users.id, session.user.id),
         })
-        .catch(() => null)
+        .catch((error: unknown) => {
+          logger.error(new Error("Failed to load the authenticated user in the root layout", { cause: error }));
+          return null;
+        })
     : null;
   const serverSettings = await getServerSettingsAsync(db);
   const colorScheme = await getCurrentColorSchemeAsync();

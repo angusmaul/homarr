@@ -13,9 +13,17 @@ const nextVersion = process.env.BENCHMARK_NEXT_VERSION ?? "workspace";
 const typescriptPreviewVersion = process.env.BENCHMARK_TYPESCRIPT_VERSION ?? "7.0.2";
 const useTypeScriptCli = process.env.BENCHMARK_NEXT_USE_TYPESCRIPT_CLI !== "false";
 const outputDir = resolve(process.env.BENCHMARK_OUTPUT_DIR ?? join(root, "benchmark-results"));
-const workspaceNextVersion = JSON.parse(await readFile(join(root, "node_modules", "next", "package.json"), "utf8"))
-  .version as string;
-const useWorkspaceNext = nextVersion === "workspace" || nextVersion === workspaceNextVersion;
+const readWorkspaceNextVersion = async () => {
+  try {
+    return (JSON.parse(await readFile(join(root, "node_modules", "next", "package.json"), "utf8")) as {
+      version?: string;
+    }).version;
+  } catch {
+    return undefined;
+  }
+};
+let workspaceNextVersion = await readWorkspaceNextVersion();
+let useWorkspaceNext = nextVersion === "workspace" || nextVersion === workspaceNextVersion;
 const phases: Array<Record<string, unknown>> = [];
 const typecheckDiagnostics: {
   cold: Array<Record<string, unknown>>;
@@ -556,6 +564,8 @@ try {
     if (!(await stat(join(root, ".env")).catch(() => null)))
       await copyFile(join(root, ".env.example"), join(root, ".env"));
     await runPhase("pnpm-install", "pnpm", ["install", "--frozen-lockfile"]);
+    workspaceNextVersion = await readWorkspaceNextVersion();
+    useWorkspaceNext = nextVersion === "workspace" || nextVersion === workspaceNextVersion;
   }
   if (mode !== "typecheck" && !argv.has("--skip-turbo")) await runTurbo();
   if (mode === "typecheck" || mode === "all") await runTypecheckDiagnostics();

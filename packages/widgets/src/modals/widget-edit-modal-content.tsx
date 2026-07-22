@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Button, Group, Stack, Tabs } from "@mantine/core";
 import { schemaResolver } from "@mantine/form";
@@ -56,9 +56,9 @@ export const WidgetEditModalContent = ({
   const appEditRef = useRef<EmbeddedAppEditFormHandle>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  z.config({
-    customError: zodErrorMap(t),
-  });
+  useEffect(() => {
+    z.config({ customError: zodErrorMap(t) });
+  }, [t]);
   const definition = use(loadWidgetDefinition(innerProps.kind));
   const options = definition.createOptions(innerProps.settings) as Record<string, OptionsBuilderResult[string]>;
   const optionsSuperRefine = (options as Record<symbol, unknown>)[OPTIONS_SUPER_REFINE] as
@@ -127,7 +127,7 @@ export const WidgetEditModalContent = ({
       onSuccess(nextAdvancedOptions) {
         setAdvancedOptions(nextAdvancedOptions);
         innerProps.onSuccessfulEdit({
-          ...innerProps.value,
+          ...form.getValues(),
           advancedOptions: nextAdvancedOptions,
         });
       },
