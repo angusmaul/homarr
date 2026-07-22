@@ -7,8 +7,53 @@ WORKDIR /app
 RUN apk add --no-cache libc6-compat curl bash && apk update
 
 RUN corepack enable pnpm
-COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+# Keep dependency resolution independent from application source changes. The
+# docs workspace is intentionally omitted because it is excluded by
+# .dockerignore and is not part of the production image.
+COPY .npmrc pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY patches ./patches
+# @homarr/definitions runs documentation codegen during install. Keep its
+# small source tree available for that lifecycle script without copying the
+# rest of the application into the dependency layer.
+COPY packages/definitions/src ./packages/definitions/src
+COPY apps/nextjs/package.json apps/nextjs/package.json
+COPY apps/tasks/package.json apps/tasks/package.json
+COPY apps/websocket/package.json apps/websocket/package.json
+COPY packages/analytics/package.json packages/analytics/package.json
+COPY packages/api/package.json packages/api/package.json
+COPY packages/auth/package.json packages/auth/package.json
+COPY packages/boards/package.json packages/boards/package.json
+COPY packages/cli/package.json packages/cli/package.json
+COPY packages/common/package.json packages/common/package.json
+COPY packages/core/package.json packages/core/package.json
+COPY packages/cron-job-status/package.json packages/cron-job-status/package.json
+COPY packages/cron-jobs-core/package.json packages/cron-jobs-core/package.json
+COPY packages/cron-jobs/package.json packages/cron-jobs/package.json
+COPY packages/db/package.json packages/db/package.json
+COPY packages/definitions/package.json packages/definitions/package.json
+COPY packages/docker/package.json packages/docker/package.json
+COPY packages/form/package.json packages/form/package.json
+COPY packages/forms-collection/package.json packages/forms-collection/package.json
+COPY packages/icons/package.json packages/icons/package.json
+COPY packages/image-proxy/package.json packages/image-proxy/package.json
+COPY packages/integrations/package.json packages/integrations/package.json
+COPY packages/modals-collection/package.json packages/modals-collection/package.json
+COPY packages/modals/package.json packages/modals/package.json
+COPY packages/notifications/package.json packages/notifications/package.json
+COPY packages/old-import/package.json packages/old-import/package.json
+COPY packages/old-schema/package.json packages/old-schema/package.json
+COPY packages/ping/package.json packages/ping/package.json
+COPY packages/redis/package.json packages/redis/package.json
+COPY packages/request-handler/package.json packages/request-handler/package.json
+COPY packages/server-settings/package.json packages/server-settings/package.json
+COPY packages/settings/package.json packages/settings/package.json
+COPY packages/spotlight/package.json packages/spotlight/package.json
+COPY packages/translation/package.json packages/translation/package.json
+COPY packages/ui/package.json packages/ui/package.json
+COPY packages/validation/package.json packages/validation/package.json
+COPY packages/widgets/package.json packages/widgets/package.json
+COPY tooling/github/package.json tooling/github/package.json
+COPY tooling/typescript/package.json tooling/typescript/package.json
 # Workaround for pnpm/pnpm#5268: pnpm fetch crashes when patchedDependencies
 # are configured with nodeLinker: hoisted. The applyPatchToDir function tries
 # to chdir into node_modules/<pkg> which doesn't exist during fetch (only the
@@ -22,11 +67,12 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm fetch && \
     sed -i 's/nodeLinker: isolated/nodeLinker: hoisted/' pnpm-workspace.yaml
 
-COPY . .
 # Follow the pnpm fetch pattern from https://pnpm.io/cli/fetch
 # --frozen-lockfile is omitted as recommended by the pnpm fetch docs
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --recursive
+
+COPY . .
 
 ARG SKIP_ENV_VALIDATION='true'
 ARG CI='true'

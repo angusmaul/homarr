@@ -21,6 +21,7 @@ on:
           - validate
           - publish
           - cleanup
+          - benchmark
       pr_number:
         description: PR number for publish or cleanup
         required: false
@@ -29,6 +30,55 @@ on:
         description: Git ref to validate or publish
         required: false
         type: string
+      benchmark_mode:
+        description: Benchmark phases to run
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - cold
+          - warm
+          - app-change
+          - dependency-change
+          - next
+          - typecheck
+          - docker
+      benchmark_next_mode:
+        description: Next.js bundler to benchmark
+        required: false
+        default: default
+        type: choice
+        options:
+          - default
+          - turbopack
+          - webpack
+      benchmark_next_fs_cache:
+        description: Enable Next.js production filesystem cache for the benchmark
+        required: false
+        default: false
+        type: boolean
+      benchmark_next_version:
+        description: Next.js version to benchmark
+        required: false
+        default: workspace
+        type: choice
+        options:
+          - workspace
+          - 16.3.0-preview.8
+      benchmark_typescript_mode:
+        description: TypeScript compiler to benchmark
+        required: false
+        default: ts7
+        type: choice
+        options:
+          - stable
+          - ts7
+      benchmark_next_use_typescript_cli:
+        description: Enable Next.js experimental TypeScript CLI backend
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -45,9 +95,9 @@ env:
   PREVIEW_IMAGE: ghcr.io/homarr-labs/homarr-test
 
 jobs:
-  fast-gate:
-    name: Fast gate
-    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || inputs.operation != 'cleanup')
+  fast-static:
+    name: Fast static checks
+    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -81,27 +131,222 @@ jobs:
       - name: Copy environment defaults
         run: cp .env.example .env
 
-      - name: Lint, typecheck, and build affected workspaces
-        run: pnpm turbo run lint typecheck build --affected --continue=dependencies-successful
+      - name: Lint and typecheck affected workspaces
+        run: pnpm turbo run lint typecheck --affected --continue=dependencies-successful
+
+      - name: Build affected workspaces on branch pushes
+        if: github.event_name == 'push'
+        run: pnpm turbo run build --affected --continue=dependencies-successful
 
       - name: Validate workspace configuration
         run: pnpm lint:ws
 
+  unit-tests:
+    name: Unit tests
+    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TURBO_API: ${{ secrets.TURBO_API }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+      TURBO_PLATFORM: linux/amd64
+    steps:
+      - uses: actions/checkout@v7
+        if: "!env.ACT"
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+
+      - name: Setup
+        uses: ./tooling/github/setup
+
+      - name: Copy environment defaults
+        run: cp .env.example .env
+
       - name: Run unit tests
         run: pnpm test
 
-  container:
-    name: Container and E2E
-    needs: fast-gate
+  fast-gate:
+    name: Fast gate
+    if: always() && github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
+    needs: [fast-static, unit-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all fast checks to pass
+        env:
+          STATIC_RESULT: ${{ needs.fast-static.result }}
+          UNIT_RESULT: ${{ needs.unit-tests.result }}
+        run: |
+          if [[ "$STATIC_RESULT" != "success" || "$UNIT_RESULT" != "success" ]]; then
+            echo "Fast checks failed: static=$STATIC_RESULT unit=$UNIT_RESULT"
+            exit 1
+          fi
+
+  preview-image:
+    name: Preview image
     if: |
-      github.event_name == 'merge_group' ||
-      (github.event_name == 'pull_request' && github.event.pull_request.draft == false) ||
-      (github.event_name == 'workflow_dispatch' && (inputs.operation == 'validate' || inputs.operation == 'publish'))
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+      issues: write
       packages: write
+    outputs:
+      image_ref: ${{ steps.preview.outputs.image_ref }}
+      digest: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}
+      source_sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        if: "!env.ACT"
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+
+      - name: Validate manual inputs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+          BUILD_REF: ${{ inputs.ref }}
+        run: |
+          test -n "$PR_NUMBER" || { echo "pr_number is required for publish"; exit 1; }
+          test -n "$BUILD_REF" || { echo "ref is required for publish"; exit 1; }
+
+      - name: Resolve source revision
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Determine preview image
+        id: preview
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: echo "image_ref=${PREVIEW_IMAGE}:pr-${PR_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        if: "!env.ACT"
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        if: "!env.ACT"
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push preview image
+        id: build
+        if: "!env.ACT"
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          network: host
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.preview.outputs.image_ref }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.source.outputs.sha }}
+            org.opencontainers.image.ref.name=pr-${{ github.event.pull_request.number || inputs.pr_number || 'none' }}
+          cache-from: type=gha,scope=homarr-linux-amd64
+          cache-to: type=gha,scope=homarr-linux-amd64,mode=max
+          secrets: |
+            TURBO_API=${{ secrets.TURBO_API }}
+            TURBO_TEAM=${{ secrets.TURBO_TEAM }}
+            TURBO_TOKEN=${{ secrets.TURBO_TOKEN }}
+            TURBO_REMOTE_CACHE_SIGNATURE_KEY=${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+
+      - name: Build preview image with Act
+        id: act-build
+        if: env.ACT
+        env:
+          TURBO_API: ${{ secrets.TURBO_API }}
+          TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+          TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+        run: |
+          secret_args=()
+          for secret in TURBO_API TURBO_TEAM TURBO_TOKEN TURBO_REMOTE_CACHE_SIGNATURE_KEY; do
+            if [ -n "${!secret:-}" ]; then
+              secret_args+=(--secret "id=${secret},env=${secret}")
+            fi
+          done
+          DOCKER_BUILDKIT=1 docker build --platform linux/amd64 \
+            --tag homarr-ci --tag homarr-e2e "${secret_args[@]}" .
+          echo "digest=$(docker image inspect homarr-ci --format '{{.Id}}')" >> "$GITHUB_OUTPUT"
+
+      - name: Update preview image PR comment
+        if: "!env.ACT"
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          IMAGE_REF: ${{ steps.preview.outputs.image_ref }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        with:
+          script: |
+            const marker = "<!-- homarr-preview-image -->";
+            const { PR_NUMBER, IMAGE_REF, IMAGE_DIGEST, SOURCE_SHA } = process.env;
+            const body = `${marker}
+            ## Homarr preview image ready
+
+            - Image: \`${IMAGE_REF}\`
+            - Exact digest: \`${IMAGE_REF}@${IMAGE_DIGEST}\`
+            - Source: \`${SOURCE_SHA}\`
+            - Pull: \`docker pull ${IMAGE_REF}\`
+
+            Published by CI at ${new Date().toISOString()}.`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(PR_NUMBER),
+              per_page: 100,
+            });
+            const existing = comments.find((comment) =>
+              comment.user?.login === "github-actions[bot]" && comment.body?.includes(marker),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: Number(PR_NUMBER),
+                body,
+              });
+            }
+
+      - name: Show preview image result
+        run: |
+          echo "Preview image: ${{ steps.preview.outputs.image_ref }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: ${{ steps.source.outputs.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Digest: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
+
+  container:
+    name: Container and E2E
+    needs: preview-image
+    if: |
+      always() &&
+      (
+        github.event_name == 'merge_group' ||
+        (github.event_name == 'pull_request' && github.event.pull_request.draft == false) ||
+        (github.event_name == 'workflow_dispatch' && (inputs.operation == 'validate' || inputs.operation == 'publish'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v7
         if: "!env.ACT"
@@ -116,8 +361,25 @@ jobs:
         if: "!env.ACT"
         uses: docker/setup-buildx-action@v4
 
-      - name: Build container once
-        if: "!env.ACT"
+      - name: Log in to GHCR for preview pull
+        if: ${{ !env.ACT && needs.preview-image.result == 'success' }}
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull exact preview image
+        if: ${{ !env.ACT && needs.preview-image.result == 'success' }}
+        env:
+          IMAGE_REF: ${{ needs.preview-image.outputs.image_ref }}
+          IMAGE_DIGEST: ${{ needs.preview-image.outputs.digest }}
+        run: |
+          docker pull "${IMAGE_REF}@${IMAGE_DIGEST}"
+          docker tag "${IMAGE_REF}@${IMAGE_DIGEST}" homarr-e2e
+
+      - name: Build container locally for E2E
+        if: ${{ !env.ACT && needs.preview-image.result != 'success' }}
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -184,37 +446,86 @@ jobs:
           path: e2e/test-results/
           retention-days: 7
 
-      - name: Determine preview tag
-        id: preview
-        if: |
-          !env.ACT &&
-          (
-            (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-            (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish')
-          )
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-        run: echo "tag=pr-${PR_NUMBER}" >> "$GITHUB_OUTPUT"
-
-      - name: Log in to GHCR
-        if: steps.preview.outputs.tag != ''
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Push preview image
-        if: steps.preview.outputs.tag != ''
-        env:
-          PREVIEW_TAG: ${{ steps.preview.outputs.tag }}
-        run: |
-          docker tag homarr-ci "${PREVIEW_IMAGE}:${PREVIEW_TAG}"
-          docker push "${PREVIEW_IMAGE}:${PREVIEW_TAG}"
-
       - name: Show Act publication result
         if: env.ACT
-        run: echo "Act validated the publication path; external GHCR writes are disabled locally."
+        run: echo "Act validated the container path; external GHCR writes are disabled locally."
+
+  benchmark:
+    name: Build benchmark
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'benchmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      TURBO_API: ${{ secrets.TURBO_API }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_REMOTE_CACHE_SIGNATURE_KEY: ${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+      TURBO_SCM_BASE: ${{ github.event.before || 'HEAD~1' }}
+      TURBO_SCM_HEAD: ${{ github.sha }}
+      TURBO_PLATFORM: linux/amd64
+      BENCHMARK_MODE: ${{ inputs.benchmark_mode || 'all' }}
+      BENCHMARK_NEXT_MODE: ${{ inputs.benchmark_next_mode || 'default' }}
+      BENCHMARK_NEXT_VERSION: ${{ inputs.benchmark_next_version || 'workspace' }}
+      BENCHMARK_TYPESCRIPT_MODE: ${{ inputs.benchmark_typescript_mode || 'ts7' }}
+      BENCHMARK_NEXT_USE_TYPESCRIPT_CLI: ${{ inputs.benchmark_next_use_typescript_cli && 'true' || 'false' }}
+      NEXT_BUILD_FS_CACHE: ${{ inputs.benchmark_next_fs_cache && 'true' || 'false' }}
+      BENCHMARK_DOCKER_CACHE: gha
+      BENCHMARK_DOCKER_CACHE_SCOPE: homarr-benchmark-linux-amd64
+      DOCKER_BUILDKIT: 1
+    steps:
+      - name: Start checkout timer
+        if: "!env.ACT"
+        run: echo "BENCHMARK_CHECKOUT_START_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        if: "!env.ACT"
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ inputs.ref || '' }}
+
+      - name: Stop checkout timer
+        if: "!env.ACT"
+        run: echo "BENCHMARK_CHECKOUT_MS=$(( $(date +%s%3N) - BENCHMARK_CHECKOUT_START_MS ))" >> "$GITHUB_ENV"
+
+      - name: Start setup timer
+        run: |
+          echo "BENCHMARK_SETUP_START_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+          echo "BENCHMARK_OUTPUT_DIR=${RUNNER_TEMP}/homarr-benchmark" >> "$GITHUB_ENV"
+
+      - uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        id: node-cache
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+
+      - name: Stop setup timer
+        run: echo "BENCHMARK_SETUP_MS=$(( $(date +%s%3N) - BENCHMARK_SETUP_START_MS ))" >> "$GITHUB_ENV"
+
+      - name: Copy environment defaults
+        run: cp .env.example .env
+
+      - name: Run build benchmark
+        env:
+          BENCHMARK_PNPM_CACHE_HIT: ${{ steps.node-cache.outputs.cache-hit }}
+        run: pnpm ci:benchmark -- --mode="${BENCHMARK_MODE}"
+
+      - name: Upload benchmark artifacts
+        if: always() && !env.ACT
+        uses: actions/upload-artifact@v7
+        with:
+          name: homarr-build-benchmark-${{ github.run_id }}
+          path: ${{ runner.temp }}/homarr-benchmark
+          retention-days: 14
+
+      - name: Show Act benchmark result
+        if: env.ACT
+        run: echo "Act validated the benchmark path; external cache/artifact writes are disabled locally."
 
   cleanup:
     name: Clean up preview image

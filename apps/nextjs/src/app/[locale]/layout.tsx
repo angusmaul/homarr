@@ -13,11 +13,12 @@ import { notFound } from "next/navigation";
 import type { DayOfWeek } from "@mantine/dates";
 import { NextIntlClientProvider } from "next-intl";
 
-import { api } from "@homarr/api/server";
 import { env } from "@homarr/auth/env";
 import { auth } from "@homarr/auth/next";
 import { db } from "@homarr/db";
+import { eq } from "@homarr/db";
 import { getServerSettingsAsync } from "@homarr/db/queries";
+import { users } from "@homarr/db/schema";
 import { ModalProvider } from "@homarr/modals";
 import { Notifications } from "@homarr/notifications";
 import { SettingsProvider } from "@homarr/settings";
@@ -83,7 +84,31 @@ export default async function Layout(props: {
   }
 
   const session = await auth();
-  const user = session ? await api.user.getById({ userId: session.user.id }).catch(() => null) : null;
+  const user = session
+    ? await db.query.users
+        .findFirst({
+          columns: {
+            id: true,
+            name: true,
+            email: true,
+            emailVerified: true,
+            image: true,
+            provider: true,
+            homeBoardId: true,
+            mobileHomeBoardId: true,
+            firstDayOfWeek: true,
+            pingIconsEnabled: true,
+            enableRightClickOnWidgets: true,
+            defaultSearchEngineId: true,
+            openSearchInNewTab: true,
+            ddgBangs: true,
+            completedManageTour: true,
+            completedBoardTour: true,
+          },
+          where: eq(users.id, session.user.id),
+        })
+        .catch(() => null)
+    : null;
   const serverSettings = await getServerSettingsAsync(db);
   const colorScheme = await getCurrentColorSchemeAsync();
   const direction = isLocaleRTL((await props.params).locale) ? "rtl" : "ltr";
@@ -143,7 +168,7 @@ export default async function Layout(props: {
         <CrowdinLiveTranslation locale={locale} />
       </head>
       <body className={[fontSans.className, fontSans.variable].join(" ")} suppressHydrationWarning>
-        <Analytics enabled={serverSettings.analytics.enableGeneral} />
+        <Analytics enabled={process.env.NODE_ENV === "production" && serverSettings.analytics.enableGeneral} />
         <StackedProvider>
           <Notifications pauseResetOnHover="notification" />
           <ServiceWorkerRegistration />

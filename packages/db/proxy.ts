@@ -1,0 +1,115 @@
+import { parse as parseSuperJson } from "superjson";
+
+import { eq } from "drizzle-orm";
+import type { SQLWrapper } from "drizzle-orm";
+import { defaultServerSettings } from "@homarr/server-settings";
+import { dbEnv } from "@homarr/core/infrastructure/db/env";
+
+type ProxyRow = Record<string, unknown>;
+type ProxySchema = {
+  onboarding: { step: SQLWrapper };
+  serverSettings: { settingKey: SQLWrapper; value: SQLWrapper };
+};
+type ProxyQuery = {
+  where(condition: unknown): ProxyQuery;
+  limit(count: number): Promise<ProxyRow[]>;
+};
+type ProxyDatabase = {
+  select(selection: Record<string, unknown>): { from(table: unknown): ProxyQuery };
+};
+
+type ProxyReader = {
+  getOnboardingStepAsync: () => Promise<string>;
+  getDefaultLocaleAsync: () => Promise<string>;
+};
+
+const createProxyReader = (database: unknown, schema: ProxySchema): ProxyReader => {
+  const queryDatabase = database as ProxyDatabase;
+
+  return {
+    async getOnboardingStepAsync() {
+      const rows = await queryDatabase.select({ step: schema.onboarding.step }).from(schema.onboarding).limit(1);
+      const step = rows[0]?.step;
+      return typeof step === "string" ? step : "start";
+    },
+    async getDefaultLocaleAsync() {
+      const rows = await queryDatabase
+        .select({ value: schema.serverSettings.value })
+        .from(schema.serverSettings)
+        .where(eq(schema.serverSettings.settingKey, "culture"))
+        .limit(1);
+      const value = rows[0]?.value;
+      if (typeof value !== "string") return defaultServerSettings.culture.defaultLocale;
+
+      const culture = parseSuperJson<{ defaultLocale?: string }>(value);
+      return culture.defaultLocale ?? defaultServerSettings.culture.defaultLocale;
+    },
+  };
+};
+
+const createProxyReaderAsync = async (): Promise<ProxyReader> => {
+  switch (dbEnv.DRIVER) {
+    case "better-sqlite3": {
+      const [{ default: Database }, { drizzle }, { proxySchema }] = await Promise.all([
+        import("better-sqlite3"),
+        import("drizzle-orm/better-sqlite3"),
+        import("./proxy/sqlite"),
+      ]);
+      const database = drizzle(new Database(dbEnv.URL), { schema: proxySchema });
+      return createProxyReader(database, proxySchema);
+    }
+    case "mysql2": {
+      const [{ default: mysql }, { drizzle }, { proxySchema }] = await Promise.all([
+        import("mysql2"),
+        import("drizzle-orm/mysql2"),
+        import("./proxy/mysql"),
+      ]);
+      const connection = dbEnv.HOST
+        ? mysql.createPool({
+            host: dbEnv.HOST,
+            port: dbEnv.PORT,
+            database: dbEnv.NAME,
+            user: dbEnv.USER,
+            password: dbEnv.PASSWORD,
+            maxIdle: 0,
+            idleTimeout: 60_000,
+            enableKeepAlive: true,
+          })
+        : mysql.createPool({ uri: dbEnv.URL, maxIdle: 0, idleTimeout: 60_000, enableKeepAlive: true });
+      const database = drizzle(connection, { schema: proxySchema, mode: "default" });
+      return createProxyReader(database, proxySchema);
+    }
+    case "node-postgres": {
+      const [{ Pool }, { drizzle }, { proxySchema }] = await Promise.all([
+        import("pg"),
+        import("drizzle-orm/node-postgres"),
+        import("./proxy/postgresql"),
+      ]);
+      const connection = dbEnv.HOST
+        ? new Pool({
+            host: dbEnv.HOST,
+            port: dbEnv.PORT,
+            database: dbEnv.NAME,
+            user: dbEnv.USER,
+            password: dbEnv.PASSWORD,
+            max: 0,
+            idleTimeoutMillis: 60_000,
+            allowExitOnIdle: false,
+          })
+        : new Pool({ connectionString: dbEnv.URL, max: 0, idleTimeoutMillis: 60_000, allowExitOnIdle: false });
+      const database = drizzle({ client: connection, schema: proxySchema });
+      return createProxyReader(database, proxySchema);
+    }
+  }
+};
+
+let proxyReaderPromise: Promise<ProxyReader> | null = null;
+
+const getProxyReaderAsync = () => {
+  proxyReaderPromise ??= createProxyReaderAsync();
+  return proxyReaderPromise;
+};
+
+export const getOnboardingStepForProxyAsync = async () => (await getProxyReaderAsync()).getOnboardingStepAsync();
+
+export const getDefaultLocaleForProxyAsync = async () => (await getProxyReaderAsync()).getDefaultLocaleAsync();

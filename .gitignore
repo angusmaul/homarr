@@ -48,6 +48,10 @@ yarn-error.log*
 # turbo
 .turbo
 
+# build benchmarks and profiles
+benchmark-results
+.next-profiles
+
 # database
 *.sqlite
 

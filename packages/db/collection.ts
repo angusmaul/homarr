@@ -36,6 +36,7 @@ export const createDbInsertCollectionForTransaction = <TTableKey extends TableKe
         for (const [key, values] of objectEntries(context)) {
           if (values.length >= 1) {
             transaction
+              // oxlint-disable-next-line import/namespace -- table keys are constrained by the typed collection.
               .insert(schema[key])
               .values(values as never)
               .run();
@@ -50,6 +51,7 @@ export const createDbInsertCollectionForTransaction = <TTableKey extends TableKe
         for (const [key, values] of objectEntries(context)) {
           if (values.length >= 1) {
             // Below is actually the mysqlSchema when the driver is mysql
+            // oxlint-disable-next-line import/namespace -- table keys are constrained by the typed collection.
             await transaction.insert(schema[key] as never).values(values as never);
           }
         }

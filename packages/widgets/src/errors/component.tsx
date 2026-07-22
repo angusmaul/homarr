@@ -1,15 +1,15 @@
-import { useMemo } from "react";
+import { use } from "react";
 import { IconExclamationCircle, IconShield } from "@tabler/icons-react";
 import { TRPCClientError } from "@trpc/client";
 import type { DefaultErrorData } from "@trpc/server/unstable-core-do-not-import";
 
 import type { WidgetKind } from "@homarr/definitions";
 
-import type { WidgetDefinition } from "..";
-import { widgetImports } from "..";
+import type { WidgetDefinition } from "../definition";
 import { ErrorBoundaryError } from "./base";
 import type { BaseWidgetErrorProps } from "./base-component";
 import { BaseWidgetError } from "./base-component";
+import { loadWidgetDefinition } from "../manifest";
 
 interface WidgetErrorProps {
   kind: WidgetKind;
@@ -18,7 +18,7 @@ interface WidgetErrorProps {
 }
 
 export const WidgetError = ({ error, resetErrorBoundary, kind }: WidgetErrorProps) => {
-  const currentDefinition = useMemo(() => widgetImports[kind].definition, [kind]);
+  const currentDefinition = use(loadWidgetDefinition(kind));
 
   if (error instanceof ErrorBoundaryError) {
     return <BaseWidgetError {...error.getErrorBoundaryData()} onRetry={resetErrorBoundary} />;

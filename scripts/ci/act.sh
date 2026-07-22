@@ -6,10 +6,11 @@ mode="${1:-all}"
 case "$mode" in
   fast) job="fast-gate" ;;
   docker) job="container" ;;
+  benchmark) job="benchmark" ;;
   all) job="" ;;
   cleanup) job="cleanup" ;;
   *)
-    echo "Usage: $0 {fast|docker|all|cleanup}" >&2
+    echo "Usage: $0 {fast|docker|benchmark|all|cleanup}" >&2
     exit 2
     ;;
 esac
@@ -43,6 +44,24 @@ if [[ "$mode" == "cleanup" ]]; then
   cat >"$event_file" <<EOF
 {
   "inputs": { "operation": "cleanup", "pr_number": "1", "ref": "" },
+  "repository": { "full_name": "homarr-labs/homarr" }
+}
+EOF
+elif [[ "$mode" == "benchmark" ]]; then
+  event_name="workflow_dispatch"
+  cat >"$event_file" <<EOF
+{
+  "inputs": {
+    "operation": "benchmark",
+    "benchmark_mode": "all",
+    "benchmark_next_mode": "default",
+    "benchmark_next_version": "workspace",
+    "benchmark_typescript_mode": "stable",
+    "benchmark_next_use_typescript_cli": false,
+    "benchmark_next_fs_cache": false,
+    "pr_number": "",
+    "ref": ""
+  },
   "repository": { "full_name": "homarr-labs/homarr" }
 }
 EOF

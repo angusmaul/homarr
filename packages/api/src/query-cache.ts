@@ -1,6 +1,9 @@
 import type { QueryKey } from "@tanstack/react-query";
 
-export const queryCacheDefaultStaleTimeMs = 0;
+// Server-prefetched board/widget data should not be considered stale during
+// the first hydration pass. Widget-specific refetch intervals still control
+// live data after this short freshness window.
+export const queryCacheDefaultStaleTimeMs = process.env.NODE_ENV === "development" ? 5_000 : 2_000;
 export const queryCacheDefaultRefetchIntervalMs = 30_000;
 export const queryCacheDefaultGcTimeMs = 1000 * 60 * 60 * 24;
 export const queryCacheMaxValueBytes = 1024 * 1024;

@@ -26,19 +26,15 @@ import { useEditMode } from "@homarr/boards/edit-mode";
 import { revalidatePathActionAsync } from "@homarr/common/client";
 import { env } from "@homarr/common/env";
 import { hotkeys } from "@homarr/definitions";
-import { useConfirmModal, useModalAction } from "@homarr/modals";
-import { AppSelectModal } from "@homarr/modals-collection";
+import { useConfirmModal, useLazyModalAction } from "@homarr/modals";
 import { showErrorNotification, showSuccessNotification } from "@homarr/notifications";
 import { useI18n, useScopedI18n } from "@homarr/translation/client";
 import { Link } from "@homarr/ui";
 
 import { useItemActions } from "~/components/board/items/item-actions";
-import { ItemSelectModal } from "~/components/board/items/item-select-modal";
 import { useBoardPermissions } from "~/components/board/permissions/client";
 import { useCategoryActions } from "~/components/board/sections/category/category-actions";
-import { CategoryEditModal } from "~/components/board/sections/category/category-edit-modal";
 import { useDynamicSectionActions } from "~/components/board/sections/dynamic/dynamic-actions";
-import { IntegrationSelectModal } from "~/components/integration/integration-select-modal";
 import { HeaderButton } from "~/components/layout/header/button";
 
 export const BoardContentHeaderActions = ({ demoReadOnly }: { demoReadOnly: boolean }) => {
@@ -71,10 +67,22 @@ export const BoardContentHeaderActions = ({ demoReadOnly }: { demoReadOnly: bool
 
 const AddMenu = () => {
   const { data: session } = useSession();
-  const { openModal: openCategoryEditModal } = useModalAction(CategoryEditModal);
-  const { openModal: openItemSelectModal } = useModalAction(ItemSelectModal);
-  const { openModal: openAppSelectModal } = useModalAction(AppSelectModal);
-  const { openModal: openIntegrationSelectModal } = useModalAction(IntegrationSelectModal);
+  const { openModal: openCategoryEditModal } = useLazyModalAction(() =>
+    import("~/components/board/sections/category/category-edit-modal").then(
+      ({ CategoryEditModal }) => CategoryEditModal,
+    ),
+  );
+  const { openModal: openItemSelectModal } = useLazyModalAction(() =>
+    import("~/components/board/items/item-select-modal").then(({ ItemSelectModal }) => ItemSelectModal),
+  );
+  const { openModal: openAppSelectModal } = useLazyModalAction(() =>
+    import("@homarr/modals-collection").then(({ AppSelectModal }) => AppSelectModal),
+  );
+  const { openModal: openIntegrationSelectModal } = useLazyModalAction(() =>
+    import("~/components/integration/integration-select-modal").then(
+      ({ IntegrationSelectModal }) => IntegrationSelectModal,
+    ),
+  );
   const { addCategoryToEnd } = useCategoryActions();
   const { addDynamicSection } = useDynamicSectionActions();
   const { createItem } = useItemActions();

@@ -5,11 +5,12 @@ Install [Act](https://nektosact.com/installation/index.html) and ensure Docker i
 ```bash
 pnpm ci:act:fast
 pnpm ci:act:docker
+pnpm ci:act:benchmark
 pnpm ci:act:all
 pnpm ci:act:cleanup
 ```
 
-`fast` runs the quality gate. `docker` and `all` run the gate followed by the single container build, E2E suite, and memory regression test. `cleanup` validates the manual cleanup path without calling GitHub. The wrapper supports regular clones and Git worktrees, including non-default Docker contexts. Linux dependencies are kept in Docker volumes instead of overwriting host `node_modules`. The first run downloads the Act runner and Playwright browser dependencies.
+`fast` runs the aggregate quality gate. `docker` runs the preview-image/container path and E2E suite. `benchmark` runs the manual profiling workflow locally. `all` runs the full pull-request path. `cleanup` validates the manual cleanup path without calling GitHub. The wrapper supports regular clones and Git worktrees, including non-default Docker contexts. Linux dependencies are kept in Docker volumes instead of overwriting host `node_modules`. The first run downloads the Act runner and Playwright browser dependencies.
 
 Remote caching is optional locally. Copy `.github/act/.secrets.example` to `.github/act/.secrets`, populate it with rotated credentials, and run with:
 
@@ -17,17 +18,25 @@ Remote caching is optional locally. Copy `.github/act/.secrets.example` to `.git
 ACT_SECRET_FILE=.github/act/.secrets pnpm ci:act:all
 ```
 
-Act never publishes or deletes GHCR images. The secret file is ignored by Git.
+Act skips GHCR publication, PR comments, GitHub cache backends, and artifact uploads. The secret file is ignored by Git.
 
 ## PR preview images
 
-Successful non-draft pull requests from this repository publish an amd64 image:
+Same-repository pull requests publish an amd64 image as soon as the preview Docker build completes:
 
 ```bash
 docker pull ghcr.io/homarr-labs/homarr-test:pr-<number>
 ```
 
-The tag is replaced when the pull request is updated and deleted when it closes. Production Homarr images remain the supported multi-architecture releases. The `homarr-test` package must be configured as public in GHCR for unauthenticated testers.
+The workflow updates a PR comment with the exact immutable digest and pull command. The tag is replaced when the pull request is updated and deleted when it closes. E2E runs against that exact digest, while fork PRs use a local image because secrets and package writes are unavailable. Production Homarr images remain the supported multi-architecture releases. The `homarr-test` package must be configured as public in GHCR for unauthenticated testers.
+
+## Build benchmarks
+
+The hosted benchmark is manual and stores timings, cache signals, Turbo traces, Next.js profiles, Docker metadata, and Playwright/E2E logs in a `benchmark-results` artifact. Select `cold`, `warm`, `app-change`, `dependency-change`, or `typecheck` plus the Next.js, TypeScript, and optional CLI modes in the workflow dispatch form; point `ref` at representative commits for the change scenarios. Local Act runs use:
+
+```bash
+pnpm ci:act:benchmark
+```
 
 ## Dokploy preview cache
 

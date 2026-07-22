@@ -2,11 +2,9 @@
 
 import type { PropsWithChildren } from "react";
 import { useState } from "react";
-import type { QueryKey } from "@tanstack/react-query";
-import { QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import dynamic from "next/dynamic";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryStreamedHydration } from "@tanstack/react-query-next-experimental";
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import {
   createWSClient,
   httpBatchStreamLink,
@@ -25,8 +23,6 @@ import { TRPCClientError } from "@trpc/client";
 import type { AppRouter } from "@homarr/api";
 import { clientApi } from "@homarr/api/client";
 import {
-  isPersistableWidgetQueryKey,
-  queryCacheBuster,
   queryCacheDefaultGcTimeMs,
   queryCacheDefaultRefetchIntervalMs,
   queryCacheDefaultStaleTimeMs,
@@ -34,9 +30,15 @@ import {
 import { createHeadersCallbackForSource, getTrpcUrl } from "@homarr/api/shared";
 import { env } from "@homarr/common/env";
 import { showWarningNotification } from "@homarr/notifications";
-import { widgetImports } from "@homarr/widgets";
+import { widgetQueryRefetchIntervals } from "@homarr/widgets/refetch-intervals";
 
-import { createWidgetQueryPersister } from "./query-cache-persister";
+const ReactQueryDevtools = dynamic(
+  () => import("@tanstack/react-query-devtools").then(({ ReactQueryDevtools: Devtools }) => Devtools),
+  { ssr: false },
+);
+const PersistedQueryContent = dynamic(() =>
+  import("./persisted-query-content").then(({ PersistedQueryContent: Content }) => Content),
+);
 
 const getWebSocketProtocol = () => {
   if (typeof window === "undefined") {
@@ -63,8 +65,12 @@ const wsClient = createWSClient({
   url: constructWebsocketUrl(),
 });
 
+const enableTrpcLogging = process.env.NEXT_PUBLIC_HOMARR_TRPC_LOGGING === "true";
+const enableQueryDevtools = process.env.NEXT_PUBLIC_HOMARR_QUERY_DEVTOOLS === "true";
+const enableWidgetQueryPersistence =
+  env.NODE_ENV !== "development" || process.env.NEXT_PUBLIC_HOMARR_PERSIST_WIDGET_CACHE === "true";
+
 export function TRPCReactProvider(props: PropsWithChildren) {
-  const [persister] = useState(() => createWidgetQueryPersister());
   const [queryClient] = useState(() => {
     const client = new QueryClient({
       defaultOptions: {
@@ -73,7 +79,7 @@ export function TRPCReactProvider(props: PropsWithChildren) {
           gcTime: queryCacheDefaultGcTimeMs,
           refetchOnWindowFocus: false,
           refetchOnReconnect: false,
-          retry: 3,
+          retry: env.NODE_ENV === "development" ? 1 : 3,
         },
         mutations: {
           onError(error) {
@@ -92,12 +98,10 @@ export function TRPCReactProvider(props: PropsWithChildren) {
       },
     });
     client.setQueryDefaults([["widget"]], { refetchInterval: queryCacheDefaultRefetchIntervalMs });
-    for (const { definition } of Object.values(widgetImports)) {
-      const def = definition as { refetchInterval?: number | null; queryKey?: QueryKey; kind: string };
-      if (def.refetchInterval === undefined) continue;
-      const key = def.queryKey ?? [["widget", def.kind]];
-      const interval = def.refetchInterval === null ? false : def.refetchInterval * 1000;
-      client.setQueryDefaults(key, { refetchInterval: interval });
+    for (const { queryKey, intervalSeconds } of widgetQueryRefetchIntervals) {
+      client.setQueryDefaults(queryKey, {
+        refetchInterval: intervalSeconds === null ? false : intervalSeconds * 1000,
+      });
     }
     return client;
   });
@@ -107,7 +111,8 @@ export function TRPCReactProvider(props: PropsWithChildren) {
       links: [
         loggerLink({
           enabled: (opts) =>
-            env.NODE_ENV === "development" || (opts.direction === "down" && opts.result instanceof Error),
+            (enableTrpcLogging && env.NODE_ENV === "development") ||
+            (opts.direction === "down" && opts.result instanceof Error),
         }),
         splitLink({
           condition: ({ type }) => type === "subscription",
@@ -149,23 +154,22 @@ export function TRPCReactProvider(props: PropsWithChildren) {
     });
   });
 
+  const hydratedChildren = (
+    <>
+      <ReactQueryStreamedHydration transformer={superjson}>{props.children}</ReactQueryStreamedHydration>
+      {enableQueryDevtools && <ReactQueryDevtools initialIsOpen={false} />}
+    </>
+  );
+
+  const queryContent = enableWidgetQueryPersistence ? (
+    <PersistedQueryContent client={queryClient}>{hydratedChildren}</PersistedQueryContent>
+  ) : (
+    <QueryClientProvider client={queryClient}>{hydratedChildren}</QueryClientProvider>
+  );
+
   return (
     <clientApi.Provider client={trpcClient} queryClient={queryClient}>
-      <PersistQueryClientProvider
-        client={queryClient}
-        persistOptions={{
-          persister,
-          buster: queryCacheBuster,
-          maxAge: queryCacheDefaultGcTimeMs,
-          dehydrateOptions: {
-            shouldDehydrateQuery: (query) =>
-              query.state.status === "success" && isPersistableWidgetQueryKey(query.queryKey),
-          },
-        }}
-      >
-        <ReactQueryStreamedHydration transformer={superjson}>{props.children}</ReactQueryStreamedHydration>
-        <ReactQueryDevtools initialIsOpen={false} />
-      </PersistQueryClientProvider>
+      {queryContent}
     </clientApi.Provider>
   );
 }

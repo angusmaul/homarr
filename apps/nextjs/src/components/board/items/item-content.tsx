@@ -1,6 +1,6 @@
 import type { MutableRefObject } from "react";
-import { useRef } from "react";
-import { Badge, Card } from "@mantine/core";
+import { Suspense, use, useRef } from "react";
+import { Badge, Card, Center, Loader } from "@mantine/core";
 import { useElementSize } from "@mantine/hooks";
 import { QueryErrorResetBoundary, useQueryClient } from "@tanstack/react-query";
 import combineClasses from "clsx";
@@ -10,8 +10,9 @@ import { ErrorBoundary } from "react-error-boundary";
 import { useRequiredBoard } from "@homarr/boards/context";
 import { useEditMode } from "@homarr/boards/edit-mode";
 import { useSettings } from "@homarr/settings";
-import { loadWidgetDynamic, reduceWidgetOptionsWithDefaultValues, widgetImports } from "@homarr/widgets";
+import { loadWidgetDynamic } from "@homarr/widgets/client";
 import { WidgetError } from "@homarr/widgets/errors";
+import { loadWidgetDefinition, reduceWidgetOptionsWithDefinition } from "@homarr/widgets/manifest";
 
 import type { SectionItem } from "~/app/[locale]/boards/_types";
 import classes from "../sections/item.module.css";
@@ -37,29 +38,38 @@ export const BoardItemContent = ({ item }: BoardItemContentProps) => {
 
   return (
     <>
-      <WidgetContextMenu item={item} widgetStateRef={widgetStateRef}>
-        <Card
-          ref={ref}
-          className={combineClasses(
-            classes.itemCard,
-            `${item.kind}-wrapper`,
-            "grid-stack-item-content",
-            item.advancedOptions.customCssClasses.join(" "),
-          )}
-          radius={board.itemRadius}
-          styles={{
-            root: {
-              "--opacity": board.opacity / 100,
-              containerType: "size",
-              overflow: getOverflowFromKind(item.kind),
-              "--border-color": item.advancedOptions.borderColor !== "" ? item.advancedOptions.borderColor : undefined,
-            },
-          }}
-          p={0}
-        >
-          <InnerContent item={item} width={width} height={height} widgetStateRef={widgetStateRef} />
-        </Card>
-      </WidgetContextMenu>
+      <Suspense
+        fallback={
+          <Center ref={ref} className={classes.itemCard} h="100%">
+            <Loader size="sm" />
+          </Center>
+        }
+      >
+        <WidgetContextMenu item={item} widgetStateRef={widgetStateRef}>
+          <Card
+            ref={ref}
+            className={combineClasses(
+              classes.itemCard,
+              `${item.kind}-wrapper`,
+              "grid-stack-item-content",
+              item.advancedOptions.customCssClasses.join(" "),
+            )}
+            radius={board.itemRadius}
+            styles={{
+              root: {
+                "--opacity": board.opacity / 100,
+                containerType: "size",
+                overflow: getOverflowFromKind(item.kind),
+                "--border-color":
+                  item.advancedOptions.borderColor !== "" ? item.advancedOptions.borderColor : undefined,
+              },
+            }}
+            p={0}
+          >
+            <InnerContent item={item} width={width} height={height} widgetStateRef={widgetStateRef} />
+          </Card>
+        </WidgetContextMenu>
+      </Suspense>
       {item.advancedOptions.title?.trim() && (
         <Badge
           pos="absolute"
@@ -96,15 +106,15 @@ const InnerContent = ({ item, ...dimensions }: InnerContentProps) => {
   const settings = useSettings();
   const board = useRequiredBoard();
   const [isEditMode] = useEditMode();
+  const definition = use(loadWidgetDefinition(item.kind));
   const Comp = loadWidgetDynamic(item.kind);
-  const { definition } = widgetImports[item.kind];
-  const options = reduceWidgetOptionsWithDefaultValues(item.kind, settings, item.options);
+  const options = reduceWidgetOptionsWithDefinition(definition, settings, item.options);
   const newItem = { ...item, options };
   const { updateItemOptions } = useItemActions();
   const updateOptions = ({ newOptions }: { newOptions: Record<string, unknown> }) =>
     updateItemOptions({ itemId: item.id, newOptions });
   const widgetSupportsIntegrations =
-    "supportedIntegrations" in definition && definition.supportedIntegrations.length >= 1;
+    "supportedIntegrations" in definition && (definition.supportedIntegrations?.length ?? 0) >= 1;
   const queryClient = useQueryClient();
 
   return (

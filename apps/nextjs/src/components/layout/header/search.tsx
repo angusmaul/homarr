@@ -3,7 +3,7 @@
 import { TextInput, UnstyledButton } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 
-import { openSpotlight } from "@homarr/spotlight";
+import { openSpotlight } from "@homarr/spotlight/open";
 import { useI18n } from "@homarr/translation/client";
 
 import { HeaderButton } from "./button";
@@ -19,6 +19,7 @@ export const DesktopSearchInput = () => {
       w={400}
       size="sm"
       leftSection={<IconSearch size={20} stroke={1.5} />}
+      data-homarr-dev-benchmark-interaction="search"
       onClick={openSpotlight}
       radius="xl"
     >
@@ -29,7 +30,11 @@ export const DesktopSearchInput = () => {
 
 export const MobileSearchButton = () => {
   return (
-    <HeaderButton onClick={openSpotlight} className={classes.mobileSearch}>
+    <HeaderButton
+      onClick={openSpotlight}
+      className={classes.mobileSearch}
+      data-homarr-dev-benchmark-interaction="search"
+    >
       <IconSearch size={20} stroke={1.5} />
     </HeaderButton>
   );

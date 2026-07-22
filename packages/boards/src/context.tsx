@@ -20,7 +20,14 @@ export const BoardProvider = ({
 }: PropsWithChildren<{
   initialBoard: RouterOutputs["board"]["getBoardByName"];
 }>) => {
-  const { data } = clientApi.board.getBoardByName.useQuery({ name: initialBoard.name }, { initialData: initialBoard });
+  const { data } = clientApi.board.getBoardByName.useQuery(
+    { name: initialBoard.name },
+    {
+      initialData: initialBoard,
+      staleTime: process.env.NODE_ENV === "development" ? 5_000 : 2_000,
+      refetchOnMount: false,
+    },
+  );
 
   // Update the board name so it can be used within updateBoard method
   updateBoardName(initialBoard.name);
