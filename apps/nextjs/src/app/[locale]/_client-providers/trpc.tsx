@@ -32,10 +32,10 @@ import { env } from "@homarr/common/env";
 import { showWarningNotification } from "@homarr/notifications";
 import { widgetQueryRefetchIntervals } from "@homarr/widgets/refetch-intervals";
 
-const ReactQueryDevtools = dynamic(
-  () => import("@tanstack/react-query-devtools").then(({ ReactQueryDevtools: Devtools }) => Devtools),
-  { ssr: false },
-);
+const DevelopmentTools =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("./development-tools").then(({ DevelopmentTools: Tools }) => Tools), { ssr: false })
+    : () => null;
 const PersistedQueryContent = dynamic(() =>
   import("./persisted-query-content").then(({ PersistedQueryContent: Content }) => Content),
 );
@@ -66,7 +66,8 @@ const wsClient = createWSClient({
 });
 
 const enableTrpcLogging = process.env.NEXT_PUBLIC_HOMARR_TRPC_LOGGING === "true";
-const enableQueryDevtools = process.env.NEXT_PUBLIC_HOMARR_QUERY_DEVTOOLS === "true";
+const enableDevelopmentTools =
+  process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_HOMARR_DEVTOOLS !== "false";
 const enableWidgetQueryPersistence =
   env.NODE_ENV !== "development" || process.env.NEXT_PUBLIC_HOMARR_PERSIST_WIDGET_CACHE === "true";
 
@@ -157,7 +158,7 @@ export function TRPCReactProvider(props: PropsWithChildren) {
   const hydratedChildren = (
     <>
       <ReactQueryStreamedHydration transformer={superjson}>{props.children}</ReactQueryStreamedHydration>
-      {enableQueryDevtools && <ReactQueryDevtools initialIsOpen={false} />}
+      {enableDevelopmentTools && <DevelopmentTools />}
     </>
   );
 

@@ -22,14 +22,14 @@ This is especially useful for [docker secrets](https://docs.docker.com/engine/sw
 ## Local development
 
 The default `pnpm dev` command is optimized for the UI: background services, browser analytics, verbose tRPC logs,
-React Query Devtools, and remote widget-cache persistence are disabled. Enable the following only when you need to
-debug those paths:
+and remote widget-cache persistence are disabled. The unified TanStack Devtools shell is available by default in
+development and hosts both the TanStack Query inspector and Homarr-specific diagnostics.
 
 | Environment Variable                      | Description                                                                                               | Default                |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------- |
 | `HOMARR_EMBEDDED_SERVICES`                | Start the task runner and WebSocket server inside Next.js. Use `pnpm dev:full` when needed.               | `false` in development |
 | `NEXT_PUBLIC_HOMARR_TRPC_LOGGING`         | Log every browser-side tRPC request.                                                                      | `false`                |
-| `NEXT_PUBLIC_HOMARR_QUERY_DEVTOOLS`       | Load the React Query Devtools bundle.                                                                     | `false`                |
+| `NEXT_PUBLIC_HOMARR_DEVTOOLS`             | Load the unified TanStack Devtools shell. Set to `false` to disable it.                                   | `true` in development  |
 | `NEXT_PUBLIC_HOMARR_PERSIST_WIDGET_CACHE` | Persist widget query results through the server.                                                          | `false` in development |
 | `HOMARR_DEV_STRICT_MODE`                  | Disable React Strict Mode for an isolated development benchmark. Keep enabled for normal development.     | `true`                 |
 | `HOMARR_SERVER_COMPONENTS_HMR_CACHE`      | Toggle Next.js Server Components HMR cache for A/B testing.                                               | `true`                 |
