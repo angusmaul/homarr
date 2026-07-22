@@ -4,9 +4,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: ["*"]
-  pull_request_target:
-    types: [closed]
-    branches: ["*"]
   push:
     branches: [main, dev, beta, next]
   merge_group:
@@ -529,13 +526,13 @@ jobs:
 
   cleanup:
     name: Clean up preview image
-    if: github.event_name == 'pull_request_target' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'cleanup')
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'cleanup'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       packages: write
     env:
-      IMAGE_TAG: pr-${{ github.event.pull_request.number || inputs.pr_number }}
+      IMAGE_TAG: pr-${{ inputs.pr_number }}
     steps:
       - name: Validate cleanup input
         if: github.event_name == 'workflow_dispatch'
