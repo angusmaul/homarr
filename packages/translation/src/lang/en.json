@@ -5699,6 +5699,9 @@
       },
       "tools": {
         "label": "Tools",
+        "backup": {
+          "label": "Backup"
+        },
         "tasks": {
           "label": "Tasks"
         },
