@@ -163,7 +163,9 @@ jobs:
         run: pnpm turbo run lint --affected --continue=dependencies-successful
 
       - name: Typecheck affected workspaces
-        run: pnpm turbo run typecheck --affected --continue=dependencies-successful
+        # Prevent TS7 checker processes from oversubscribing the four-core
+        # GitHub-hosted runner. This does not constrain local or production builds.
+        run: pnpm turbo run typecheck --affected --concurrency=4 --continue=dependencies-successful -- --checkers 1
 
       - name: Build affected workspaces on branch pushes
         if: github.event_name == 'push'
