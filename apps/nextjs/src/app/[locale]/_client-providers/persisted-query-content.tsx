@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 
-import { isPersistableWidgetQueryKey, queryCacheBuster, queryCacheDefaultGcTimeMs } from "@homarr/api/query-cache";
+import { isPersistableWidgetQueryKey, queryCacheBuster, queryCachePersistenceMaxAgeMs } from "@homarr/api/query-cache";
 
 import { createWidgetQueryPersister } from "./query-cache-persister";
 
@@ -22,7 +22,7 @@ export function PersistedQueryContent({ client, children }: PersistedQueryConten
       persistOptions={{
         persister,
         buster: queryCacheBuster,
-        maxAge: queryCacheDefaultGcTimeMs,
+        maxAge: queryCachePersistenceMaxAgeMs,
         dehydrateOptions: {
           shouldDehydrateQuery: (query) =>
             query.state.status === "success" && isPersistableWidgetQueryKey(query.queryKey),

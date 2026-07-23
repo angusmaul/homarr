@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { IntegrationRequestError } from "../../base/errors/http/integration-request-error";
@@ -226,6 +228,20 @@ describe("TrueNasIntegration", () => {
 
     const authPayload = ws.sentPayloads.find((payload) => String(payload.method).startsWith("auth."));
     expect(authPayload).toMatchObject({ method: "auth.login", params: ["root", "secret"] });
+  });
+
+  test("reconnects after the cached socket has been idle for ten minutes", async () => {
+    const now = Date.now();
+    const nowSpy = vi.spyOn(Date, "now").mockReturnValue(now);
+    const integration = createIntegration(credentials);
+
+    await integration.getSystemInfoAsync();
+    const initialConnectionCount = ws.constructedUrls.length;
+    nowSpy.mockReturnValue(now + 10 * 60 * 1000 + 1);
+    await integration.getSystemInfoAsync();
+
+    expect(ws.constructedUrls.length).toBeGreaterThan(initialConnectionCount);
+    nowSpy.mockRestore();
   });
 
   test("falls back to the legacy websocket API when the JSON-RPC endpoint is unavailable", async () => {

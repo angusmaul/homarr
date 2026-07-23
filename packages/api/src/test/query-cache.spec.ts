@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
 
@@ -10,6 +12,7 @@ import {
   isPersistableWidgetQueryKey,
   queryCacheDefaultStaleTimeMs,
   queryCacheMaxValueBytes,
+  queryCachePersistenceMaxAgeMs,
 } from "@homarr/api/query-cache";
 
 import { queryCacheRouter } from "../router/query-cache";
@@ -93,7 +96,7 @@ describe("queryCacheRouter", () => {
       session.user.id,
       "board-1",
       "cached-value",
-      expect.any(Number),
+      queryCachePersistenceMaxAgeMs,
       queryCacheMaxValueBytes,
     );
 

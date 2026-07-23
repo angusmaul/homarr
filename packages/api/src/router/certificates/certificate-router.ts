@@ -7,6 +7,7 @@ import {
   addCustomRootCertificateAsync,
   removeCustomRootCertificateAsync,
 } from "@homarr/core/infrastructure/certificates";
+import { invalidateCertificateAgents } from "@homarr/core/infrastructure/http";
 import { createLogger } from "@homarr/core/infrastructure/logs";
 import { and, eq } from "@homarr/db";
 import { trustedCertificateHostnames } from "@homarr/db/schema";
@@ -43,6 +44,7 @@ export const certificateRouter = createTRPCRouter({
       }
 
       await addCustomRootCertificateAsync(input.file.name, content);
+      invalidateCertificateAgents();
 
       logger.info("Added trusted certificate", {
         subject: x509Certificate.subject,
@@ -75,6 +77,7 @@ export const certificateRouter = createTRPCRouter({
         thumbprint: x509Certificate.fingerprint256,
         certificate: input.certificate,
       });
+      invalidateCertificateAgents();
 
       logger.info("Added trusted hostname", {
         subject: x509Certificate.subject,
@@ -99,6 +102,7 @@ export const certificateRouter = createTRPCRouter({
             eq(trustedCertificateHostnames.thumbprint, input.thumbprint),
           ),
         );
+      invalidateCertificateAgents();
 
       logger.info("Removed trusted hostname", {
         hostname: input.hostname,
@@ -121,6 +125,7 @@ export const certificateRouter = createTRPCRouter({
       await ctx.db
         .delete(trustedCertificateHostnames)
         .where(eq(trustedCertificateHostnames.thumbprint, certificate.fingerprint256));
+      invalidateCertificateAgents();
 
       logger.info("Removed trusted certificate", {
         fileName: input.fileName,

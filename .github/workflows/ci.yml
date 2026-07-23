@@ -19,6 +19,7 @@ on:
           - publish
           - cleanup
           - benchmark
+          - runtime-memory
       pr_number:
         description: PR number for publish or cleanup
         required: false
@@ -76,6 +77,36 @@ on:
         required: false
         default: true
         type: boolean
+      runtime_next_mode:
+        description: Next.js production bundler for runtime-memory benchmark
+        required: false
+        default: default
+        type: choice
+        options:
+          - default
+          - turbopack
+          - webpack
+      runtime_next_cache_mb:
+        description: Next.js in-memory server cache size in MiB for runtime benchmark
+        required: false
+        default: "10"
+        type: string
+      runtime_next_version:
+        description: Next.js version for the runtime-memory A/B
+        required: false
+        default: workspace
+        type: choice
+        options:
+          - workspace
+          - 16.2.9
+      runtime_settle_minutes:
+        description: Idle/soak duration after the representative workload
+        required: false
+        default: "10"
+        type: choice
+        options:
+          - "10"
+          - "120"
 
 permissions:
   contents: read
@@ -94,7 +125,7 @@ env:
 jobs:
   fast-static:
     name: Fast static checks
-    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
+    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark' && inputs.operation != 'runtime-memory'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -143,7 +174,7 @@ jobs:
 
   unit-tests:
     name: Unit tests
-    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
+    if: github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark' && inputs.operation != 'runtime-memory'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -165,7 +196,7 @@ jobs:
 
   fast-gate:
     name: Fast gate
-    if: always() && github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark'))
+    if: always() && github.event_name != 'pull_request_target' && (github.event_name != 'workflow_dispatch' || (inputs.operation != 'cleanup' && inputs.operation != 'benchmark' && inputs.operation != 'runtime-memory'))
     needs: [fast-static, unit-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -275,7 +306,17 @@ jobs:
             --tag homarr-ci --tag homarr-e2e "${secret_args[@]}" .
           echo "digest=$(docker image inspect homarr-ci --format '{{.Id}}')" >> "$GITHUB_OUTPUT"
 
-      - name: Update preview image PR comment
+      - name: Show preview image result
+        env:
+          IMAGE_REF: ${{ steps.preview.outputs.image_ref }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}
+        run: |
+          echo "Preview image (amd64): ${IMAGE_REF}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: ${SOURCE_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Digest: ${IMAGE_DIGEST}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Announce amd64 preview image
         if: "!env.ACT"
         uses: actions/github-script@v8
         env:
@@ -290,10 +331,151 @@ jobs:
             const body = `${marker}
             ## Homarr preview image ready
 
-            - Image: \`${IMAGE_REF}\`
-            - Exact digest: \`${IMAGE_REF}@${IMAGE_DIGEST}\`
+            - amd64 image: \`${IMAGE_REF}@${IMAGE_DIGEST}\`
+            - arm64 image: building
             - Source: \`${SOURCE_SHA}\`
-            - Pull: \`docker pull ${IMAGE_REF}\`
+
+            The amd64 image is available now. CI will update this comment when the native arm64 image and multi-platform tag are ready.`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(PR_NUMBER),
+              per_page: 100,
+            });
+            const existing = comments.find((comment) =>
+              comment.user?.login === "github-actions[bot]" && comment.body?.includes(marker),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: Number(PR_NUMBER),
+                body,
+              });
+            }
+
+  preview-image-arm64:
+    name: Preview image arm64
+    if: |
+      github.event.act != true &&
+      (
+        (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+        (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish')
+      )
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || inputs.ref || '' }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push arm64 preview by digest
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          network: host
+          platforms: linux/arm64
+          outputs: type=image,"name=${{ env.PREVIEW_IMAGE }}",push-by-digest=true,name-canonical=true,push=true
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.event.pull_request.head.sha || inputs.ref || github.sha }}
+            org.opencontainers.image.ref.name=pr-${{ github.event.pull_request.number || inputs.pr_number || 'none' }}
+          cache-from: type=gha,scope=homarr-linux-arm64
+          cache-to: type=gha,scope=homarr-linux-arm64,mode=max
+          secrets: |
+            TURBO_API=${{ secrets.TURBO_API }}
+            TURBO_TEAM=${{ secrets.TURBO_TEAM }}
+            TURBO_TOKEN=${{ secrets.TURBO_TOKEN }}
+            TURBO_REMOTE_CACHE_SIGNATURE_KEY=${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+
+      - name: Show arm64 preview result
+        env:
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          echo "Preview image arm64 digest: ${IMAGE_DIGEST}" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-preview-manifest:
+    name: Publish preview manifest
+    needs: [preview-image, preview-image-arm64]
+    if: |
+      always() &&
+      needs.preview-image.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      packages: write
+      pull-requests: write
+    steps:
+      - name: Log in to GHCR
+        if: needs.preview-image-arm64.result == 'success'
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish multi-platform tag
+        if: needs.preview-image-arm64.result == 'success'
+        env:
+          IMAGE_REF: ${{ needs.preview-image.outputs.image_ref }}
+          AMD64_DIGEST: ${{ needs.preview-image.outputs.digest }}
+          ARM64_DIGEST: ${{ needs.preview-image-arm64.outputs.digest }}
+          ARM64_RESULT: ${{ needs.preview-image-arm64.result }}
+        run: |
+          docker buildx imagetools create -t "$IMAGE_REF" \
+            "${PREVIEW_IMAGE}@${AMD64_DIGEST}" \
+            "${PREVIEW_IMAGE}@${ARM64_DIGEST}"
+
+      - name: Update preview image PR comment
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          IMAGE_REF: ${{ needs.preview-image.outputs.image_ref }}
+          AMD64_DIGEST: ${{ needs.preview-image.outputs.digest }}
+          ARM64_DIGEST: ${{ needs.preview-image-arm64.outputs.digest }}
+          ARM64_RESULT: ${{ needs.preview-image-arm64.result }}
+          SOURCE_SHA: ${{ needs.preview-image.outputs.source_sha }}
+        with:
+          script: |
+            const marker = "<!-- homarr-preview-image -->";
+            const { PR_NUMBER, IMAGE_REF, AMD64_DIGEST, ARM64_DIGEST, ARM64_RESULT, SOURCE_SHA } = process.env;
+            const arm64Line = ARM64_RESULT === "success"
+              ? `- arm64 digest: \`${IMAGE_REF}@${ARM64_DIGEST}\``
+              : `- arm64 image: unavailable (${ARM64_RESULT})`;
+            const body = `${marker}
+            ## Homarr preview image ready
+
+            - Image: \`${IMAGE_REF}\`
+            - amd64 digest: \`${IMAGE_REF}@${AMD64_DIGEST}\`
+            ${arm64Line}
+            - Source: \`${SOURCE_SHA}\`
+            - Pull native image: \`docker pull ${IMAGE_REF}\`
 
             Published by CI at ${new Date().toISOString()}.`;
             const comments = await github.paginate(github.rest.issues.listComments, {
@@ -320,16 +502,6 @@ jobs:
                 body,
               });
             }
-
-      - name: Show preview image result
-        env:
-          IMAGE_REF: ${{ steps.preview.outputs.image_ref }}
-          SOURCE_SHA: ${{ steps.source.outputs.sha }}
-          IMAGE_DIGEST: ${{ steps.build.outputs.digest || steps.act-build.outputs.digest }}
-        run: |
-          echo "Preview image: ${IMAGE_REF}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Source: ${SOURCE_SHA}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Digest: ${IMAGE_DIGEST}" >> "$GITHUB_STEP_SUMMARY"
 
   container:
     name: Container and E2E
@@ -525,6 +697,146 @@ jobs:
       - name: Show Act benchmark result
         if: env.ACT
         run: echo "Act validated the benchmark path; external cache/artifact writes are disabled locally."
+
+  runtime-memory:
+    name: Runtime memory (${{ matrix.arch }}, ${{ matrix.variant }})
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'runtime-memory'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            variant: full
+            platform: linux/amd64
+            runner: ubuntu-latest
+            embedded_services: "true"
+            run_in_act: true
+          - arch: arm64
+            variant: full
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            embedded_services: "true"
+            run_in_act: false
+          - arch: amd64
+            variant: no-embedded-services
+            platform: linux/amd64
+            runner: ubuntu-latest
+            embedded_services: "false"
+            run_in_act: false
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    steps:
+      - name: Start runtime benchmark timer
+        run: echo "RUNTIME_BENCHMARK_RUNNER_START_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        if: "!env.ACT"
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || '' }}
+
+      - name: Setup
+        if: matrix.run_in_act || !env.ACT
+        uses: ./tooling/github/setup
+
+      - name: Copy environment defaults
+        if: matrix.run_in_act || !env.ACT
+        run: cp .env.example .env
+
+      - name: Set up Docker Buildx
+        if: matrix.run_in_act || !env.ACT
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build native runtime benchmark image
+        if: matrix.run_in_act || !env.ACT
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          network: host
+          platforms: ${{ matrix.platform }}
+          load: true
+          push: false
+          tags: homarr-runtime-memory
+          build-args: |
+            HOMARR_NEXT_BUILD_BUNDLER=${{ inputs.runtime_next_mode || 'default' }}
+            HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB=${{ inputs.runtime_next_cache_mb || '10' }}
+            HOMARR_NEXT_VERSION=${{ inputs.runtime_next_version || 'workspace' }}
+            HOMARR_USE_TYPESCRIPT_CLI=${{ inputs.runtime_next_version == '16.2.9' && 'false' || 'true' }}
+          cache-from: type=gha,scope=homarr-runtime-${{ matrix.arch }}
+          cache-to: type=gha,scope=homarr-runtime-${{ matrix.arch }},mode=max
+          secrets: |
+            TURBO_API=${{ secrets.TURBO_API }}
+            TURBO_TEAM=${{ secrets.TURBO_TEAM }}
+            TURBO_TOKEN=${{ secrets.TURBO_TOKEN }}
+            TURBO_REMOTE_CACHE_SIGNATURE_KEY=${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}
+
+      - name: Cache Playwright browsers
+        if: "!env.ACT"
+        id: playwright-runtime-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-runtime-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install Playwright Chromium
+        if: (matrix.run_in_act || !env.ACT) && (steps.playwright-runtime-cache.outputs.cache-hit != 'true' || env.ACT)
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: (matrix.run_in_act || !env.ACT) && steps.playwright-runtime-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+
+      - name: Run production runtime-memory benchmark
+        if: matrix.run_in_act || !env.ACT
+        env:
+          RUNTIME_BENCHMARK_IMAGE: homarr-runtime-memory
+          RUNTIME_BENCHMARK_OUTPUT_DIR: runtime-memory-results
+          RUNTIME_BENCHMARK_SETTLE_MS: ${{ inputs.runtime_settle_minutes == '120' && '7200000' || '600000' }}
+          RUNTIME_BENCHMARK_MAX_STARTUP_MB: 200
+          RUNTIME_BENCHMARK_MAX_SETTLED_MB: 300
+          RUNTIME_BENCHMARK_MAX_GROWTH_PERCENT: 20
+          RUNTIME_BENCHMARK_NEXT_MODE: ${{ inputs.runtime_next_mode || 'default' }}
+          RUNTIME_BENCHMARK_NEXT_CACHE_MB: ${{ inputs.runtime_next_cache_mb || '10' }}
+          RUNTIME_BENCHMARK_EMBEDDED_SERVICES: ${{ matrix.embedded_services }}
+        run: pnpm ci:benchmark:runtime
+
+      - name: Upload runtime-memory benchmark
+        if: always() && !env.ACT
+        uses: actions/upload-artifact@v7
+        with:
+          name: runtime-memory-${{ matrix.arch }}-${{ matrix.variant }}
+          path: runtime-memory-results/
+          retention-days: 14
+
+  runtime-memory-summary:
+    name: Runtime memory summary
+    needs: runtime-memory
+    if: always() && !github.event.act && github.event_name == 'workflow_dispatch' && inputs.operation == 'runtime-memory'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Download runtime-memory results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: runtime-memory-*
+          path: runtime-memory-results
+
+      - name: Report aggregate runner time
+        run: |
+          result_files=()
+          while IFS= read -r file; do result_files+=("$file"); done < <(find runtime-memory-results -name runtime-memory.json -type f)
+          test "${#result_files[@]}" -gt 0
+          total_ms=$(jq -s 'map(.runnerElapsedMs // 0) | add' "${result_files[@]}")
+          {
+            echo "## Runtime memory runner cost"
+            echo
+            echo "Measured variants: ${#result_files[@]}"
+            echo "Aggregate runner time: $(awk -v ms=\"$total_ms\" 'BEGIN { printf \"%.2f minutes\", ms / 60000 }')"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   cleanup:
     name: Clean up preview image

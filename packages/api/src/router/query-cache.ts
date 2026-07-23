@@ -4,7 +4,7 @@ import { eq } from "@homarr/db";
 import { boards } from "@homarr/db/schema";
 import { removeQueryCacheAsync, setQueryCacheAsync } from "@homarr/redis";
 
-import { queryCacheDefaultGcTimeMs, queryCacheMaxValueBytes } from "../query-cache";
+import { queryCacheMaxValueBytes, queryCachePersistenceMaxAgeMs } from "../query-cache";
 import { createTRPCRouter, internalProcedure } from "../trpc";
 import { throwIfActionForbiddenAsync } from "./board/board-access";
 
@@ -29,7 +29,7 @@ export const queryCacheRouter = createTRPCRouter({
         userId,
         input.boardId,
         input.value,
-        queryCacheDefaultGcTimeMs,
+        queryCachePersistenceMaxAgeMs,
         queryCacheMaxValueBytes,
       ),
     };

@@ -18,6 +18,9 @@ import { trueNasApis } from "./truenas-api";
 const logger = createLogger({ module: "trueNasClient" });
 
 const REQUEST_TIMEOUT_MS = 5000;
+const MAX_CACHED_INTEGRATIONS = 100;
+const CONNECTION_IDLE_TTL_MS = 10 * 60 * 1000;
+const API_CACHE_TTL_MS = 60 * 60 * 1000;
 
 type CertificateOptions = IntegrationTestingInput["options"];
 
@@ -33,8 +36,8 @@ export type TrueNasCredentials = { apiKey: string } | { username: string; passwo
 export class TrueNasClient {
   // Keyed by integration id. The value is the in-flight connection promise so concurrent
   // callers reuse a single socket instead of racing to open duplicates.
-  private static readonly connectionMap = new Map<string, Promise<TrueNasSocket>>();
-  private static readonly apiMap = new Map<string, TrueNasApi>();
+  private static readonly connectionMap = new Map<string, { promise: Promise<TrueNasSocket>; lastUsedAt: number }>();
+  private static readonly apiMap = new Map<string, { api: TrueNasApi; expiresAt: number }>();
 
   constructor(
     private readonly id: string,
@@ -66,21 +69,37 @@ export class TrueNasClient {
   }
 
   private getSocketAsync(): Promise<TrueNasSocket> {
-    let connection = TrueNasClient.connectionMap.get(this.id);
-    if (!connection) {
-      connection = this.connectAndAuthenticateAsync();
-      TrueNasClient.connectionMap.set(this.id, connection);
+    const now = Date.now();
+    for (const [id, cached] of TrueNasClient.connectionMap) {
+      if (now - cached.lastUsedAt < CONNECTION_IDLE_TTL_MS) continue;
+      TrueNasClient.connectionMap.delete(id);
+      cached.promise.then((socket) => socket.close()).catch(() => undefined);
+    }
+
+    let cached = TrueNasClient.connectionMap.get(this.id);
+    if (!cached) {
+      const promise = this.connectAndAuthenticateAsync();
+      if (TrueNasClient.connectionMap.size >= MAX_CACHED_INTEGRATIONS) {
+        const oldestId = TrueNasClient.connectionMap.keys().next().value;
+        const oldestConnection = oldestId ? TrueNasClient.connectionMap.get(oldestId) : undefined;
+        if (oldestId) TrueNasClient.connectionMap.delete(oldestId);
+        oldestConnection?.promise.then((socket) => socket.close()).catch(() => undefined);
+      }
+      cached = { promise, lastUsedAt: now };
+      TrueNasClient.connectionMap.set(this.id, cached);
 
       const evict = () => {
-        if (TrueNasClient.connectionMap.get(this.id) === connection) {
+        if (TrueNasClient.connectionMap.get(this.id)?.promise === promise) {
           TrueNasClient.connectionMap.delete(this.id);
         }
       };
       // Reconnect on the next request once this attempt fails or the server drops the socket.
-      connection.then((socket) => socket.onClose(evict), evict);
+      promise.then((socket) => socket.onClose(evict), evict);
+    } else {
+      cached.lastUsedAt = now;
     }
 
-    return connection;
+    return cached.promise;
   }
 
   private async connectAndAuthenticateAsync(): Promise<TrueNasSocket> {
@@ -100,7 +119,7 @@ export class TrueNasClient {
     if (!connection) return;
 
     TrueNasClient.connectionMap.delete(this.id);
-    connection.then((socket) => socket.close()).catch(() => undefined);
+    connection.promise.then((socket) => socket.close()).catch(() => undefined);
   }
 
   /**
@@ -111,9 +130,10 @@ export class TrueNasClient {
    */
   private async openSocketAsync(certificate: CertificateOptions): Promise<TrueNasSocket> {
     const cachedApi = TrueNasClient.apiMap.get(this.id);
-    if (cachedApi) {
-      return openTrueNasSocketAsync(this.webSocketUrl(cachedApi.path), cachedApi, certificate);
+    if (cachedApi && cachedApi.expiresAt > Date.now()) {
+      return openTrueNasSocketAsync(this.webSocketUrl(cachedApi.api.path), cachedApi.api, certificate);
     }
+    TrueNasClient.apiMap.delete(this.id);
 
     try {
       const socket = await openTrueNasSocketAsync(
@@ -121,7 +141,7 @@ export class TrueNasClient {
         trueNasApis.jsonRpc,
         certificate,
       );
-      TrueNasClient.apiMap.set(this.id, trueNasApis.jsonRpc);
+      this.cacheApi(trueNasApis.jsonRpc);
       return socket;
     } catch (error) {
       if (error instanceof RequestError) throw error;
@@ -134,9 +154,17 @@ export class TrueNasClient {
         trueNasApis.legacy,
         certificate,
       );
-      TrueNasClient.apiMap.set(this.id, trueNasApis.legacy);
+      this.cacheApi(trueNasApis.legacy);
       return socket;
     }
+  }
+
+  private cacheApi(api: TrueNasApi) {
+    if (!TrueNasClient.apiMap.has(this.id) && TrueNasClient.apiMap.size >= MAX_CACHED_INTEGRATIONS) {
+      const oldestId = TrueNasClient.apiMap.keys().next().value;
+      if (oldestId) TrueNasClient.apiMap.delete(oldestId);
+    }
+    TrueNasClient.apiMap.set(this.id, { api, expiresAt: Date.now() + API_CACHE_TTL_MS });
   }
 
   /**

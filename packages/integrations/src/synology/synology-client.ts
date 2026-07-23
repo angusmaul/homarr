@@ -29,6 +29,8 @@ import {
 const logger = createLogger({ module: "synologyClient" });
 
 const AUTH_SESSION_NAME = "DownloadStation";
+const MAX_API_DEFINITION_CACHE_ENTRIES = 100;
+const API_DEFINITION_CACHE_TTL_MS = 60 * 60 * 1000;
 
 type ApiDefinition = {
   cgiPath: string;
@@ -47,7 +49,7 @@ type SynologyClientOptions = {
   sessionStore: SessionStore<StoredSession>;
 };
 
-const apiDefinitionCache = new Map<string, ApiDefinition>();
+const apiDefinitionCache = new Map<string, { definition: ApiDefinition; expiresAt: number }>();
 
 export class SynologyClient {
   private readonly integrationId: string;
@@ -334,9 +336,13 @@ export class SynologyClient {
 
   private async getApiDefinitionAsync(apiName: string): Promise<ApiDefinition> {
     const cacheKey = `${this.integrationId}:${apiName}`;
-    const cachedDefinition = apiDefinitionCache.get(cacheKey);
-    if (cachedDefinition) {
-      return cachedDefinition;
+    const now = Date.now();
+    const cached = apiDefinitionCache.get(cacheKey);
+    if (cached && cached.expiresAt > now) {
+      return cached.definition;
+    }
+    for (const [key, entry] of apiDefinitionCache) {
+      if (entry.expiresAt <= now) apiDefinitionCache.delete(key);
     }
 
     const infoUrl = new URL(`${this.baseUrl}/webapi/query.cgi`);
@@ -369,7 +375,11 @@ export class SynologyClient {
       cgiPath: apiDefinition.path,
       maxVersion: apiDefinition.maxVersion,
     };
-    apiDefinitionCache.set(cacheKey, definition);
+    if (apiDefinitionCache.size >= MAX_API_DEFINITION_CACHE_ENTRIES) {
+      const oldestKey = apiDefinitionCache.keys().next().value;
+      if (oldestKey) apiDefinitionCache.delete(oldestKey);
+    }
+    apiDefinitionCache.set(cacheKey, { definition, expiresAt: now + API_DEFINITION_CACHE_TTL_MS });
     return definition;
   }
 }

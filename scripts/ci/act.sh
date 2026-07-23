@@ -7,10 +7,11 @@ case "$mode" in
   fast) job="fast-gate" ;;
   docker) job="container" ;;
   benchmark) job="benchmark" ;;
+  runtime-memory) job="runtime-memory" ;;
   all) job="" ;;
   cleanup) job="cleanup" ;;
   *)
-    echo "Usage: $0 {fast|docker|benchmark|all|cleanup}" >&2
+    echo "Usage: $0 {fast|docker|benchmark|runtime-memory|all|cleanup}" >&2
     exit 2
     ;;
 esac
@@ -65,11 +66,25 @@ elif [[ "$mode" == "benchmark" ]]; then
   "repository": { "full_name": "homarr-labs/homarr" }
 }
 EOF
+elif [[ "$mode" == "runtime-memory" ]]; then
+  event_name="workflow_dispatch"
+  cat >"$event_file" <<EOF
+{
+  "act": true,
+  "inputs": {
+    "operation": "runtime-memory",
+    "pr_number": "",
+    "ref": ""
+  },
+  "repository": { "full_name": "homarr-labs/homarr" }
+}
+EOF
 else
   event_name="pull_request"
   safe_ref=$(json_escape "$head_ref")
   cat >"$event_file" <<EOF
 {
+  "act": true,
   "action": "synchronize",
   "number": 1,
   "repository": { "full_name": "homarr-labs/homarr" },
@@ -93,6 +108,7 @@ args=(
   --workflows .github/workflows/ci.yml
   --eventpath "$event_file"
   --platform "ubuntu-latest=$runner_image"
+  --platform "ubuntu-24.04-arm=$runner_image"
   --container-architecture linux/amd64
   --bind
 )

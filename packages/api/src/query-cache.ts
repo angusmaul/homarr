@@ -6,7 +6,8 @@ import type { QueryKey } from "@tanstack/react-query";
 export const queryCacheDefaultStaleTimeMs = process.env.NODE_ENV === "development" ? 5_000 : 2_000;
 export const queryCacheDefaultRefetchIntervalMs = 30_000;
 export const queryCacheDefaultGcTimeMs = 1000 * 60 * 60 * 24;
-export const queryCacheMaxValueBytes = 1024 * 1024;
+export const queryCachePersistenceMaxAgeMs = 1000 * 60 * 60;
+export const queryCacheMaxValueBytes = 256 * 1024;
 export const queryCacheStoragePrefix = "homarr-widget-query";
 export const queryCacheBuster = "v2-superjson";
 

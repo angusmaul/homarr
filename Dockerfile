@@ -55,6 +55,14 @@ COPY packages/validation/package.json packages/validation/package.json
 COPY packages/widgets/package.json packages/widgets/package.json
 COPY tooling/github/package.json tooling/github/package.json
 COPY tooling/typescript/package.json tooling/typescript/package.json
+
+ARG HOMARR_NEXT_VERSION='workspace'
+RUN if [ "$HOMARR_NEXT_VERSION" != 'workspace' ]; then \
+      sed -i -E "s/^  next: .*/  next: $HOMARR_NEXT_VERSION/" pnpm-workspace.yaml && \
+      sed -i -E "s/^  typescript: .*/  typescript: 6.0.3/" pnpm-workspace.yaml && \
+      pnpm install --lockfile-only --no-frozen-lockfile --config.minimum-release-age=0; \
+    fi
+
 # Workaround for pnpm/pnpm#5268: pnpm fetch crashes when patchedDependencies
 # are configured with nodeLinker: hoisted. The applyPatchToDir function tries
 # to chdir into node_modules/<pkg> which doesn't exist during fetch (only the
@@ -79,12 +87,20 @@ ARG SKIP_ENV_VALIDATION='true'
 ARG CI='true'
 ARG DISABLE_REDIS_LOGS='true'
 ARG TARGETPLATFORM
+ARG HOMARR_NEXT_BUILD_BUNDLER='default'
+ARG HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB='10'
+ARG HOMARR_USE_TYPESCRIPT_CLI='true'
 
 RUN --mount=type=secret,id=TURBO_API,env=TURBO_API \
     --mount=type=secret,id=TURBO_TEAM,env=TURBO_TEAM \
     --mount=type=secret,id=TURBO_TOKEN,env=TURBO_TOKEN \
     --mount=type=secret,id=TURBO_REMOTE_CACHE_SIGNATURE_KEY,env=TURBO_REMOTE_CACHE_SIGNATURE_KEY \
-    TURBO_PLATFORM="${TARGETPLATFORM:-linux/amd64}" pnpm turbo run build build:migrations \
+    TURBO_PLATFORM="${TARGETPLATFORM:-linux/amd64}" \
+    HOMARR_NEXT_BUILD_BUNDLER="${HOMARR_NEXT_BUILD_BUNDLER}" \
+    HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB="${HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB}" \
+    HOMARR_NEXT_VERSION="${HOMARR_NEXT_VERSION}" \
+    HOMARR_USE_TYPESCRIPT_CLI="${HOMARR_USE_TYPESCRIPT_CLI}" \
+      pnpm turbo run build build:migrations \
       --filter=@homarr/nextjs --filter=@homarr/cli --filter=@homarr/db
 
 FROM base AS runner

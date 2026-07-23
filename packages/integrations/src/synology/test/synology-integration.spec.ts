@@ -509,6 +509,31 @@ describe("SynologyIntegration.listStorageVolumesAsync", () => {
   });
 });
 
+describe("SynologyIntegration API definition cache", () => {
+  test("refreshes API definitions after one hour", async () => {
+    mockSuccessfulFlow();
+    const now = Date.now();
+    const nowSpy = vi.spyOn(Date, "now").mockReturnValue(now);
+    const integration = createIntegration();
+
+    await integration.getSystemInfoAsync();
+    const initialDefinitionRequests = mockFetch.mock.calls.filter(([url]) => {
+      const value = toUrlString(url);
+      return getApiFromUrl(value) === "SYNO.API.Info" && getMethodFromUrl(value) === "query";
+    }).length;
+
+    nowSpy.mockReturnValue(now + 60 * 60 * 1000 + 1);
+    await integration.getSystemInfoAsync();
+    const refreshedDefinitionRequests = mockFetch.mock.calls.filter(([url]) => {
+      const value = toUrlString(url);
+      return getApiFromUrl(value) === "SYNO.API.Info" && getMethodFromUrl(value) === "query";
+    }).length;
+
+    expect(refreshedDefinitionRequests).toBeGreaterThan(initialDefinitionRequests);
+    nowSpy.mockRestore();
+  });
+});
+
 describe("SynologyIntegration authentication", () => {
   test("rejects two-factor authentication during login", async () => {
     mockFetch.mockImplementation((url) => {

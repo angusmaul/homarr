@@ -35,6 +35,7 @@ development and hosts both the TanStack Query inspector and Homarr-specific diag
 | `HOMARR_DEV_STRICT_MODE`                  | Disable React Strict Mode for an isolated development benchmark. Keep enabled for normal development.     | `true`                 |
 | `HOMARR_SERVER_COMPONENTS_HMR_CACHE`      | Toggle Next.js Server Components HMR cache for A/B testing.                                               | `true`                 |
 | `HOMARR_TURBOPACK_FS_CACHE`               | Toggle Turbopack's development filesystem cache for A/B testing.                                          | `true`                 |
+| `HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB`    | Maximum Next.js server cache size in MiB. Set to `0` to disable the in-memory cache.                      | `10`                   |
 | `HOMARR_USE_TYPESCRIPT_CLI`               | Use Next.js's experimental TypeScript CLI backend. Required by the TypeScript 7 / Next preview toolchain. | `true`                 |
 
 To measure local development instead of guessing, run `pnpm dev:benchmark -- --browser`. The default synthetic target

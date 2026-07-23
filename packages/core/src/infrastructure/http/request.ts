@@ -14,6 +14,9 @@ import { UndiciHttpAgent } from "@homarr/core/infrastructure/http";
 import type { TrustedCertificateHostname } from "../certificates/hostnames";
 import { withTimeoutAsync } from "./timeout";
 
+const certificateAgentPromises = new Map<number | "default", Promise<UndiciHttpAgent>>();
+let httpsAgentPromise: Promise<HttpsAgent> | undefined;
+
 export const createCustomCheckServerIdentity = (
   trustedHostnames: TrustedCertificateHostname[],
 ): typeof checkServerIdentity => {
@@ -36,23 +39,73 @@ export const createCertificateAgentAsync = async (
   },
   agentOptions?: Pick<UndiciAgent.Options, "bodyTimeout">,
 ) => {
-  return new UndiciHttpAgent({
-    ...agentOptions,
-    connect: override ?? {
-      ca: await getAllTrustedCertificatesAsync(),
-      checkServerIdentity: createCustomCheckServerIdentity(await getTrustedCertificateHostnamesAsync()),
-    },
-  });
+  if (override) {
+    return new UndiciHttpAgent({
+      ...agentOptions,
+      connect: override,
+    });
+  }
+
+  const key = agentOptions?.bodyTimeout ?? "default";
+  let promise = certificateAgentPromises.get(key);
+  if (!promise) {
+    promise = Promise.all([getAllTrustedCertificatesAsync(), getTrustedCertificateHostnamesAsync()]).then(
+      ([ca, trustedHostnames]) =>
+        new UndiciHttpAgent({
+          ...agentOptions,
+          connect: {
+            ca,
+            checkServerIdentity: createCustomCheckServerIdentity(trustedHostnames),
+          },
+        }),
+    );
+    certificateAgentPromises.set(key, promise);
+    promise.catch(() => {
+      if (certificateAgentPromises.get(key) === promise) certificateAgentPromises.delete(key);
+    });
+  }
+  return promise;
 };
 
 export const createHttpsAgentAsync = async (override?: Pick<AgentOptions, "ca" | "checkServerIdentity">) => {
-  return new HttpsAgent({
-    ca: await getAllTrustedCertificatesAsync(),
-    checkServerIdentity: createCustomCheckServerIdentity(await getTrustedCertificateHostnamesAsync()),
-    // Override the ca and checkServerIdentity if provided
-    ...override,
-    proxyEnv: process.env,
-  });
+  if (override) {
+    return new HttpsAgent({
+      ca: await getAllTrustedCertificatesAsync(),
+      checkServerIdentity: createCustomCheckServerIdentity(await getTrustedCertificateHostnamesAsync()),
+      ...override,
+      proxyEnv: process.env,
+    });
+  }
+
+  let promise = httpsAgentPromise;
+  if (!promise) {
+    promise = Promise.all([getAllTrustedCertificatesAsync(), getTrustedCertificateHostnamesAsync()]).then(
+      ([ca, trustedHostnames]) =>
+        new HttpsAgent({
+          ca,
+          checkServerIdentity: createCustomCheckServerIdentity(trustedHostnames),
+          proxyEnv: process.env,
+        }),
+    );
+    httpsAgentPromise = promise;
+  }
+  try {
+    return await promise;
+  } catch (error) {
+    if (httpsAgentPromise === promise) httpsAgentPromise = undefined;
+    throw error;
+  }
+};
+
+export const invalidateCertificateAgents = () => {
+  for (const promise of certificateAgentPromises.values()) {
+    promise.then((agent) => agent.close()).catch(() => undefined);
+  }
+  certificateAgentPromises.clear();
+
+  const currentHttpsAgent = httpsAgentPromise;
+  httpsAgentPromise = undefined;
+  currentHttpsAgent?.then((agent) => agent.destroy()).catch(() => undefined);
 };
 
 export const createAxiosCertificateInstanceAsync = async (

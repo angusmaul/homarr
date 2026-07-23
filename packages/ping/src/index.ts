@@ -7,17 +7,21 @@ import { createLogger } from "@homarr/core/infrastructure/logs";
 import { ErrorWithMetadata } from "@homarr/core/infrastructure/logs/error";
 
 const logger = createLogger({ module: "ping" });
+const pingAgent = new UndiciHttpAgent({
+  connect: {
+    rejectUnauthorized: false,
+  },
+});
 
 export const sendPingRequestAsync = async (url: string) => {
   try {
     const start = performance.now();
     return await withTimeoutAsync(async (signal) => {
       return await fetch(url, {
-        dispatcher: new UndiciHttpAgent({
-          connect: {
-            rejectUnauthorized: false, // Ping should always work, even with untrusted certificates
-          },
-        }),
+        // Ping should always work, even with untrusted certificates. Reuse the
+        // dispatcher so polling does not leave one connection pool per request
+        // waiting for garbage collection.
+        dispatcher: pingAgent,
         signal,
       });
     }).then((response) => {

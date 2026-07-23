@@ -19,6 +19,10 @@ const transpileWorkspacePackages = process.env.HOMARR_TRANSPILE_WORKSPACE_PACKAG
 const optimizePackageImports = process.env.HOMARR_OPTIMIZE_PACKAGE_IMPORTS !== "false";
 const benchmarkDistDir = process.env.HOMARR_NEXT_DIST_DIR;
 const prerenderSourceMaps = process.env.HOMARR_NEXT_PRERENDER_SOURCE_MAPS;
+const cacheMaxMemorySizeMb = Number(process.env.HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB ?? "10");
+if (!Number.isInteger(cacheMaxMemorySizeMb) || cacheMaxMemorySizeMb < 0) {
+  throw new Error("HOMARR_NEXT_CACHE_MAX_MEMORY_SIZE_MB must be a non-negative integer");
+}
 
 // Next 16.3 preview adds this option for the TypeScript 7 native compiler. Keep
 // it enabled for the TypeScript 7 toolchain. The environment switch remains
@@ -33,6 +37,10 @@ type HomarrNextConfig = NextConfig & {
 
 const experimental: HomarrExperimentalConfig = {
   optimizePackageImports: optimizePackageImports ? ["@mantine/core", "@mantine/hooks", "@tabler/icons-react"] : [],
+  // Load production route modules on demand instead of retaining every page at
+  // startup. Requested routes remain loaded, so post-workload memory is still
+  // measured honestly by the runtime benchmark.
+  preloadEntriesOnStart: false,
   serverComponentsHmrCache: process.env.HOMARR_SERVER_COMPONENTS_HMR_CACHE !== "false",
   turbopackFileSystemCacheForDev: process.env.HOMARR_TURBOPACK_FS_CACHE !== "false",
   turbopackFileSystemCacheForBuild: process.env.NEXT_BUILD_FS_CACHE === "true",
@@ -51,6 +59,7 @@ const nextConfig: HomarrNextConfig = {
     ? { enablePrerenderSourceMaps: prerenderSourceMaps === "true" }
     : {}),
   output: "standalone",
+  cacheMaxMemorySize: cacheMaxMemorySizeMb * 1024 * 1024,
   reactStrictMode: useDevStrictMode,
   // Keep HMR working when the browser resolves localhost to IPv4 or IPv6.
   allowedDevOrigins: ["localhost", "127.0.0.1", "[::1]"],
