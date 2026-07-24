@@ -2560,30 +2560,30 @@
       }
     },
     "umami": {
-      "name": "",
-      "description": "",
-      "visitors": "",
-      "active": "",
-      "pageviews": "",
-      "visits": "",
-      "bounceRate": "",
-      "avgDuration": "",
+      "name": "Umami Analyse",
+      "description": "Vis besøgsstatistik fra din Umami Analytics-instans",
+      "visitors": "besøgende",
+      "active": "aktiv",
+      "pageviews": "sidevisninger",
+      "visits": "besøg",
+      "bounceRate": "afvisning",
+      "avgDuration": "gns",
       "option": {
         "websiteId": {
-          "label": "",
-          "description": "",
-          "placeholder": "",
-          "loading": "",
-          "noWebsites": "",
-          "configureIntegrationFirst": ""
+          "label": "Websted",
+          "description": "Vælg et websted, der spores af din Umami-instans",
+          "placeholder": "Vælg et websted",
+          "loading": "Indlæser websteder...",
+          "noWebsites": "Ingen websteder fundet",
+          "configureIntegrationFirst": "Tilslut først en Umami-integration"
         },
         "timeFrame": {
-          "label": "",
-          "description": "",
+          "label": "Tidsramme",
+          "description": "Den tidsramme, som besøgsdata skal vises for",
           "option": {
-            "today": "",
-            "24h": "",
-            "7d": "",
+            "today": "I dag",
+            "24h": "Sidste 24 timer",
+            "7d": "Sidste 7 dage",
             "30d": "",
             "month": "",
             "lastMonth": ""
@@ -5207,8 +5207,8 @@
             "subtitle": "{count} bidragende oversættere på mange sprog"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Sponsorer",
+            "subtitle": "{count} støtter projektet økonomisk"
           },
           "libraries": {
             "title": "Biblioteker",

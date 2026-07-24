@@ -3492,27 +3492,27 @@
           }
         }
       },
-      "not-found": "",
-      "pre-release": "",
-      "archived": "",
-      "forked": "",
-      "starsCount": "",
-      "forksCount": "",
-      "issuesCount": "",
-      "markViewed": "",
-      "openProjectPage": "",
-      "openReleasePage": "",
-      "releaseDescription": "",
-      "projectDescription": "",
-      "created": "",
+      "not-found": "Nem található",
+      "pre-release": "Előzetes verzió",
+      "archived": "Archivált",
+      "forked": "Forkolt",
+      "starsCount": "Csillagok",
+      "forksCount": "Forkok",
+      "issuesCount": "Nyitott hibajegyek",
+      "markViewed": "Megjelölés megtekintettként",
+      "openProjectPage": "Projekt oldal megnyitása",
+      "openReleasePage": "Kiadási oldal megnyitása",
+      "releaseDescription": "Kiadás leírása",
+      "projectDescription": "Projekt leírása",
+      "created": "Létrehozva",
       "error": {
-        "label": "",
+        "label": "Hiba",
         "messages": {
-          "invalidIdentifier": "",
-          "noMatchingVersion": "",
-          "noReleasesFound": "",
+          "invalidIdentifier": "Érvénytelen azonosító",
+          "noMatchingVersion": "Nem található megfelelő verzió",
+          "noReleasesFound": "Nem találhatók kiadások",
           "noProviderSelected": "",
-          "noProviderResponse": "",
+          "noProviderResponse": "Nincs válasz a szolgáltatótól",
           "unexpected": ""
         }
       }
@@ -3521,44 +3521,44 @@
       "option": {},
       "card": {
         "vpn": {
-          "countConnected": ""
+          "countConnected": "{count} csatlakoztatva"
         }
       },
       "error": {
-        "integrationsDisconnected": "",
-        "unknownContentOption": ""
+        "integrationsDisconnected": "Nincs elérhető adat, az összes integráció le van választva",
+        "unknownContentOption": "Ismeretlen tartalmi beállítás a hálózati vezérlő összefoglaló widgetnél: "
       },
-      "name": "",
-      "description": ""
+      "name": "Hálózati vezérlő összefoglaló",
+      "description": "Megjeleníti egy hálózati vezérlő (pl. UniFi Controller) összefoglalóját"
     },
     "networkControllerStatus": {
       "card": {
         "variants": {
           "wired": {
-            "name": ""
+            "name": "Vezetékes"
           },
           "wifi": {
-            "name": ""
+            "name": "Wi-Fi"
           }
         },
         "users": {
-          "label": ""
+          "label": "Felhasználók"
         },
         "guests": {
-          "label": ""
+          "label": "Vendégek"
         }
       },
       "option": {
         "content": {
           "option": {
             "wifi": {
-              "label": ""
+              "label": "Wi-Fi"
             },
             "wired": {
-              "label": ""
+              "label": "Vezetékes"
             }
           },
-          "label": ""
+          "label": "Widget tartalma"
         }
       },
       "error": {
@@ -4196,11 +4196,11 @@
             }
           },
           "name": {
-            "label": ""
+            "label": "Tábla neve"
           },
           "screenSize": {
-            "label": "",
-            "description": "",
+            "label": "Képernyő méret",
+            "description": "Az 1.0 előtti verziókban három különböző mód létezett, így minden képernyőmérethez be tudtad állítani az oszlopok számát.",
             "option": {
               "sm": "Kicsi",
               "md": "Közepes",
@@ -4208,16 +4208,16 @@
             }
           },
           "sidebarBehavior": {
-            "label": "",
-            "description": "",
+            "label": "Oldalsáv viselkedés",
+            "description": "Az 1.0 verzióban az oldalsávok el lettek távolítva, kiválaszthatod, mi történjen a bennük lévő elemekkel.",
             "option": {
               "lastSection": {
-                "label": "",
-                "description": ""
+                "label": "Utolsó szakasz",
+                "description": "Az oldalsáv az utolsó szakasz alatt jelenik meg"
               },
               "removeItems": {
-                "label": "",
-                "description": ""
+                "label": "Elemek eltávolítása",
+                "description": "Az oldalsávban lévő elemek el lesznek távolítva"
               }
             }
           }
@@ -4225,8 +4225,8 @@
       },
       "quickCreateApp": {
         "modal": {
-          "title": "",
-          "createAndUse": ""
+          "title": "Alkalmazás létrehozása rögtön",
+          "createAndUse": "Létrehozás és használat"
         }
       }
     },
@@ -4247,41 +4247,41 @@
         "label": "Háttérkép URL",
         "placeholder": "Kezdje el gépelni a helyi képek kereséséhez",
         "group": {
-          "your": "",
-          "other": ""
+          "your": "Saját képek",
+          "other": "Egyéb képek"
         }
       },
       "backgroundImageAttachment": {
         "label": "Háttérkép csatolása",
         "option": {
           "fixed": {
-            "label": "",
-            "description": ""
+            "label": "Rögzített",
+            "description": "A háttér ugyanabban a pozícióban marad."
           },
           "scroll": {
-            "label": "",
-            "description": ""
+            "label": "Görgethető",
+            "description": "A háttér együtt görög az egérrel."
           }
         }
       },
       "backgroundImageRepeat": {
-        "label": "",
+        "label": "Háttérkép ismétlése",
         "option": {
           "repeat": {
-            "label": "",
-            "description": ""
+            "label": "Ismétlés",
+            "description": "A kép annyiszor ismétlődik, ahányszor szükséges a teljes háttérkép-festési terület lefedéséhez."
           },
           "no-repeat": {
-            "label": "",
-            "description": ""
+            "label": "Nincs ismétlés",
+            "description": "A kép nem ismétlődik, és lehet, hogy nem tölti ki a teljes teret."
           },
           "repeat-x": {
-            "label": "",
-            "description": ""
+            "label": "Ismétlés X",
+            "description": "Ugyanaz, mint az 'Ismétlés', de csak vízszintes tengelyen."
           },
           "repeat-y": {
-            "label": "",
-            "description": ""
+            "label": "Ismétlés Y",
+            "description": "Ugyanaz, mint az 'Ismétlés', de csak függőleges tengelyen."
           }
         }
       },
@@ -4289,12 +4289,12 @@
         "label": "Háttér kép mérete",
         "option": {
           "cover": {
-            "label": "",
-            "description": ""
+            "label": "Kitöltés",
+            "description": "A képet a lehető legkisebbre méretezi, hogy a felesleges terület levágásával lefedje a teljes ablakot."
           },
           "contain": {
-            "label": "",
-            "description": ""
+            "label": "Illesztés",
+            "description": "A képet a lehető legnagyobbra méretezi a tárolóján belül anélkül, hogy levágásra vagy nyújtásra lenne szükség."
           }
         }
       },
@@ -4305,38 +4305,38 @@
         "label": "Másodlagos szín"
       },
       "opacity": {
-        "label": ""
+        "label": "Átlátszóság"
       },
       "iconColor": {
-        "label": ""
+        "label": "Ikon színe"
       },
       "clearColor": {
-        "label": ""
+        "label": "Szín törlése"
       },
       "customCss": {
-        "label": "",
+        "label": "Egyéni css ehhez a táblához",
         "description": "Továbbá, testreszabhatja műszerfalát CSS segítségével, csak tapasztalt felhasználóknak ajánlott",
         "customClassesAlert": {
-          "title": "",
-          "description": ""
+          "title": "Egyéni osztályok",
+          "description": "Az egyes elemek haladó beállításaiban egyéni osztályokat adhatsz hozzá a tábla elemeihez, és használhatod őket a fenti egyéni CSS-ben."
         }
       },
       "disableStatus": {
-        "label": "",
-        "description": ""
+        "label": "Alkalmazás állapotának letiltása",
+        "description": "Letiltja az állapotellenőrzést a táblán lévő összes alkalmazásnál"
       },
       "columnCount": {
-        "label": ""
+        "label": "Oszlopok száma"
       },
       "itemRadius": {
-        "label": "",
-        "description": "",
+        "label": "Elem lekerekítése",
+        "description": "Megváltoztatja a tábla elemeinek kerekítését",
         "option": {
-          "xs": "",
-          "sm": "",
-          "md": "",
-          "lg": "",
-          "xl": ""
+          "xs": "Nagyon kicsi",
+          "sm": "Kicsi",
+          "md": "Közepes",
+          "lg": "Nagy",
+          "xl": "Nagyon nagy"
         }
       },
       "name": {
@@ -4344,25 +4344,25 @@
       },
       "isPublic": {
         "label": "Nyilvános",
-        "description": ""
+        "description": "A nyilvános táblák mindenki számára elérhetők, akár regisztráció nélkül is."
       }
     },
     "content": {
-      "metaTitle": ""
+      "metaTitle": "{boardName} tábla"
     },
     "setting": {
-      "title": "",
+      "title": "{boardName} tábla beállításai",
       "section": {
         "general": {
           "title": "Általános",
-          "unrecognizedLink": ""
+          "unrecognizedLink": "A megadott link nem ismerhető fel, és nem fog előnézetet mutatni, de lehet, hogy működni fog."
         },
         "layout": {
           "title": "Elrendezés",
           "responsive": {
-            "title": "",
+            "title": "Reszponzív elrendezések",
             "action": {
-              "add": ""
+              "add": "Elrendezés hozzáadása"
             }
           }
         },
@@ -4370,26 +4370,26 @@
           "title": "Háttér"
         },
         "appearance": {
-          "title": ""
+          "title": "Megjelenés"
         },
         "customCss": {
-          "title": ""
+          "title": "Egyéni css"
         },
         "behavior": {
-          "title": ""
+          "title": "Viselkedés"
         },
         "access": {
-          "title": "",
+          "title": "Hozzáférés-vezérlés",
           "permission": {
             "item": {
               "view": {
                 "label": "Tábla megtekintése"
               },
               "modify": {
-                "label": ""
+                "label": "Tábla módosítása"
               },
               "full": {
-                "label": ""
+                "label": "Teljes hozzáférés"
               }
             }
           }
@@ -4398,27 +4398,27 @@
           "title": "Veszélyzóna",
           "action": {
             "rename": {
-              "label": "",
-              "description": "",
-              "button": "",
+              "label": "Tábla átnevezése",
+              "description": "A név megváltoztatása megszakítja a táblára mutató összes hivatkozást.",
+              "button": "Név módosítása",
               "modal": {
-                "title": ""
+                "title": "Tábla átnevezése"
               }
             },
             "visibility": {
-              "label": "",
+              "label": "Tábla láthatóságának módosítása",
               "description": {
-                "public": "",
-                "private": ""
+                "public": "Ez a tábla jelenleg nyilvános.",
+                "private": "Ez a tábla jelenleg privát."
               },
               "button": {
-                "public": "",
-                "private": ""
+                "public": "Tedd priváttá",
+                "private": "Tedd nyilvánossá"
               },
               "confirm": {
                 "public": {
-                  "title": "",
-                  "description": ""
+                  "title": "Tábla priváttá tétele",
+                  "description": "Biztosan priváttá akarod tenni ezt a táblát? Ezzel elrejted a nyilvánosság elől. A vendégfelhasználók linkjei nem fognak működni."
                 },
                 "private": {
                   "title": "Nyilvános tábla készítése",
@@ -4428,11 +4428,11 @@
             },
             "delete": {
               "label": "Törölje ezt a táblát",
-              "description": "",
+              "description": "Ha egyszer törölsz egy táblát, nincs visszaút. Légy biztos benne.",
               "button": "Törölje ezt a táblát",
               "confirm": {
                 "title": "Tábla törlése",
-                "description": ""
+                "description": "Biztosan törölni szeretnéd ezt a táblát? Ez véglegesen törli a táblát és annak összes tartalmát."
               }
             }
           }
@@ -4442,32 +4442,32 @@
     "error": {
       "noBoard": {
         "title": "Üdvözöljük a Homarrban",
-        "description": "",
+        "description": "Egy letisztult, modern műszerfal, amely az összes alkalmazásodat és szolgáltatásodat kéznél tartja.",
         "link": "Az első tábla létrehozása",
-        "notice": ""
+        "notice": "Az oldal eltüntetéséhez hozz létre egy táblát, és állítsd be kezdőlapként"
       },
       "notFound": {
-        "title": "",
-        "description": "",
+        "title": "A tábla nem található",
+        "description": "A megadott tábla vagy nem található, vagy nincs hozzáférése hozzá.",
         "link": "Az összes tábla megtekintése",
-        "notice": ""
+        "notice": "Ellenőrizze a hivatkozást, vagy lépjen kapcsolatba egy adminisztrátorral, ha úgy gondolja, hogy elérhetőnek kellene lennie"
       },
       "homeBoard": {
-        "title": "",
+        "title": "Nincs kezdőlap tábla",
         "admin": {
-          "description": "",
-          "link": "",
-          "notice": ""
+          "description": "Még nem állítottál be kezdőlap táblát a szerver számára.",
+          "link": "Szerver-szintű kezdőlap tábla beállítása",
+          "notice": "Az oldal eltüntetéséhez minden felhasználó számára állíts be egy kezdőlap táblát a szervernek"
         },
         "user": {
-          "description": "",
-          "link": "",
-          "notice": ""
+          "description": "Még nem állítottál be kezdőlap táblát.",
+          "link": "Saját kezdőlap beállítása",
+          "notice": "Az oldal eltüntetéséhez add meg a kezdőlap táblát a beállításaidban"
         },
         "anonymous": {
-          "description": "",
-          "link": "",
-          "notice": ""
+          "description": "A szerver adminisztrátora még nem állított be kezdőlap táblát.",
+          "link": "Nyilvános táblák megtekintése",
+          "notice": "Az oldal eltüntetéséhez kérd meg a szerver adminisztrátorát, hogy állítson be egy kezdőlap táblát a szervernek"
         }
       }
     }
@@ -4475,27 +4475,27 @@
   "layout": {
     "field": {
       "name": {
-        "label": ""
+        "label": "Név"
       },
       "columnCount": {
-        "label": ""
+        "label": "Oszlopok száma"
       },
       "breakpoint": {
-        "label": "",
-        "description": ""
+        "label": "Töréspont",
+        "description": "Az elrendezés minden olyan képernyőn használva lesz, amely nagyobb ennél a töréspontnál, a következő nagyobb töréspontig."
       }
     }
   },
   "management": {
-    "metaTitle": "",
+    "metaTitle": "Kezelés",
     "title": {
-      "morning": "",
-      "afternoon": "",
-      "evening": ""
+      "morning": "Jó reggelt, {username}",
+      "afternoon": "Jó napot, {username}",
+      "evening": "Jó estét, {username}"
     },
     "notFound": {
-      "title": "",
-      "text": ""
+      "title": "Nem található",
+      "text": "A kért erőforrás nem található"
     },
     "error": {
       "title": "",
@@ -4522,12 +4522,12 @@
         "tools": {
           "label": "Eszközök",
           "items": {
-            "docker": "",
-            "kubernetes": "",
-            "logs": "",
+            "docker": "Docker",
+            "kubernetes": "Kubernetes",
+            "logs": "Naplók",
             "api": "",
-            "certificates": "",
-            "tasks": "",
+            "certificates": "Tanúsítványok",
+            "tasks": "Feladatok",
             "backup": ""
           }
         },
@@ -4536,9 +4536,9 @@
           "label": "Segítség",
           "items": {
             "documentation": "Dokumentáció",
-            "submitIssue": "",
+            "submitIssue": "Hiba bejelentése",
             "discord": "Discord-szerverünk",
-            "sourceCode": ""
+            "sourceCode": "Forráskód"
           }
         },
         "about": "Névjegy"
@@ -4553,60 +4553,60 @@
           "integration": "Integrációk",
           "app": "Alkalmazások",
           "group": "Csoportok",
-          "searchEngine": "",
-          "media": ""
+          "searchEngine": "Keresőmotorok",
+          "media": "Médiák"
         },
         "statisticLabel": {
           "boards": "Táblák",
-          "resources": "",
-          "authentication": "",
-          "authorization": ""
+          "resources": "Erőforrások",
+          "authentication": "Hitelesítés",
+          "authorization": "Jogosultságkezelés"
         },
         "heroBanner": {
-          "title": "",
-          "subtitle": ""
+          "title": "Üdvözöljük újra a",
+          "subtitle": "{app} Tábla"
         }
       },
       "board": {
         "title": "Az Ön táblái",
         "action": {
           "new": {
-            "label": ""
+            "label": "Új tábla"
           },
           "open": {
-            "label": ""
+            "label": "Tábla megnyitása"
           },
           "settings": {
             "label": "Beállítások"
           },
           "setHomeBoard": {
-            "label": "",
+            "label": "Beállítás kezdőlapként",
             "badge": {
               "label": "Nyitólap",
-              "tooltip": ""
+              "tooltip": "Ez a tábla jelenik meg kezdőlapként"
             }
           },
           "setMobileHomeBoard": {
-            "label": "",
+            "label": "Beállítás mobil táblaként",
             "badge": {
-              "label": "",
-              "tooltip": ""
+              "label": "Mobil",
+              "tooltip": "Ez a tábla jelenik meg mobil táblaként"
             }
           },
           "duplicate": {
-            "label": ""
+            "label": "Tábla duplikálása"
           },
           "delete": {
             "label": "Végleges törlés",
             "confirm": {
               "title": "Tábla törlése",
-              "description": ""
+              "description": "Biztosan törölni szeretnéd a {name} táblát?"
             }
           }
         },
         "visibility": {
-          "public": "",
-          "private": ""
+          "public": "Ez a tábla nyilvános",
+          "private": "Ez a tábla privát"
         },
         "noResults": {
           "title": ""
@@ -4622,24 +4622,24 @@
         }
       },
       "media": {
-        "includeFromAllUsers": ""
+        "includeFromAllUsers": "Minden felhasználó médiájának szerepeltetése"
       },
       "user": {
-        "back": "",
-        "fieldsDisabledExternalProvider": "",
+        "back": "Vissza a felhasználókhoz",
+        "fieldsDisabledExternalProvider": "Bizonyos mezők le vannak tiltva, mert külső hitelesítési szolgáltató kezeli őket.",
         "setting": {
           "general": {
             "title": "Általános",
             "item": {
-              "language": "",
+              "language": "Nyelv és régió",
               "board": {
-                "title": "",
+                "title": "Kezdőlap tábla",
                 "type": {
-                  "general": "",
-                  "mobile": ""
+                  "general": "Általános",
+                  "mobile": "Mobil"
                 }
               },
-              "search": "",
+              "search": "Keresés",
               "firstDayOfWeek": "A hét első napja",
               "accessibility": "Kisegítő lehetőségek",
               "onboardingTours": {
@@ -4673,25 +4673,25 @@
           "title": "Felhasználók"
         },
         "edit": {
-          "metaTitle": ""
+          "metaTitle": "{username} felhasználó szerkesztése"
         },
         "create": {
           "metaTitle": "Felhasználó létrehozása",
-          "title": "",
+          "title": "Új felhasználó létrehozása",
           "step": {
             "personalInformation": {
-              "label": ""
+              "label": "Személyes adatok"
             },
             "security": {
               "label": "Biztonság"
             },
             "groups": {
               "label": "Csoportok",
-              "title": "",
-              "description": ""
+              "title": "Válaszd ki az összes csoportot, amelyeknek a felhasználó tagja legyen",
+              "description": "A {everyoneGroup} csoport minden felhasználóhoz hozzá van rendelve, és nem távolítható el."
             },
             "review": {
-              "label": ""
+              "label": "Áttekintés"
             },
             "completed": {
               "title": "Létrejött a felhasználó"
@@ -4701,22 +4701,22 @@
             }
           },
           "action": {
-            "createAnother": "",
-            "back": ""
+            "createAnother": "További felhasználó létrehozása",
+            "back": "Vissza a felhasználói listához"
           }
         },
         "invite": {
           "title": "Felhasználói meghívók kezelése",
           "action": {
             "new": {
-              "title": "",
+              "title": "Új meghívó",
               "description": "A lejárat után a meghívó már nem lesz érvényes, és a meghívó címzettje nem tud fiókot létrehozni."
             },
             "copy": {
-              "title": "",
-              "description": "",
+              "title": "Meghívó másolása",
+              "description": "A meghívód létrejött. A modális ablak bezárása után <b>ezt a linket többé nem tudod lemásolni.</b> Ha már nem szeretnéd meghívni az illetőt, bármikor törölheted ezt a meghívót.",
               "link": "Meghívó link",
-              "button": ""
+              "button": "Másolás és bezárás"
             },
             "delete": {
               "title": "Meghívó törlése",
@@ -4734,36 +4734,36 @@
               "label": "Lejárati idő"
             },
             "token": {
-              "label": ""
+              "label": "Token"
             }
           }
         }
       },
       "group": {
-        "back": "",
+        "back": "Vissza a csoportokhoz",
         "setting": {
           "general": {
             "title": "Általános",
             "owner": "Tulajdonos",
-            "ownerOfGroup": "",
-            "ownerOfGroupDeleted": ""
+            "ownerOfGroup": "A csoport tulajdonosa",
+            "ownerOfGroupDeleted": "A csoport tulajdonosa törölve lett. Jelenleg nincs tulajdonosa."
           },
           "setting": {
-            "title": "",
-            "alert": "",
+            "title": "Beállítások",
+            "alert": "A csoportbeállítások prioritását a csoportok listában lévő sorrendje határozza meg. A felül lévő beállítások felülírják az alul lévő beállításokat.",
             "board": {
-              "title": ""
+              "title": "Táblák"
             }
           },
           "members": {
             "title": "Tagok",
-            "search": "",
-            "notFound": ""
+            "search": "Tag keresése",
+            "notFound": "Nincsenek tagok"
           },
           "permissions": {
-            "title": "",
+            "title": "Engedélyek",
             "form": {
-              "unsavedChanges": ""
+              "unsavedChanges": "Nem mentett módosításaid vannak!"
             }
           }
         }
@@ -4772,77 +4772,77 @@
         "title": "Beállítások",
         "notification": {
           "success": {
-            "message": ""
+            "message": "A beállítások mentése sikeres"
           },
           "error": {
-            "message": ""
+            "message": "Nem sikerült menteni a beállításokat"
           }
         },
         "section": {
           "analytics": {
-            "title": "",
+            "title": "Analitika",
             "general": {
               "title": "",
               "text": "A Homarr az Umami nevű nyílt forráskódú szoftver segítségével névtelen elemzési adatokat küld. Ha ez az opció engedélyezve van, a következő adatokat gyűjtjük: a Homarr verziója, az adatbázis típusa (MySQL/PostgreSQL/SQLite), a Docker/Kubernetes állapota, az engedélyezett hitelesítési módszerek, valamint az egyes funkciók száma. Minden adat névtelen és összesített formában kerül rögzítésre – személyes adatokat, URL-eket, neveket vagy bármilyen azonosítható adatot soha nem gyűjtünk. Ez segít nyílt forráskódú fejlesztői csapatunknak a használati szokások megértésében és a fejlesztési feladatok fontossági sorrendjének meghatározásában."
             }
           },
           "crawlingAndIndexing": {
-            "title": "",
-            "warning": "",
+            "title": "Böngészés és indexelés",
+            "warning": "Bármely itteni beállítás engedélyezése vagy letiltása súlyosan befolyásolja, hogyan indexelik és böngészik a keresőmotorok az oldaladat. Minden beállítás csak kérés, és a kereső dönti el, alkalmazza-e. A módosítások érvénybe lépése napokig vagy hetekig is eltarthat. Néhány beállítás keresőmotor-specifikus lehet.",
             "noIndex": {
-              "title": "",
-              "text": ""
+              "title": "Nincs indexelés",
+              "text": "Ne indexelje a webhelyet a keresőmotorok, és ne jelenjen meg a találatok között"
             },
             "noFollow": {
-              "title": "",
-              "text": ""
+              "title": "Nincs követés",
+              "text": "Ne kövesse a linkeket indexelés közben. Ha letiltod, a keresők megpróbálnak minden Homarr-linket követni."
             },
             "noTranslate": {
-              "title": "",
-              "text": ""
+              "title": "Nincs fordítás",
+              "text": "Ha az oldal nyelve valószínűleg nem az, amit a felhasználó olvasni szeretne, a Google fordítási linket jeleníthet meg a találatokban"
             },
             "noSiteLinksSearchBox": {
-              "title": "",
-              "text": ""
+              "title": "Nincs oldallink-keresőmező",
+              "text": "A Google egy keresőmezőt épít a feltérképezett linkekkel és más közvetlen hivatkozásokkal. Ennek engedélyezése arra kéri a Google-t, hogy tiltsa le ezt a mezőt."
             }
           },
           "board": {
             "title": "Táblák",
             "homeBoard": {
-              "label": "",
-              "mobileLabel": "",
-              "description": ""
+              "label": "Globális kezdőlap tábla",
+              "mobileLabel": "Globális mobil tábla",
+              "description": "Csak nyilvános táblák választhatók"
             },
             "status": {
-              "title": "",
+              "title": "Alkalmazás állapota",
               "enableStatusByDefault": {
-                "label": "",
-                "description": ""
+                "label": "Állapot engedélyezése alapértelmezetten",
+                "description": "Alkalmazás elem hozzáadásakor az állapot alapértelmezetten engedélyezve lesz"
               },
               "forceDisableStatus": {
-                "label": "",
-                "description": ""
+                "label": "Állapot kényszerített letiltása",
+                "description": "Az alkalmazások állapota le lesz tiltva minden felhasználó számára, és nem engedélyezhető"
               }
             }
           },
           "user": {
-            "title": "",
+            "title": "Felhasználók",
             "enableGravatar": {
-              "label": "",
-              "description": ""
+              "label": "Gravatar engedélyezése",
+              "description": "Visszaesik a Libravatar/Gravatar felhasználói avatarokra, ha nincs egyéni avatar beállítva és az e-mail konfigurálva van"
             }
           },
           "search": {
-            "title": "",
+            "title": "Keresés",
             "defaultSearchEngine": {
-              "label": "",
-              "description": ""
+              "label": "Globális alapértelmezett keresőmotor",
+              "description": "Itt nem választhatók ki integrációs keresőmotorok"
             }
           },
           "appearance": {
             "title": "Megjelenés",
             "defaultColorScheme": {
-              "label": "",
+              "label": "Alapértelmezett színséma",
               "options": {
                 "auto": "",
                 "light": "Világos",
@@ -4851,112 +4851,112 @@
             }
           },
           "culture": {
-            "title": "",
+            "title": "Kultúra",
             "defaultLocale": {
-              "label": ""
+              "label": "Alapértelmezett nyelv"
             }
           }
         }
       },
       "tool": {
         "tasks": {
-          "title": "",
+          "title": "Feladatok",
           "status": {
-            "idle": "",
+            "idle": "Tétlen",
             "running": "Fut",
             "error": "Hiba",
-            "disabled": ""
+            "disabled": "Letiltva"
           },
           "job": {
             "iconsUpdater": {
-              "label": ""
+              "label": "Ikonfrissítő"
             },
             "analytics": {
-              "label": ""
+              "label": "Analitika"
             },
             "ping": {
-              "label": ""
+              "label": "Pingek"
             }
           },
           "interval": {
-            "seconds": "",
-            "minutes": "",
-            "hours": "",
-            "midnight": "",
-            "weeklyMonday": "",
+            "seconds": "Minden {interval, plural, =1 {másodperc} one {másodperc} other {# másodperc}}",
+            "minutes": "Minden {interval, plural, =1 {perc} one {perc} other {# perc}}",
+            "hours": "Minden {interval, plural, =1 {óra} one {óra} other {# óra}}",
+            "midnight": "Minden nap éjfélkor",
+            "weeklyMonday": "Minden héten hétfőn",
             "update": {
               "success": {
-                "message": ""
+                "message": "Az időköz sikeresen frissítve"
               },
               "error": {
-                "message": ""
+                "message": "Nem sikerült az időköz frissítése"
               }
             }
           },
           "settings": {
-            "title": ""
+            "title": "Feladatbeállítások a {jobName} számára"
           },
           "field": {
             "name": {
-              "label": ""
+              "label": "Név"
             },
             "interval": {
-              "label": ""
+              "label": "Ütemezési időköz"
             },
             "lastExecution": {
-              "label": ""
+              "label": "Utolsó végrehajtás"
             },
             "actions": {
-              "label": ""
+              "label": "Műveletek"
             }
           },
           "table": {
-            "search": ""
+            "search": "Keresés {count} feladat között..."
           },
           "action": {
             "refresh": {
-              "label": ""
+              "label": "Frissítés"
             }
           },
           "refresh": {
             "success": {
-              "message": ""
+              "message": "Feladatok sikeresen frissítve"
             },
             "error": {
-              "message": ""
+              "message": "Nem sikerült a feladatok frissítése"
             }
           },
           "trigger": {
             "success": {
-              "message": ""
+              "message": "Feladat sikeresen elindítva"
             },
             "error": {
-              "message": ""
+              "message": "Nem sikerült a feladat indítása"
             }
           },
           "enable": {
             "success": {
-              "message": ""
+              "message": "Feladat sikeresen engedélyezve"
             }
           },
           "disable": {
             "success": {
-              "message": ""
+              "message": "Feladat sikeresen letiltva"
             }
           },
           "toggle": {
             "error": {
-              "message": ""
+              "message": "Nem sikerült a feladat állapotának átváltása"
             }
           }
         },
         "api": {
-          "title": "",
+          "title": "API",
           "modal": {
             "createApiToken": {
-              "title": "",
-              "description": "",
-              "button": ""
+              "title": "API token létrehozva",
+              "description": "Az API token létrejött. Vigyázz, ez a token titkosítva van az adatbázisban, és soha többé nem kerül átadásra. Ha elveszíted, nem tudod visszaszerezni ezt a tokent.",
+              "button": "Másolás és bezárás"
             }
           },
           "tab": {
@@ -4964,22 +4964,22 @@
               "label": "Dokumentáció"
             },
             "apiKey": {
-              "label": "",
-              "title": "",
+              "label": "Hitelesítés",
+              "title": "API kulcsok",
               "button": {
-                "createApiToken": ""
+                "createApiToken": "API token létrehozása"
               },
               "modal": {
                 "delete": {
-                  "title": "",
-                  "text": ""
+                  "title": "API token törlése",
+                  "text": "Ez véglegesen törli az API tokent. Az ezt a tokent használó API kliensek többé nem tudnak hitelesíteni és API kéréseket végrehajtani. Ez a művelet nem vonható vissza."
                 }
               },
               "table": {
                 "header": {
                   "id": "Azonosító",
-                  "createdBy": "",
-                  "actions": ""
+                  "createdBy": "Létrehozta",
+                  "actions": "Műveletek"
                 }
               }
             },
@@ -5195,39 +5195,39 @@
         }
       },
       "about": {
-        "version": "",
-        "text": "",
+        "version": "{version} verzió",
+        "text": "A Homarr egy közösség által vezérelt nyílt forráskódú projekt, amelyet önkéntesek tartanak fenn. Nekik köszönhetően a Homarr 2021 óta folyamatosan fejlődik. Csapatunk teljesen távolról, sok különböző országból, szabadidejében, díjazás nélkül dolgozik a Homarr-on.",
         "accordion": {
           "contributors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Közreműködők",
+            "subtitle": "{count} ember karbantartja a kódot és a Homarr-t"
           },
           "translators": {
-            "title": "",
-            "subtitle": ""
+            "title": "Fordítók",
+            "subtitle": "{count} ember járul hozzá fordításokkal számos nyelven"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Támogatók",
+            "subtitle": "{count} anyagilag támogatja a projektet"
           },
           "libraries": {
-            "title": "",
-            "subtitle": ""
+            "title": "Könyvtárak",
+            "subtitle": "{count} könyvtár van használatban a Homarr kódjában"
           },
           "hotkeys": {
-            "title": "",
-            "subtitle": "",
+            "title": "Gyorsbillentyűk",
+            "subtitle": "Billentyűparancsok a munkafolyamat javításához",
             "field": {
-              "shortcut": "",
-              "action": ""
+              "shortcut": "Gyorsbillentyű",
+              "action": "Művelet"
             },
             "action": {
-              "toggleBoardEdit": "",
-              "toggleColorScheme": "",
-              "saveNotebook": "",
-              "openSpotlight": ""
+              "toggleBoardEdit": "Tábla szerkesztő mód be/ki kapcsolása",
+              "toggleColorScheme": "Világos/sötét mód váltása",
+              "saveNotebook": "Jegyzetfüzet mentése (csak a jegyzetfüzet widgetben)",
+              "openSpotlight": "Keresés megnyitása"
             },
-            "note": ""
+            "note": "Tipp: A Mod a Ctrl billentyűt és a macOS-en a ⌘ billentyűt jelenti"
           }
         }
       }
@@ -5236,13 +5236,13 @@
   "docker": {
     "title": "Tartály",
     "table": {
-      "updated": "",
+      "updated": "Frissítve: {when}",
       "refresh": {
         "lastUpdated": ""
       },
-      "search": "",
-      "selected": "",
-      "footer": "",
+      "search": "Keresés {count} konténer között",
+      "selected": "{selectCount} / {totalCount} konténer kiválasztva",
+      "footer": "Összesen {count} konténer",
       "totalCpu": "",
       "totalMemory": ""
     },
@@ -5257,9 +5257,9 @@
           "running": "Fut",
           "paused": "Szünet",
           "restarting": "Újraindítás",
-          "exited": "",
+          "exited": "Leállt",
           "removing": "Eltávolítás",
-          "dead": ""
+          "dead": "Holt"
         }
       },
       "stats": {
@@ -5281,7 +5281,7 @@
       }
     },
     "action": {
-      "title": "",
+      "title": "Műveletek",
       "logs": {
         "label": "",
         "page": {
@@ -5292,12 +5292,12 @@
         "label": "Indítás",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek elindítva",
+            "message": "A konténerek sikeresen el lettek indítva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek nem indultak el",
+            "message": "A konténereket nem sikerült elindítani"
           }
         }
       },
@@ -5305,12 +5305,12 @@
         "label": "Megállítás",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek leállítva",
+            "message": "A konténerek sikeresen le lettek állítva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek nem álltak le",
+            "message": "A konténereket nem sikerült leállítani"
           }
         }
       },
@@ -5318,12 +5318,12 @@
         "label": "Újraindítás",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek újraindítva",
+            "message": "A konténerek sikeresen újra lettek indítva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek nem indultak újra",
+            "message": "A konténereket nem sikerült újraindítani"
           }
         }
       },
@@ -5331,87 +5331,87 @@
         "label": "Eltávolítás",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek eltávolítva",
+            "message": "A konténerek sikeresen el lettek távolítva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek nem lettek eltávolítva",
+            "message": "A konténereket nem sikerült eltávolítani"
           }
         }
       },
       "refresh": {
-        "label": "",
+        "label": "Frissítés",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek frissítve",
+            "message": "Most a legfrissebb adatokat látod"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konténerek nem frissültek",
+            "message": "Hiba történt a konténerek frissítése közben"
           }
         }
       },
       "addToHomarr": {
-        "label": "",
+        "label": "Hozzáadás a Homarr-hoz",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Hozzáadva a Homarr-hoz",
+            "message": "A kiválasztott alkalmazások hozzá lettek adva a Homarr-hoz"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nem sikerült hozzáadni a Homarr-hoz",
+            "message": "A kiválasztott alkalmazásokat nem sikerült hozzáadni a Homarr-hoz"
           }
         },
         "modal": {
-          "title": ""
+          "title": "Docker konténer(ek) hozzáadása a Homarr-hoz"
         }
       }
     },
     "error": {
-      "internalServerError": "",
+      "internalServerError": "Nem sikerült lekérni a Docker konténereket",
       "noColumns": ""
     }
   },
   "kubernetes": {
     "cluster": {
-      "title": "",
-      "label": "",
-      "providers": "",
-      "version": "",
-      "architecture": "",
+      "title": "Klaszter műszerfal",
+      "label": "Klaszter",
+      "providers": "Szolgáltatók",
+      "version": "Verzió",
+      "architecture": "Architektúra",
       "capacity": {
-        "title": "",
+        "title": "Kapacitás",
         "resource": {
-          "reserved": "",
-          "used": ""
+          "reserved": "Fenntartva",
+          "used": "Használt"
         }
       },
       "resources": {
-        "title": "",
-        "nodes": "",
-        "namespaces": "",
-        "ingresses": "",
-        "services": "",
-        "pods": "",
-        "configmaps": "",
-        "secrets": "",
-        "volumes": ""
+        "title": "Erőforrások",
+        "nodes": "Csomópontok",
+        "namespaces": "Névterek",
+        "ingresses": "Ingress-ek",
+        "services": "Szolgáltatások",
+        "pods": "Podok",
+        "configmaps": "ConfigMap-ek",
+        "secrets": "Titkok",
+        "volumes": "Kötetek"
       }
     },
     "nodes": {
-      "label": "",
+      "label": "Csomópontok",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "state": {
-          "label": "",
+          "label": "Állapot",
           "option": {
-            "ready": "",
-            "NotReady": ""
+            "ready": "Kész",
+            "NotReady": "Nem kész"
           }
         },
         "cpu": {
@@ -5421,212 +5421,212 @@
           "label": "RAM"
         },
         "pods": {
-          "label": ""
+          "label": "Podok"
         },
         "operatingSystem": {
-          "label": ""
+          "label": "Operációs rendszer"
         },
         "architecture": {
-          "label": ""
+          "label": "Architektúra"
         },
         "kubernetesVersion": {
-          "label": ""
+          "label": "Kubernetes verzió"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "Keresés {count} csomópont között"
       }
     },
     "namespaces": {
-      "label": "",
+      "label": "Névterek",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "state": {
-          "label": "",
+          "label": "Állapot",
           "option": {
-            "active": "",
-            "terminating": ""
+            "active": "Aktív",
+            "terminating": "Megszüntetés alatt"
           }
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count} névtér keresése"
       }
     },
     "ingresses": {
-      "label": "",
+      "label": "Bejövő forgalmak",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "Névtér"
         },
         "className": {
-          "label": ""
+          "label": "Osztálynév"
         },
         "rulesAndPaths": {
-          "label": ""
+          "label": "Szabályok és útvonalak"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count} bejövő forgalom keresése"
       }
     },
     "services": {
-      "label": "",
+      "label": "Szolgáltatások",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "Névtér"
         },
         "type": {
-          "label": ""
+          "label": "Típus"
         },
         "ports": {
-          "label": ""
+          "label": "Portok"
         },
         "targetPorts": {
-          "label": ""
+          "label": "Célportok"
         },
         "clusterIP": {
-          "label": ""
+          "label": "Klaszter IP"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count} szolgáltatás keresése"
       }
     },
     "pods": {
-      "label": "",
+      "label": "Podok",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "Névtér"
         },
         "image": {
-          "label": ""
+          "label": "Kép"
         },
         "applicationType": {
-          "label": ""
+          "label": "Alkalmazás típusa"
         },
         "status": {
-          "label": ""
+          "label": "Állapot"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count} pod keresése"
       }
     },
     "secrets": {
-      "label": "",
+      "label": "Titkok",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "névtér"
         },
         "type": {
-          "label": ""
+          "label": "típus"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count} titok keresése"
       }
     },
     "configmaps": {
-      "label": "",
+      "label": "ConfigMap-ek",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "névtér"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "Keresés {count} ConfigMap között"
       }
     },
     "volumes": {
-      "label": "",
+      "label": "Kötetek",
       "field": {
         "name": {
-          "label": ""
+          "label": "Név"
         },
         "namespace": {
-          "label": ""
+          "label": "Névtér"
         },
         "accessModes": {
-          "label": ""
+          "label": "Elérési módok"
         },
         "storage": {
-          "label": ""
+          "label": "Tárhely"
         },
         "storageClassName": {
-          "label": ""
+          "label": "Tárolóosztály neve"
         },
         "volumeMode": {
-          "label": ""
+          "label": "Kötet mód"
         },
         "volumeName": {
-          "label": ""
+          "label": "Kötet neve"
         },
         "status": {
-          "label": ""
+          "label": "Állapot"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "Létrehozva"
         }
       },
       "table": {
-        "search": ""
+        "search": "Keresés {count} kötet között"
       }
     },
     "error": {
-      "internalServerError": ""
+      "internalServerError": "A Kubernetes adatok lekérése nem sikerült"
     }
   },
   "permission": {
-    "title": "",
+    "title": "Engedélyek",
     "userSelect": {
-      "title": ""
+      "title": "Felhasználói engedély hozzáadása"
     },
     "groupSelect": {
-      "title": ""
+      "title": "Csoportengedély hozzáadása"
     },
     "tab": {
       "user": "Felhasználók",
       "group": "Csoportok",
-      "inherited": ""
+      "inherited": "Örökölt csoportok"
     },
     "field": {
       "user": {
@@ -5636,12 +5636,12 @@
         "label": "Csoport"
       },
       "permission": {
-        "label": ""
+        "label": "Engedély"
       }
     },
     "action": {
-      "saveUser": "",
-      "saveGroup": ""
+      "saveUser": "Felhasználói engedély mentése",
+      "saveGroup": "Csoportengedély mentése"
     }
   },
   "navigationStructure": {
@@ -5656,13 +5656,13 @@
           "label": "Szerkesztés"
         },
         "new": {
-          "label": ""
+          "label": "Új"
         }
       },
       "search-engines": {
         "label": "Keresőmotorok",
         "new": {
-          "label": ""
+          "label": "Új"
         },
         "edit": {
           "label": "Szerkesztés"
@@ -5674,7 +5674,7 @@
       "apps": {
         "label": "Alkalmazások",
         "new": {
-          "label": ""
+          "label": "Új"
         },
         "edit": {
           "label": "Szerkesztés"
@@ -5710,48 +5710,48 @@
       "tools": {
         "label": "Eszközök",
         "tasks": {
-          "label": ""
+          "label": "Feladatok"
         },
         "docker": {
-          "label": "",
+          "label": "Docker",
           "logs": {
             "label": ""
           }
         },
         "kubernetes": {
-          "label": "",
+          "label": "Kubernetes",
           "nodes": {
-            "label": ""
+            "label": "Node-ok"
           },
           "namespaces": {
-            "label": ""
+            "label": "Névterek"
           },
           "ingresses": {
-            "label": ""
+            "label": "Ingresszek"
           },
           "services": {
-            "label": ""
+            "label": "Szolgáltatások"
           },
           "pods": {
-            "label": ""
+            "label": "podok"
           },
           "configmaps": {
-            "label": ""
+            "label": "ConfigMap-ek"
           },
           "secrets": {
-            "label": ""
+            "label": "Titkok"
           },
           "volumes": {
-            "label": ""
+            "label": "Kötetek"
           }
         },
         "logs": {
-          "label": ""
+          "label": "Naplók"
         },
         "certificates": {
-          "label": "",
+          "label": "Tanúsítványok",
           "hostnames": {
-            "label": ""
+            "label": "Gazdagépnevek"
           }
         }
       },
@@ -5764,28 +5764,28 @@
     }
   },
   "search": {
-    "placeholder": "",
-    "nothingFound": "",
+    "placeholder": "Keresés bármire",
+    "nothingFound": "Nincs találat",
     "error": {
-      "fetch": ""
+      "fetch": "Hiba történt az adatok lekérése közben"
     },
     "mode": {
       "appIntegrationBoard": {
-        "help": "",
+        "help": "Keresés alkalmazásokra, integrációkra vagy táblákra",
         "group": {
           "app": {
             "title": "Alkalmazások",
             "children": {
               "action": {
                 "open": {
-                  "label": ""
+                  "label": "Alkalmazás url megnyitása"
                 },
                 "edit": {
                   "label": "Alkalmazás szerkesztése"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "Válassz egy műveletet az alkalmazáshoz"
               }
             }
           },
@@ -5794,20 +5794,20 @@
             "children": {
               "action": {
                 "open": {
-                  "label": ""
+                  "label": "Tábla megnyitása"
                 },
                 "homeBoard": {
-                  "label": ""
+                  "label": "Beállítás kezdőlapként"
                 },
                 "mobileBoard": {
-                  "label": ""
+                  "label": "Beállítás mobil táblaként"
                 },
                 "settings": {
-                  "label": ""
+                  "label": "Beállítások megnyitása"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "Válassz egy műveletet a táblához"
               }
             }
           },
@@ -5817,52 +5817,52 @@
         }
       },
       "command": {
-        "help": "",
+        "help": "Parancs mód aktiválása",
         "group": {
           "localCommand": {
-            "title": ""
+            "title": "Helyi parancsok"
           },
           "globalCommand": {
-            "title": "",
+            "title": "Globális parancsok",
             "option": {
               "colorScheme": {
                 "auto": "",
-                "light": "",
-                "dark": ""
+                "light": "Váltás világos módba",
+                "dark": "Váltás sötét módba"
               },
               "language": {
-                "label": "",
+                "label": "Nyelv módosítása",
                 "children": {
                   "detail": {
-                    "title": ""
+                    "title": "Válaszd ki a kívánt nyelvet"
                   }
                 }
               },
               "newBoard": {
-                "label": ""
+                "label": "Új tábla létrehozása"
               },
               "importBoard": {
-                "label": ""
+                "label": "Tábla importálása"
               },
               "newApp": {
-                "label": ""
+                "label": "Új alkalmazás létrehozása"
               },
               "newIntegration": {
-                "label": "",
+                "label": "Új integráció létrehozása",
                 "children": {
                   "detail": {
-                    "title": ""
+                    "title": "Válaszd ki a létrehozni kívánt integráció típusát"
                   }
                 }
               },
               "newUser": {
-                "label": ""
+                "label": "Új felhasználó létrehozása"
               },
               "newInvite": {
-                "label": ""
+                "label": "Új meghívó létrehozása"
               },
               "newGroup": {
-                "label": ""
+                "label": "Új csoport létrehozása"
               }
             }
           },
@@ -5985,9 +5985,9 @@
       },
       "media": {
         "help": "",
-        "requestMovie": "",
-        "requestSeries": "",
-        "openIn": "",
+        "requestMovie": "Film kérése",
+        "requestSeries": "Sorozat kérése",
+        "openIn": "Megnyitás itt: {kind}",
         "group": {
           "title": ""
         },
@@ -6010,7 +6010,7 @@
         }
       },
       "external": {
-        "help": "",
+        "help": "Külső keresőmotor használata",
         "group": {
           "searchEngine": {
             "title": "Keresőmotorok",
@@ -6025,36 +6025,36 @@
             "children": {
               "action": {
                 "search": {
-                  "label": ""
+                  "label": "Keresés {name} segítségével"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "Válassz egy műveletet a keresőmotorhoz"
               },
               "searchResults": {
-                "title": ""
+                "title": "Válassz egy találatot a műveletekhez"
               }
             },
             "option": {
               "google": {
-                "name": "",
-                "description": ""
+                "name": "Google",
+                "description": "Keresés a weben a Google-lal"
               },
               "bing": {
-                "name": "",
-                "description": ""
+                "name": "Bing",
+                "description": "Keresés a weben a Binggel"
               },
               "duckduckgo": {
-                "name": "",
-                "description": ""
+                "name": "DuckDuckGo",
+                "description": "Keresés a weben a DuckDuckGo-val"
               },
               "torrent": {
                 "name": "Torrentek",
-                "description": ""
+                "description": "Torrentek keresése a torrentdownloads.pro oldalon"
               },
               "youTube": {
-                "name": "",
-                "description": ""
+                "name": "YouTube",
+                "description": "Videók keresése a YouTube-on"
               }
             }
           }
@@ -6063,7 +6063,7 @@
       "help": {
         "group": {
           "mode": {
-            "title": ""
+            "title": "Módok"
           },
           "help": {
             "title": "Segítség",
@@ -6072,7 +6072,7 @@
                 "label": "Dokumentáció"
               },
               "submitIssue": {
-                "label": ""
+                "label": "Hiba bejelentése"
               },
               "discord": {
                 "label": "Discord-szerverünk"
@@ -6084,75 +6084,75 @@
       "home": {
         "group": {
           "search": {
-            "title": "",
+            "title": "Keresés",
             "option": {
               "other": {
-                "label": ""
+                "label": "Keresés másik keresőmotorral"
               },
               "no-default": {
-                "label": "",
-                "description": ""
+                "label": "Nincs alapértelmezett keresőmotor",
+                "description": "Állíts be egy alapértelmezett keresőmotort a beállításokban"
               },
               "search": {
-                "label": ""
+                "label": "Keresés \"{query}\" kifejezésre a {name} segítségével"
               },
               "from-integration": {
-                "description": ""
+                "description": "Kezdj el gépelni a kereséshez"
               }
             }
           },
           "local": {
-            "title": ""
+            "title": "Helyi találatok"
           }
         }
       },
       "page": {
-        "help": "",
+        "help": "Keresés oldalakra",
         "group": {
           "page": {
-            "title": "",
+            "title": "Oldalak",
             "option": {
               "manageHome": {
-                "label": ""
+                "label": "Kezdőlap kezelése"
               },
               "manageBoard": {
-                "label": ""
+                "label": "Táblák kezelése"
               },
               "manageApp": {
-                "label": ""
+                "label": "Alkalmazások kezelése"
               },
               "manageIntegration": {
-                "label": ""
+                "label": "Integrációk kezelése"
               },
               "manageSearchEngine": {
-                "label": ""
+                "label": "Keresőmotorok kezelése"
               },
               "manageMedia": {
-                "label": ""
+                "label": "Médiák kezelése"
               },
               "manageUser": {
                 "label": "Felhasználók kezelése"
               },
               "manageInvite": {
-                "label": ""
+                "label": "Meghívók kezelése"
               },
               "manageGroup": {
-                "label": ""
+                "label": "Csoportok kezelése"
               },
               "manageDocker": {
-                "label": ""
+                "label": "Docker kezelése"
               },
               "manageApi": {
-                "label": ""
+                "label": "Swagger API"
               },
               "manageLog": {
                 "label": "Naplók megtekintése"
               },
               "manageTask": {
-                "label": ""
+                "label": "Feladatok kezelése"
               },
               "manageSettings": {
-                "label": ""
+                "label": "Globális beállítások"
               },
               "about": {
                 "label": "Névjegy"
@@ -6168,18 +6168,18 @@
         }
       },
       "userGroup": {
-        "help": "",
+        "help": "Keresés felhasználókra vagy csoportokra",
         "group": {
           "user": {
             "title": "Felhasználók",
             "children": {
               "action": {
                 "detail": {
-                  "label": ""
+                  "label": "Felhasználó adatainak megjelenítése"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "Válassz egy műveletet a felhasználóhoz"
               }
             }
           },
@@ -6188,17 +6188,17 @@
             "children": {
               "action": {
                 "detail": {
-                  "label": ""
+                  "label": "Csoport adatainak megjelenítése"
                 },
                 "manageMember": {
-                  "label": ""
+                  "label": "Tagok kezelése"
                 },
                 "managePermission": {
-                  "label": ""
+                  "label": "Engedélyek kezelése"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "Válassz egy műveletet a csoporthoz"
               }
             }
           }
@@ -6206,16 +6206,16 @@
       }
     },
     "engine": {
-      "search": "",
+      "search": "Keresőmotor keresése",
       "field": {
         "name": {
           "label": "Név"
         },
         "short": {
-          "label": ""
+          "label": "Rövid"
         },
         "urlTemplate": {
-          "label": ""
+          "label": "URL keresősablon"
         },
         "description": {
           "label": "Leírás"
@@ -6225,53 +6225,53 @@
         "list": {
           "title": "Keresőmotorok",
           "noResults": {
-            "title": "",
-            "action": ""
+            "title": "Még nincsenek keresőmotorok",
+            "action": "Hozd létre az első keresőmotorodat"
           },
-          "interactive": ""
+          "interactive": "Interaktív, integrációt használ"
         },
         "create": {
-          "title": "",
+          "title": "Új keresőmotor",
           "notification": {
             "success": {
-              "title": "",
-              "message": ""
+              "title": "Keresőmotor létrehozva",
+              "message": "A keresőmotor sikeresen létrejött"
             },
             "error": {
-              "title": "",
-              "message": ""
+              "title": "Keresőmotor nem jött létre",
+              "message": "A keresőmotort nem sikerült létrehozni"
             }
           }
         },
         "edit": {
-          "title": "",
+          "title": "Keresőmotor szerkesztése",
           "notification": {
             "success": {
               "title": "A módosítások sikeresen alkalmazva",
-              "message": ""
+              "message": "A keresőmotor sikeresen mentve lett"
             },
             "error": {
               "title": "Nem sikerült alkalmazni a változtatásokat",
-              "message": ""
+              "message": "A keresőmotort nem sikerült menteni"
             }
           },
-          "configControl": "",
+          "configControl": "Konfiguráció",
           "searchEngineType": {
-            "generic": "",
-            "fromIntegration": ""
+            "generic": "Általános",
+            "fromIntegration": "Integrációból"
           }
         },
         "delete": {
-          "title": "",
-          "message": "",
+          "title": "Keresőmotor törlése",
+          "message": "Biztosan törli a {name} keresőmotort?",
           "notification": {
             "success": {
-              "title": "",
-              "message": ""
+              "title": "Keresőmotor törölve",
+              "message": "A keresőmotor sikeresen törölve lett"
             },
             "error": {
-              "title": "",
-              "message": ""
+              "title": "Keresőmotor nem lett törölve",
+              "message": "A keresőmotort nem sikerült törölni"
             }
           }
         }
@@ -6279,7 +6279,7 @@
       "media": {
         "request": {
           "modal": {
-            "title": "",
+            "title": "\"{name}\" kérése",
             "table": {
               "header": {
                 "season": "Évszak",
@@ -6334,55 +6334,55 @@
           "description": "A tanúsítvány értelmezése sikertelen"
         },
         "expires": "Lejár {when}",
-        "toHostnames": ""
+        "toHostnames": "Megbízható gazdagépnevek"
       },
       "hostnames": {
-        "title": "",
-        "description": "",
+        "title": "Megbízható tanúsítvány-gazdagépnevek",
+        "description": "Egyes tanúsítványok nem engedélyezik azt a domain-t, amelyet a Homarr használ a lekérésükhöz, ezért az összes megbízható gazdagépnév és a tanúsítvány ujjlenyomatuk a korlátozások megkerülésére szolgál.",
         "noResults": {
-          "title": ""
+          "title": "Még nincsenek gazdagépnevek"
         },
-        "toCertificates": ""
+        "toCertificates": "Tanúsítványok"
       }
     },
     "action": {
       "create": {
-        "label": "",
+        "label": "Tanúsítvány hozzáadása",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Tanúsítvány hozzáadva",
+            "message": "A tanúsítvány sikeresen hozzáadva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nem sikerült hozzáadni a tanúsítványt",
+            "message": "A tanúsítványt nem sikerült hozzáadni"
           }
         }
       },
       "remove": {
-        "label": "",
-        "confirm": "",
+        "label": "Tanúsítvány eltávolítása",
+        "confirm": "Biztosan el szeretnéd távolítani a tanúsítványt?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Tanúsítvány eltávolítva",
+            "message": "A tanúsítvány sikeresen eltávolítva"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "A tanúsítvány nem lett eltávolítva",
+            "message": "A tanúsítványt nem sikerült eltávolítani"
           }
         }
       },
       "removeHostname": {
-        "label": "",
-        "confirm": "",
+        "label": "Megbízható gazdagépnév eltávolítása",
+        "confirm": "Biztosan eltávolítja ezt a megbízható gazdagépnevet? Emiatt egyes integrációk leállhatnak.",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Gazdagépnév eltávolítva",
+            "message": "A gazdagépnév sikeresen eltávolításra került"
           },
           "error": {
-            "title": "",
+            "title": "Gazdagépnév nem lett eltávolítva",
             "message": "A gazdagépnév nem távolítható el"
           }
         }

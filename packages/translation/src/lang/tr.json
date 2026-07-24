@@ -2560,30 +2560,30 @@
       }
     },
     "umami": {
-      "name": "",
-      "description": "",
-      "visitors": "",
-      "active": "",
-      "pageviews": "",
-      "visits": "",
-      "bounceRate": "",
-      "avgDuration": "",
+      "name": "Umami Analiz",
+      "description": "Umami analiz kurulumunuzdaki ziyaretçi istatistiklerini gösterir",
+      "visitors": "ziyaretçiler",
+      "active": "aktif",
+      "pageviews": "sayfa görüntüleme",
+      "visits": "ziyaretler",
+      "bounceRate": "hemen çıkma",
+      "avgDuration": "ortalama",
       "option": {
         "websiteId": {
-          "label": "",
-          "description": "",
-          "placeholder": "",
-          "loading": "",
-          "noWebsites": "",
-          "configureIntegrationFirst": ""
+          "label": "Web sitesi",
+          "description": "Umami kurulumunuz tarafından izlenen bir web sitesi seçin",
+          "placeholder": "Bir web sitesi seçin",
+          "loading": "Web siteleri yükleniyor...",
+          "noWebsites": "Web sitesi bulunamadı",
+          "configureIntegrationFirst": "Önce bir Umami entegrasyonu bağlayın"
         },
         "timeFrame": {
-          "label": "",
-          "description": "",
+          "label": "Zaman aralığı",
+          "description": "Ziyaretçi verilerinin görüntüleneceği zaman aralığı",
           "option": {
-            "today": "",
-            "24h": "",
-            "7d": "",
+            "today": "Bugün",
+            "24h": "Son 24 saat",
+            "7d": "Son 7 gün",
             "30d": "",
             "month": "",
             "lastMonth": ""
@@ -5207,8 +5207,8 @@
             "subtitle": "Birçok kişi Homarr'ın {count} dile çevrilmesine katkı sağlıyor"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Sponsorlar",
+            "subtitle": "{count} projeyi finansal olarak destekliyor"
           },
           "libraries": {
             "title": "Kütüphaneler",

@@ -1076,15 +1076,15 @@
           "alert": {
             "permission": {
               "title": "Onvoldoende rechten",
-              "message": ""
+              "message": "Je bent niet gemachtigd om certificaten te vertrouwen of te uploaden. Neem contact op met de beheerder om het vereiste rootcertificaat te uploaden."
             },
             "hostnameMismatch": {
               "title": "Hostnaam komt niet overeen",
-              "message": ""
+              "message": "De hostnaam in het certificaat komt niet overeen met de hostnaam waarmee je verbinding maakt. Dit kan duiden op een beveiligingsrisico, maar je kunt er nog steeds voor kiezen dit certificaat te vertrouwen."
             },
             "extract": {
-              "title": "",
-              "message": ""
+              "title": "Extraheren van CA-certificaat mislukt",
+              "message": "Alleen zelfondertekende certificaten zonder keten kunnen automatisch worden opgehaald. Als je een zelfondertekend certificaat gebruikt, zorg er dan voor dat je het CA-certificaat handmatig uploadt. Instructies hiervoor vind je <docsLink></docsLink>."
             }
           },
           "action": {
@@ -1100,39 +1100,39 @@
           },
           "hostnameMismatch": {
             "confirm": {
-              "title": "",
-              "message": ""
+              "title": "Hostnaam-mismatch vertrouwen",
+              "message": "Weet je zeker dat je het certificaat met een hostnaam-mismatch wilt vertrouwen?"
             },
             "notification": {
               "success": {
                 "title": "Vertrouwd certificaat",
-                "message": ""
+                "message": "Hostnaam toegevoegd aan lijst met vertrouwde certificaten"
               },
               "error": {
-                "title": "",
-                "message": ""
+                "title": "Vertrouwen certificaat mislukt",
+                "message": "Het certificaat met een hostnaam-mismatch kon niet worden vertrouwd"
               }
             }
           },
           "selfSigned": {
             "confirm": {
-              "title": "",
+              "title": "Zelfondertekend certificaat vertrouwen",
               "message": "Weet je zeker dat je dit zelfondertekende certificaat wilt vertrouwen?"
             },
             "notification": {
               "success": {
                 "title": "Vertrouwd certificaat",
-                "message": ""
+                "message": "Certificaat toegevoegd aan lijst met vertrouwde certificaten"
               },
               "error": {
-                "title": "",
-                "message": ""
+                "title": "Vertrouwen certificaat mislukt",
+                "message": "Certificaat toevoegen aan lijst met vertrouwde certificaten mislukt"
               }
             }
           },
           "details": {
             "title": "Details",
-            "description": "",
+            "description": "Controleer de certificaatinformatie voordat je besluit het te vertrouwen.",
             "content": {
               "action": "Inhoud weergeven",
               "title": "PEM-certificaat"
@@ -1143,19 +1143,19 @@
           "title": "Aanvraag fout",
           "description": {
             "connection": {
-              "hostUnreachable": "",
-              "networkUnreachable": "",
-              "refused": "",
-              "reset": ""
+              "hostUnreachable": "De server kon niet worden bereikt. Dit betekent meestal dat de host offline is of niet bereikbaar is vanuit je netwerk.",
+              "networkUnreachable": "Het netwerk is niet bereikbaar. Controleer je internetverbinding of netwerkconfiguratie.",
+              "refused": "De server weigerde de verbinding. Mogelijk is deze niet actief of weigert deze verzoeken op de opgegeven poort.",
+              "reset": "De verbinding werd onverwacht gesloten door de server. Dit kan gebeuren als de server instabiel is of opnieuw is opgestart."
             },
             "dns": {
-              "notFound": "",
-              "timeout": "",
-              "noAnswer": ""
+              "notFound": "Het serveradres kon niet worden gevonden. Controleer de URL op typefouten of ongeldige domeinnamen.",
+              "timeout": "DNS-zoekopdracht time-out. Dit kan een tijdelijk probleem zijn – probeer het over enkele ogenblikken opnieuw.",
+              "noAnswer": "De DNS-server heeft geen geldig antwoord geretourneerd. Het domein bestaat mogelijk maar heeft geen geldige records."
             },
             "timeout": {
-              "aborted": "",
-              "timeout": ""
+              "aborted": "Het verzoek is afgebroken voordat het kon worden voltooid. Dit kan komen door een gebruikersactie of een systeemtime-out.",
+              "timeout": "Het verzoek duurde te lang om te voltooien en kreeg een time-out. Controleer je netwerk of probeer het later opnieuw."
             }
           }
         }
@@ -1504,9 +1504,9 @@
     "dangerZone": "Gevarenzone",
     "noResults": "Geen resultaten gevonden",
     "unsavedChanges": "Er zijn niet-opgeslagen wijzigingen!",
-    "servers": "",
-    "applications": "",
-    "services": "",
+    "servers": "Servers",
+    "applications": "Apps",
+    "services": "Diensten",
     "preview": {
       "show": "Voorbeeld weergeven",
       "hide": "Voorbeeld verbergen"
@@ -1724,7 +1724,7 @@
         },
         "descriptionDisplayMode": {
           "label": "Beschrijving weergavemodus",
-          "description": "",
+          "description": "Kies hoe de app-beschrijving moet worden weergegeven",
           "option": {
             "normal": "Binnen widget",
             "tooltip": "Als tooltip",
@@ -1938,16 +1938,16 @@
       }
     },
     "timetable": {
-      "name": "",
-      "description": "",
-      "title": "",
-      "noStation": "",
+      "name": "Dienstregeling",
+      "description": "Toont vertrektijden voor een station",
+      "title": "Vertrekken {station}",
+      "noStation": "Geen station geselecteerd",
       "option": {
         "baseUrl": {
           "label": ""
         },
         "station": {
-          "label": ""
+          "label": "Station"
         }
       }
     },
@@ -2013,10 +2013,10 @@
         "width": "Breedte",
         "height": "Hoogte"
       },
-      "placeholder": "",
+      "placeholder": "Begin met het schrijven van je notities",
       "dismiss": {
         "title": "Wijzigingen weggooien?",
-        "message": "",
+        "message": "Je hebt niet-opgeslagen wijzigingen in je notitieblok. Weet je zeker dat je ze wilt verwijderen?",
         "action": {
           "discard": "Aanpassingen weggooien",
           "keepEditing": "Blijven bewerken"
@@ -2024,32 +2024,32 @@
       }
     },
     "anchorNote": {
-      "name": "",
-      "description": "",
+      "name": "Ankernotitie",
+      "description": "Toont een geselecteerde notitie van Anchor",
       "option": {
         "noteId": {
-          "label": ""
+          "label": "Notitie"
         },
         "showTitle": {
-          "label": ""
+          "label": "Titel weergeven"
         },
         "showUpdatedAt": {
-          "label": ""
+          "label": "Laatst bijgewerkt weergeven"
         }
       },
-      "empty": "",
-      "emptyContent": "",
-      "notFound": "",
-      "noNotes": "",
-      "integrationRequired": "",
-      "updatedAt": "",
-      "untitled": "",
-      "edit": "",
-      "save": "",
-      "cancel": "",
-      "readOnlyViewer": "",
-      "saveForbidden": "",
-      "saveFailed": ""
+      "empty": "Selecteer een notitie om weer te geven",
+      "emptyContent": "Deze notitie heeft geen inhoud",
+      "notFound": "Notitie niet gevonden",
+      "noNotes": "Geen notities gevonden",
+      "integrationRequired": "Selecteer eerst een Anchor-integratie",
+      "updatedAt": "{date} bijgewerkt",
+      "untitled": "Naamloos",
+      "edit": "Bewerken",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "readOnlyViewer": "Je hebt kijktoegang tot deze notitie. Bewerken is uitgeschakeld.",
+      "saveForbidden": "Je hebt geen toestemming om deze notitie te bewerken.",
+      "saveFailed": "Opslaan van deze notitie mislukt. Probeer het opnieuw."
     },
     "iframe": {
       "name": "iFrame",
@@ -2083,7 +2083,7 @@
           "label": "Geolocatie toestaan"
         },
         "allowModals": {
-          "label": ""
+          "label": "Modals toestaan"
         }
       },
       "error": {
@@ -2319,7 +2319,7 @@
           "label": "Werkgeheugen info weergeven"
         },
         "gpu": {
-          "label": ""
+          "label": "GPU-info weergeven"
         },
         "showUptime": {
           "label": "Uptime weergeven"
@@ -2409,62 +2409,62 @@
     },
     "dockerContainers": {
       "name": "Docker statistieken",
-      "description": "",
+      "description": "Statistieken van je containers (deze widget kan alleen worden toegevoegd met beheerdersrechten)",
       "option": {
         "columns": {
           "label": ""
         },
         "enableRowSorting": {
-          "label": ""
+          "label": "Items sorteren inschakelen"
         },
         "defaultSort": {
-          "label": "",
+          "label": "Kolom die standaard wordt gebruikt voor sorteren",
           "option": {
-            "name": "",
-            "state": "",
-            "cpuUsage": "",
-            "memoryUsage": ""
+            "name": "Naam",
+            "state": "Status",
+            "cpuUsage": "CPU-gebruik",
+            "memoryUsage": "Geheugengebruik"
           }
         },
         "descendingDefaultSort": {
-          "label": ""
+          "label": "Sorteren omkeren"
         }
       },
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Ophalen van containerstatistieken mislukt"
       }
     },
     "coolify": {
-      "name": "",
-      "description": "",
+      "name": "Coolify",
+      "description": "Overzicht van je Coolify-instantie met servers en applicaties",
       "option": {
         "showServers": {
-          "label": ""
+          "label": "Servers weergeven"
         },
         "showApplications": {
-          "label": ""
+          "label": "Applicaties weergeven"
         },
         "showServices": {
-          "label": ""
+          "label": "Diensten weergeven"
         }
       },
       "empty": {
-        "servers": "",
-        "applications": "",
-        "services": ""
+        "servers": "Geen servers gevonden",
+        "applications": "Geen applicaties gevonden",
+        "services": "Geen diensten gevonden"
       },
       "footer": {
-        "updated": ""
+        "updated": "{when} bijgewerkt"
       },
       "error": {
-        "noIntegration": "",
-        "internalServerError": ""
+        "noIntegration": "Geen Coolify-integratie geconfigureerd",
+        "internalServerError": "Ophalen van Coolify-gegevens mislukt"
       },
       "server": {
-        "buildServer": ""
+        "buildServer": "Build"
       },
       "instances": {
-        "title": ""
+        "title": "Instanties"
       }
     },
     "vpn": {
@@ -2505,85 +2505,85 @@
       }
     },
     "tracearr": {
-      "name": "",
-      "description": "",
+      "name": "Tracearr",
+      "description": "Verbeterde mediaservermonitoring met gedetailleerde stream- en transcoderingsgegevens",
       "option": {
         "showStreams": {
-          "label": ""
+          "label": "Actieve streams weergeven"
         },
         "showStats": {
-          "label": ""
+          "label": "Statistiekenoverzicht weergeven"
         },
         "showRecentActivity": {
-          "label": ""
+          "label": "Recente activiteit weergeven"
         },
         "showViolations": {
-          "label": ""
+          "label": "Overtredingen weergeven"
         }
       },
       "stats": {
-        "activeStreams": "",
-        "totalUsers": "",
-        "transcodes": "",
-        "bandwidth": ""
+        "activeStreams": "Actieve streams",
+        "totalUsers": "Totaal gebruikers",
+        "transcodes": "Transcodes",
+        "bandwidth": "Bandbreedte"
       },
       "streams": {
-        "empty": "",
-        "user": "",
-        "media": "",
-        "state": "",
-        "quality": "",
-        "device": "",
-        "progress": "",
+        "empty": "Geen actieve streams",
+        "user": "Gebruiker",
+        "media": "Media",
+        "state": "Status",
+        "quality": "Kwaliteit",
+        "device": "Apparaat",
+        "progress": "Voortgang",
         "videoDecision": {
-          "directPlay": "",
-          "transcode": "",
-          "directStream": ""
+          "directPlay": "Direct Play",
+          "transcode": "Transcoderen",
+          "directStream": "Direct Stream"
         }
       },
       "recentActivity": {
-        "title": "",
-        "empty": "",
-        "watched": "",
-        "partial": ""
+        "title": "Recente activiteit",
+        "empty": "Geen recente activiteit",
+        "watched": "Bekeken",
+        "partial": "Gedeeltelijk"
       },
       "violations": {
-        "title": "",
-        "empty": "",
-        "rule": "",
-        "user": ""
+        "title": "Overtredingen",
+        "empty": "Geen recente overtredingen",
+        "rule": "Regel",
+        "user": "Gebruiker"
       },
-      "noSectionsEnabled": "",
+      "noSectionsEnabled": "Geen secties ingeschakeld",
       "error": {
-        "noIntegration": "",
-        "internalServerError": ""
+        "noIntegration": "Geen Tracearr-integratie geconfigureerd",
+        "internalServerError": "Ophalen van Tracearr-gegevens mislukt"
       }
     },
     "umami": {
-      "name": "",
-      "description": "",
-      "visitors": "",
-      "active": "",
-      "pageviews": "",
-      "visits": "",
-      "bounceRate": "",
-      "avgDuration": "",
+      "name": "Umami Analytics",
+      "description": "Toon bezoekersstatistieken van je Umami analytics-instantie",
+      "visitors": "bezoekers",
+      "active": "actief",
+      "pageviews": "paginaweergaven",
+      "visits": "bezoeken",
+      "bounceRate": "bounce",
+      "avgDuration": "gem",
       "option": {
         "websiteId": {
-          "label": "",
-          "description": "",
-          "placeholder": "",
-          "loading": "",
-          "noWebsites": "",
-          "configureIntegrationFirst": ""
+          "label": "Website",
+          "description": "Selecteer een website die door je Umami-instantie wordt bijgehouden",
+          "placeholder": "Selecteer een website",
+          "loading": "Websites laden...",
+          "noWebsites": "Geen websites gevonden",
+          "configureIntegrationFirst": "Verbind eerst een Umami-integratie"
         },
         "timeFrame": {
-          "label": "",
-          "description": "",
+          "label": "Tijdsbestek",
+          "description": "De periode om bezoekersgegevens voor weer te geven",
           "option": {
-            "today": "",
-            "24h": "",
-            "7d": "",
+            "today": "Vandaag",
+            "24h": "Laatste 24 uur",
+            "7d": "Laatste 7 dagen",
             "30d": "",
             "month": "",
             "lastMonth": ""
@@ -2724,7 +2724,7 @@
       "option": {
         "showOnlyPlaying": {
           "label": "Alleen huidig spelende weergeven",
-          "description": ""
+          "description": "Dit uitschakelen werkt niet voor Plex"
         }
       },
       "items": {
@@ -2990,33 +2990,33 @@
       }
     },
     "immich-serverStats": {
-      "name": "",
-      "description": "",
+      "name": "Immich Serverstatistieken",
+      "description": "Informatie over je Immich-instantie",
       "option": {
         "showUsers": {
-          "label": "",
-          "description": ""
+          "label": "Gebruikers weergeven",
+          "description": "Aantal gebruikers op je instantie weergeven"
         },
         "showPhotos": {
-          "label": "",
-          "description": ""
+          "label": "Foto's weergeven",
+          "description": "Aantal foto's op je instantie weergeven"
         },
         "showVideos": {
-          "label": "",
-          "description": ""
+          "label": "Video's weergeven",
+          "description": "Aantal video's op je instantie weergeven"
         },
         "showStorage": {
-          "label": "",
-          "description": ""
+          "label": "Opslag weergeven",
+          "description": "Totale gebruikte opslaghoeveelheid weergeven"
         }
       },
-      "users": "",
-      "photos": "",
-      "videos": "",
-      "storage": ""
+      "users": "Gebruikers",
+      "photos": "Foto's",
+      "videos": "Video's",
+      "storage": "Gebruikte opslag"
     },
     "immich-albumCarousel": {
-      "name": "",
+      "name": "Immich Album",
       "allPhotos": "",
       "option": {
         "albumId": {
@@ -3024,12 +3024,12 @@
           "description": ""
         },
         "rotationIntervalSeconds": {
-          "label": "",
-          "description": ""
+          "label": "Interval in seconden",
+          "description": "Draai elke X seconden tussen de foto's in het album. Moet minimaal 1 zijn en minder dan 3600."
         },
         "showPhotoInfo": {
-          "label": "",
-          "description": ""
+          "label": "Foto-info weergeven",
+          "description": "Datum van de foto en de huidige index onderaan de diavoorstelling weergeven"
         },
         "randomizePhotos": {
           "label": "",
@@ -3078,7 +3078,7 @@
         },
         "limitPerIntegration": {
           "label": "Beperk items per integratie",
-          "description": ""
+          "description": "Hiermee wordt het aantal items dat per integratie wordt getoond beperkt, niet globaal"
         }
       },
       "errors": {
@@ -3188,7 +3188,7 @@
     },
     "mediaReleases": {
       "name": "Media uitgaves",
-      "description": "",
+      "description": "Nieuw toegevoegde media of aankomende releases van verschillende integraties weergeven",
       "option": {
         "layout": {
           "label": "Lay-out",
@@ -3383,21 +3383,21 @@
           "label": "Beschrijving verbergen"
         },
         "showPosterImage": {
-          "label": ""
+          "label": "Posterafbeelding weergeven"
         }
       }
     },
     "releases": {
       "name": "Uitgaves",
-      "description": "",
+      "description": "Toont een lijst met de huidige versie van de opgegeven repositories met de opgegeven versie-regex.",
       "option": {
         "newReleaseWithin": {
           "label": "Nieuwe uitgave binnen",
-          "description": ""
+          "description": "Gebruiksvoorbeeld: 1w (1 week), 10M (10 maanden). Geaccepteerde eenheidstypen: h (uren), d (dagen), w (weken), M (maanden), y (jaren). Laat leeg om nieuwe uitgaven niet te markeren."
         },
         "staleReleaseWithin": {
-          "label": "",
-          "description": ""
+          "label": "Verouderde uitgave binnen",
+          "description": "Gebruiksvoorbeeld: 1w (1 week), 10M (10 maanden). Geaccepteerde eenheidstypen: h (uren), d (dagen), w (weken), M (maanden), y (jaren). Laat leeg om verouderde uitgaven niet te markeren."
         },
         "showOnlyHighlighted": {
           "label": "Alleen gemarkeerde weergeven",
@@ -3411,7 +3411,7 @@
         },
         "topReleases": {
           "label": "Top uitgaven",
-          "description": ""
+          "description": "Het maximale aantal nieuwste uitgaven om te tonen. Nul betekent geen limiet."
         },
         "repositories": {
           "label": "Repositories",
@@ -3425,7 +3425,7 @@
             "listFoundImages": "Lijst van gevonden afbeeldingen",
             "listAlreadyImportedImages": "Lijst van reeds geïmporteerde afbeeldingen",
             "allImagesAlreadyImported": "Alle afbeeldingen al geïmporteerd",
-            "onlyAdminCanImport": "",
+            "onlyAdminCanImport": "Alleen beheerders kunnen importeren vanuit Docker",
             "selectAll": "Alles selecteren",
             "deselectAll": "Alles deselecteren"
           },
@@ -3478,10 +3478,10 @@
           "example": {
             "label": "Voorbeeld"
           },
-          "invalid": "",
+          "invalid": "Ongeldige repository-definitie, controleer de waarden",
           "noProvider": {
             "label": "Geen aanbieder",
-            "tooltip": ""
+            "tooltip": "De provider kon niet worden geparsed, stel deze handmatig in na het importeren van de afbeeldingen"
           },
           "tokens": {
             "label": "",
@@ -3604,7 +3604,7 @@
     },
     "notifications": {
       "name": "Meldingen",
-      "description": "",
+      "description": "Toon meldingsgeschiedenis van een integratie",
       "noItems": "Geen meldingen om weer te geven.",
       "option": {
         "hideLogos": {
@@ -3613,42 +3613,42 @@
       }
     },
     "speedtestTracker": {
-      "name": "",
-      "description": "",
+      "name": "Speedtest Tracker",
+      "description": "Toont snelheidstestresultaten van je Speedtest Tracker-instantie.",
       "option": {
         "showLatestResult": {
-          "label": ""
+          "label": "Laatste resultaat weergeven"
         },
         "showStats": {
-          "label": ""
+          "label": "Gemiddelden weergeven"
         },
         "showRecentResults": {
-          "label": ""
+          "label": "Recente resultaten weergeven"
         },
         "showPingGraph": {
-          "label": ""
+          "label": "Ping-grafiek weergeven"
         }
       },
-      "latestResult": "",
-      "averages": "",
-      "tests": "",
-      "recentResults": "",
-      "recentResultsSpeed": "",
-      "recentResultsPing": "",
-      "download": "",
-      "upload": "",
-      "ping": "",
-      "status": "",
-      "avgDownload": "",
-      "avgUpload": "",
-      "avgPing": "",
-      "healthy": "",
-      "unhealthy": "",
-      "ok": "",
-      "fail": "",
-      "noSectionsEnabled": "",
+      "latestResult": "Laatste resultaat",
+      "averages": "Gemiddelden",
+      "tests": "{count} tests",
+      "recentResults": "Recente resultaten",
+      "recentResultsSpeed": "Snelheid",
+      "recentResultsPing": "Ping",
+      "download": "Download",
+      "upload": "Upload",
+      "ping": "Ping",
+      "status": "Status",
+      "avgDownload": "Gem. Download",
+      "avgUpload": "Gem. Upload",
+      "avgPing": "Gem. Ping",
+      "healthy": "Gezond",
+      "unhealthy": "Niet-gezond",
+      "ok": "OK",
+      "fail": "Mislukt",
+      "noSectionsEnabled": "Schakel ten minste één sectie in de widgetopties in.",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Ophalen van speedtestgegevens mislukt"
       }
     },
     "uptimeKuma": {
@@ -3805,7 +3805,7 @@
           "option": {
             "cpu": "Processor",
             "memory": "Geheugen",
-            "gpu": "",
+            "gpu": "GPU",
             "network": "Netwerk"
           }
         },
@@ -3822,35 +3822,35 @@
       "card": {
         "cpu": "CPU",
         "memory": "MEM",
-        "gpu": "",
+        "gpu": "GPU",
         "network": "NET",
         "up": "OMHOOG",
         "down": "OMLAAG"
       }
     },
     "systemDisks": {
-      "name": "",
-      "description": "",
+      "name": "Systeemschijven",
+      "description": "Schijfgebruik van je systeem",
       "option": {
         "showTemperatureIfAvailable": {
-          "label": ""
+          "label": "Temperatuur weergeven indien beschikbaar"
         },
         "displayMode": {
-          "label": "",
+          "label": "Weergavemodus",
           "option": {
             "percentage": {
-              "label": ""
+              "label": "Percentage (bijv. 76%)"
             },
             "absolute": {
-              "label": ""
+              "label": "Absolute waarden (bijv. 800GB / 1TB)"
             },
             "free": {
-              "label": ""
+              "label": "Vrije ruimte percentage (bijv. 24% vrij)"
             }
           }
         },
         "showBackgroundBar": {
-          "label": ""
+          "label": "Gebruiksbalk op achtergrond weergeven"
         },
         "visibleStorageVolumes": {
           "label": "",
@@ -3859,7 +3859,7 @@
         }
       },
       "status": {
-        "unhealthy": ""
+        "unhealthy": "Niet-gezond"
       }
     },
     "customApi": {
@@ -4826,10 +4826,10 @@
             }
           },
           "user": {
-            "title": "",
+            "title": "Gebruikers",
             "enableGravatar": {
-              "label": "",
-              "description": ""
+              "label": "Gravatar inschakelen",
+              "description": "Valt terug op gebruikersavatars van Libravatar/Gravatar wanneer geen aangepaste avatar is ingesteld en een e-mail is geconfigureerd"
             }
           },
           "search": {
@@ -5207,8 +5207,8 @@
             "subtitle": "{count} bijdragen aan vertalingen in vele talen"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Sponsors",
+            "subtitle": "{count} die het project financieel ondersteunen"
           },
           "libraries": {
             "title": "Bibliotheken",

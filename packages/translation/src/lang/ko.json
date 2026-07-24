@@ -1037,7 +1037,7 @@
       "error": {
         "common": {
           "cause": {
-            "title": ""
+            "title": "자세한 사유"
           }
         },
         "unknown": {
@@ -1246,7 +1246,7 @@
       },
       "noSecretsRequired": {
         "segmentTitle": "시크릿 값 없음",
-        "text": ""
+        "text": "이 통합에는 시크릿이 필요하지 않습니다"
       },
       "kind": {
         "username": {
@@ -1254,7 +1254,7 @@
           "newLabel": "새 사용자 이름"
         },
         "apiKey": {
-          "label": "",
+          "label": "API 키",
           "newLabel": "새 API 키"
         },
         "password": {
@@ -1262,12 +1262,12 @@
           "newLabel": "새 패스워드"
         },
         "tokenId": {
-          "label": "",
+          "label": "토큰 ID",
           "newLabel": "새 토큰 ID"
         },
         "realm": {
-          "label": "",
-          "newLabel": ""
+          "label": "영역",
+          "newLabel": "새 영역"
         },
         "personalAccessToken": {
           "label": "",
@@ -1316,9 +1316,9 @@
       }
     },
     "permission": {
-      "use": "",
-      "interact": "",
-      "full": ""
+      "use": "항목에서 통합 선택",
+      "interact": "통합과 상호작용",
+      "full": "전체 통합 접근"
     },
     "audiobookshelf": {
       "name": "",
@@ -1391,10 +1391,10 @@
         }
       },
       "copy": {
-        "label": ""
+        "label": "URL 복사"
       },
       "open": {
-        "label": ""
+        "label": "미디어 열기"
       }
     },
     "noResults": {
@@ -1403,16 +1403,16 @@
   },
   "common": {
     "success": "",
-    "beta": "",
+    "beta": "베타",
     "error": "오류",
     "action": {
       "add": "추가",
-      "apply": "",
-      "backToOverview": "",
+      "apply": "적용",
+      "backToOverview": "개요로 돌아가기",
       "skip": "",
       "change": "",
       "create": "만들기",
-      "createAnother": "",
+      "createAnother": "만들고 다시 시작",
       "edit": "수정",
       "import": "가져오기",
       "insert": "삽입",
@@ -1794,8 +1794,8 @@
       }
     },
     "dnsHoleSummary": {
-      "name": "",
-      "description": "",
+      "name": "DNS 홀 요약",
+      "description": "DNS 홀의 요약을 표시합니다",
       "option": {
         "layout": {
           "label": "레이아웃",
@@ -1807,28 +1807,28 @@
               "label": "세로"
             },
             "grid": {
-              "label": ""
+              "label": "그리드"
             }
           }
         },
         "usePiHoleColors": {
-          "label": ""
+          "label": "Pi-Hole 색상 사용"
         }
       },
       "error": {
-        "internalServerError": "",
-        "integrationsDisconnected": ""
+        "internalServerError": "DNS 홀 요약을 가져오지 못했습니다",
+        "integrationsDisconnected": "데이터 없음, 모든 통합 연결 해제됨"
       },
       "data": {
-        "adsBlockedToday": "",
-        "adsBlockedTodayPercentage": "",
+        "adsBlockedToday": "오늘 차단됨",
+        "adsBlockedTodayPercentage": "오늘 차단됨",
         "dnsQueriesToday": "오늘 쿼리",
-        "domainsBeingBlocked": ""
+        "domainsBeingBlocked": "차단 목록의 도메인"
       },
-      "domainsTooltip": ""
+      "domainsTooltip": "여러 통합으로 인해 Homarr가 차단된 도메인의 정확한 수를 계산할 수 없습니다"
     },
     "dnsHoleControls": {
-      "name": "",
+      "name": "DNS 홀 제어",
       "description": "대시보드에서 PiHole 또는 AdGuard를 제어하세요.",
       "option": {
         "layout": {
@@ -1841,29 +1841,29 @@
               "label": "세로"
             },
             "grid": {
-              "label": ""
+              "label": "그리드"
             }
           }
         },
         "showToggleAllButtons": {
-          "label": ""
+          "label": "모두 토글 버튼 표시"
         }
       },
       "error": {
-        "internalServerError": ""
+        "internalServerError": "DNS 홀 제어 실패"
       },
       "controls": {
-        "enableAll": "",
-        "disableAll": "",
-        "setTimer": "",
-        "set": "",
+        "enableAll": "모두 활성화",
+        "disableAll": "모두 비활성화",
+        "setTimer": "타이머 설정",
+        "set": "설정",
         "enabled": "활성화됨",
         "disabled": "장애인",
-        "processing": "",
-        "disconnected": "",
-        "hours": "",
-        "minutes": "",
-        "unlimited": ""
+        "processing": "처리 중",
+        "disconnected": "연결 해제됨",
+        "hours": "시간",
+        "minutes": "분",
+        "unlimited": "무제한으로 하려면 비워 두세요"
       }
     },
     "clock": {
@@ -1919,22 +1919,22 @@
       }
     },
     "minecraftServerStatus": {
-      "name": "",
-      "description": "",
+      "name": "Minecraft 서버 상태",
+      "description": "Minecraft 서버의 상태를 표시합니다",
       "option": {
         "title": {
-          "label": ""
+          "label": "제목"
         },
         "domain": {
-          "label": ""
+          "label": "서버 주소"
         },
         "isBedrockServer": {
-          "label": ""
+          "label": "Bedrock 서버"
         }
       },
       "status": {
-        "online": "",
-        "offline": ""
+        "online": "온라인",
+        "offline": "오프라인"
       }
     },
     "timetable": {
@@ -2093,109 +2093,109 @@
       }
     },
     "smartHome-entityState": {
-      "name": "",
-      "description": "",
+      "name": "엔티티 상태",
+      "description": "엔티티의 상태를 표시하고 선택적으로 토글합니다",
       "option": {
         "entityId": {
-          "label": ""
+          "label": "엔티티 ID"
         },
         "displayName": {
-          "label": ""
+          "label": "표시 이름"
         },
         "entityUnit": {
-          "label": ""
+          "label": "엔티티 단위"
         },
         "clickable": {
-          "label": ""
+          "label": "클릭 가능"
         }
       }
     },
     "smartHome-executeAutomation": {
-      "name": "",
-      "description": "",
+      "name": "자동화 실행",
+      "description": "한 번의 클릭으로 자동화를 트리거합니다",
       "option": {
         "displayName": {
-          "label": ""
+          "label": "표시 이름"
         },
         "automationId": {
-          "label": ""
+          "label": "자동화 ID"
         }
       },
       "spotlightAction": {
-        "run": ""
+        "run": "{name} 실행"
       }
     },
     "stockPrice": {
-      "name": "",
-      "description": "",
+      "name": "주가",
+      "description": "회사의 현재 주가를 표시합니다",
       "option": {
         "stock": {
-          "label": ""
+          "label": "주식 심볼"
         },
         "timeRange": {
-          "label": "",
+          "label": "기간",
           "option": {
             "1d": {
-              "label": ""
+              "label": "1일"
             },
             "5d": {
-              "label": ""
+              "label": "5일"
             },
             "1mo": {
-              "label": ""
+              "label": "1개월"
             },
             "3mo": {
-              "label": ""
+              "label": "3개월"
             },
             "6mo": {
-              "label": ""
+              "label": "6개월"
             },
             "ytd": {
-              "label": ""
+              "label": "연초부터 현재까지"
             },
             "1y": {
-              "label": ""
+              "label": "1년"
             },
             "2y": {
-              "label": ""
+              "label": "2년"
             },
             "5y": {
-              "label": ""
+              "label": "5년"
             },
             "10y": {
-              "label": ""
+              "label": "10년"
             },
             "max": {
-              "label": ""
+              "label": "최대"
             }
           }
         },
         "timeInterval": {
-          "label": "",
+          "label": "시간 간격",
           "option": {
             "5m": {
-              "label": ""
+              "label": "5분"
             },
             "15m": {
-              "label": ""
+              "label": "15분"
             },
             "30m": {
-              "label": ""
+              "label": "30분"
             },
             "1h": {
-              "label": ""
+              "label": "1시간"
             },
             "1d": {
-              "label": ""
+              "label": "1일"
             },
             "5d": {
-              "label": ""
+              "label": "5일"
             },
             "1wk": {
-              "label": ""
+              "label": "1주"
             },
             "1mo": {
-              "label": ""
+              "label": "1개월"
             }
           }
         }
@@ -2288,17 +2288,17 @@
       }
     },
     "indexerManager": {
-      "name": "",
-      "description": "",
+      "name": "인덱서 관리자 상태",
+      "description": "인덱서 상태",
       "option": {
         "openIndexerSiteInNewTab": {
-          "label": ""
+          "label": "새 탭에서 인덱서 사이트 열기"
         }
       },
-      "title": "",
-      "testAll": "",
+      "title": "인덱서 관리자",
+      "testAll": "모두 테스트",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "인덱서 상태를 가져오지 못했습니다"
       }
     },
     "healthMonitoring": {
@@ -2704,18 +2704,18 @@
         },
         "hasAutoPlay": {
           "label": "자동 재생",
-          "description": ""
+          "description": "브라우저 제한으로 인해 자동 재생은 음소거 상태에서만 작동합니다"
         },
         "isMuted": {
-          "label": ""
+          "label": "음소거"
         },
         "hasControls": {
-          "label": ""
+          "label": "컨트롤 표시"
         }
       },
       "error": {
-        "noUrl": "",
-        "forYoutubeUseIframe": ""
+        "noUrl": "비디오 URL이 제공되지 않았습니다",
+        "forYoutubeUseIframe": "YouTube 동영상은 iframe 옵션을 사용하세요"
       }
     },
     "mediaServer": {
@@ -3184,7 +3184,7 @@
           }
         }
       },
-      "globalRatio": ""
+      "globalRatio": "전체 비율"
     },
     "mediaReleases": {
       "name": "",
@@ -3216,7 +3216,7 @@
       }
     },
     "mediaRequests-requestList": {
-      "name": "",
+      "name": "미디어 요청 목록",
       "description": "오버서 또는 젤리서 인스턴스의 모든 미디어 요청 목록 보기",
       "option": {
         "linksTargetNewTab": {
@@ -3230,31 +3230,31 @@
         }
       },
       "pending": {
-        "approve": "",
-        "approving": "",
-        "decline": ""
+        "approve": "요청 승인",
+        "approving": "요청 승인 중...",
+        "decline": "요청 거절"
       },
       "availability": {
         "unknown": "알 수 없음",
-        "pending": "",
-        "processing": "",
+        "pending": "대기 중",
+        "processing": "처리 중",
         "requested": "",
-        "partiallyAvailable": "",
-        "available": "",
+        "partiallyAvailable": "부분",
+        "available": "사용 가능",
         "blacklisted": "",
         "deleted": ""
       },
       "status": {
-        "pending": "",
-        "approved": "",
-        "declined": "",
-        "failed": "",
-        "completed": ""
+        "pending": "대기 중",
+        "approved": "승인됨",
+        "declined": "거절됨",
+        "failed": "실패",
+        "completed": "완료"
       },
-      "toBeDetermined": ""
+      "toBeDetermined": "미정"
     },
     "mediaRequests-requestStats": {
-      "name": "",
+      "name": "미디어 요청 통계",
       "description": "미디어 요청에 대한 통계",
       "option": {},
       "titles": {
@@ -3262,74 +3262,74 @@
           "main": "미디어 통계",
           "approved": "이미 승인됨",
           "pending": "승인 대기 중",
-          "processing": "",
-          "declined": "",
-          "available": "",
+          "processing": "처리 중",
+          "declined": "이미 거절됨",
+          "available": "이미 사용 가능",
           "tv": "TV 요청",
           "movie": "영화 요청",
           "total": "합계"
         },
         "users": {
           "main": "상위 사용자",
-          "requests": ""
+          "requests": "요청"
         }
       }
     },
     "mediaTranscoding": {
-      "name": "",
-      "description": "",
+      "name": "미디어 트랜스코딩",
+      "description": "미디어 트랜스코딩의 통계, 현재 대기열 및 작업자 상태",
       "option": {
         "defaultView": {
-          "label": ""
+          "label": "기본 보기"
         },
         "queuePageSize": {
-          "label": ""
+          "label": "대기열 페이지 크기"
         }
       },
       "tab": {
-        "workers": "",
+        "workers": "작업자",
         "queue": "대기열",
-        "statistics": ""
+        "statistics": "통계"
       },
-      "currentIndex": "",
+      "currentIndex": "{total}개 중 {start}-{end}",
       "healthCheck": {
-        "title": "",
-        "queued": "",
+        "title": "상태 확인",
+        "queued": "대기 중",
         "status": {
-          "healthy": "",
-          "unhealthy": ""
+          "healthy": "정상",
+          "unhealthy": "비정상"
         }
       },
       "panel": {
         "statistics": {
           "empty": "비어 있음",
-          "transcodes": "",
-          "transcodesCount": "",
-          "healthChecksCount": "",
-          "filesCount": "",
-          "savedSpace": "",
-          "healthChecks": "",
-          "videoCodecs": "",
-          "videoContainers": "",
-          "videoResolutions": ""
+          "transcodes": "트랜스코드",
+          "transcodesCount": "트랜스코드",
+          "healthChecksCount": "상태 확인",
+          "filesCount": "파일",
+          "savedSpace": "절약된 공간",
+          "healthChecks": "상태 확인",
+          "videoCodecs": "코덱",
+          "videoContainers": "컨테이너",
+          "videoResolutions": "해상도"
         },
         "workers": {
           "empty": "비어 있음",
           "table": {
-            "file": "",
+            "file": "파일",
             "eta": "남은 시간",
             "progress": "진행률",
-            "transcode": "",
-            "healthCheck": ""
+            "transcode": "트랜스코드",
+            "healthCheck": "상태 확인"
           }
         },
         "queue": {
           "empty": "비어 있음",
           "table": {
-            "file": "",
+            "file": "파일",
             "size": "크기",
-            "transcode": "",
-            "healthCheck": ""
+            "transcode": "트랜스코드",
+            "healthCheck": "상태 확인"
           }
         }
       }
@@ -3364,20 +3364,20 @@
       "timeLeft": ""
     },
     "rssFeed": {
-      "name": "",
-      "description": "",
+      "name": "RSS 피드",
+      "description": "하나 이상의 일반 RSS, ATOM 또는 JSON 피드를 모니터링하고 표시합니다",
       "option": {
         "feedUrls": {
-          "label": ""
+          "label": "피드 URL"
         },
         "enableRtl": {
-          "label": ""
+          "label": "RTL 활성화"
         },
         "textLinesClamp": {
-          "label": ""
+          "label": "설명 줄 제한"
         },
         "maximumAmountPosts": {
-          "label": ""
+          "label": "게시물 수 제한"
         },
         "hideDescription": {
           "label": ""
@@ -3388,33 +3388,33 @@
       }
     },
     "releases": {
-      "name": "",
-      "description": "",
+      "name": "릴리즈",
+      "description": "지정된 버전 정규식으로 주어진 저장소의 현재 버전 목록을 표시합니다.",
       "option": {
         "newReleaseWithin": {
-          "label": "",
-          "description": ""
+          "label": "새 릴리스 내",
+          "description": "사용 예: 1w (1주), 10M (10개월). 허용되는 단위 유형 h (시간), d (일), w (주), M (월), y (년). 새 릴리스 강조 표시를 하지 않으려면 비워 두십시오."
         },
         "staleReleaseWithin": {
-          "label": "",
-          "description": ""
+          "label": "오래된 릴리스 내",
+          "description": "사용 예: 1w (1주), 10M (10개월). 허용되는 단위 유형 h (시간), d (일), w (주), M (월), y (년). 오래된 릴리스 강조 표시를 하지 않으려면 비워 두십시오."
         },
         "showOnlyHighlighted": {
-          "label": "",
-          "description": ""
+          "label": "강조 표시만 표시",
+          "description": "위에서 설정한 대로 새 릴리스 또는 오래된 릴리스만 표시합니다."
         },
         "showDetails": {
-          "label": ""
+          "label": "세부 정보 표시"
         },
         "showOnlyIcon": {
           "label": ""
         },
         "topReleases": {
-          "label": "",
-          "description": ""
+          "label": "최상위 릴리스",
+          "description": "표시할 최신 릴리스의 최대 개수입니다. 영은 제한이 없습니다."
         },
         "repositories": {
-          "label": "",
+          "label": "저장소",
           "addRepository": {
             "label": ""
           },
@@ -3430,55 +3430,55 @@
             "deselectAll": ""
           },
           "provider": {
-            "label": ""
+            "label": "제공자"
           },
           "providerUrl": {
             "label": ""
           },
           "identifier": {
-            "label": "",
-            "placeholder": ""
+            "label": "식별자",
+            "placeholder": "이름 또는 소유자/이름"
           },
           "name": {
-            "label": ""
+            "label": "이름"
           },
           "versionFilter": {
-            "label": "",
+            "label": "버전 필터",
             "prefix": {
-              "label": ""
+              "label": "접두사"
             },
             "precision": {
-              "label": "",
+              "label": "정밀도",
               "options": {
-                "none": ""
+                "none": "없음"
               }
             },
             "suffix": {
-              "label": ""
+              "label": "접미사"
             },
             "regex": {
-              "label": ""
+              "label": "정규 표현식"
             }
           },
           "edit": {
-            "label": ""
+            "label": "편집"
           },
           "editForm": {
-            "title": "",
+            "title": "저장소 편집",
             "cancel": {
-              "label": ""
+              "label": "취소"
             },
             "confirm": {
-              "label": ""
+              "label": "확인"
             }
           },
           "importForm": {
             "title": ""
           },
           "example": {
-            "label": ""
+            "label": "예시"
           },
-          "invalid": "",
+          "invalid": "잘못된 저장소 정의, 값을 확인하십시오",
           "noProvider": {
             "label": "",
             "tooltip": ""
@@ -3492,21 +3492,21 @@
           }
         }
       },
-      "not-found": "",
-      "pre-release": "",
-      "archived": "",
-      "forked": "",
-      "starsCount": "",
-      "forksCount": "",
-      "issuesCount": "",
+      "not-found": "찾을 수 없음",
+      "pre-release": "프리릴리스",
+      "archived": "보관됨",
+      "forked": "포크됨",
+      "starsCount": "별",
+      "forksCount": "포크",
+      "issuesCount": "열린 이슈",
       "markViewed": "",
-      "openProjectPage": "",
-      "openReleasePage": "",
-      "releaseDescription": "",
+      "openProjectPage": "프로젝트 페이지 열기",
+      "openReleasePage": "릴리스 페이지 열기",
+      "releaseDescription": "릴리스 설명",
       "projectDescription": "",
-      "created": "",
+      "created": "생성됨",
       "error": {
-        "label": "",
+        "label": "오류",
         "messages": {
           "invalidIdentifier": "",
           "noMatchingVersion": "",
@@ -3525,52 +3525,52 @@
         }
       },
       "error": {
-        "integrationsDisconnected": "",
-        "unknownContentOption": ""
+        "integrationsDisconnected": "데이터 없음, 모든 통합이 연결 해제됨",
+        "unknownContentOption": "네트워크 컨트롤러 요약 위젯의 알 수 없는 콘텐츠 옵션: "
       },
-      "name": "",
-      "description": ""
+      "name": "네트워크 컨트롤러 요약",
+      "description": "네트워크 컨트롤러(예: UniFi 컨트롤러)의 요약을 표시합니다"
     },
     "networkControllerStatus": {
       "card": {
         "variants": {
           "wired": {
-            "name": ""
+            "name": "유선"
           },
           "wifi": {
-            "name": ""
+            "name": "Wi-Fi"
           }
         },
         "users": {
-          "label": ""
+          "label": "사용자"
         },
         "guests": {
-          "label": ""
+          "label": "게스트"
         }
       },
       "option": {
         "content": {
           "option": {
             "wifi": {
-              "label": ""
+              "label": "Wi-Fi"
             },
             "wired": {
-              "label": ""
+              "label": "유선"
             }
           },
-          "label": ""
+          "label": "위젯 콘텐츠"
         }
       },
       "error": {
-        "integrationsDisconnected": "",
-        "unknownContentOption": ""
+        "integrationsDisconnected": "데이터 없음, 모든 통합이 연결 해제됨",
+        "unknownContentOption": "네트워크 상태 위젯의 알 수 없는 콘텐츠 옵션: "
       },
-      "name": "",
-      "description": ""
+      "name": "네트워크 상태",
+      "description": "네트워크에 연결된 장치를 표시합니다"
     },
     "networkController": {
       "error": {
-        "internalServerError": ""
+        "internalServerError": "네트워크 컨트롤러 요약을 가져오지 못했습니다"
       }
     },
     "firewall": {
@@ -4252,36 +4252,36 @@
         }
       },
       "backgroundImageAttachment": {
-        "label": "",
+        "label": "배경 이미지 첨부",
         "option": {
           "fixed": {
-            "label": "",
-            "description": ""
+            "label": "고정",
+            "description": "배경이 같은 위치에 유지됩니다."
           },
           "scroll": {
-            "label": "",
-            "description": ""
+            "label": "스크롤",
+            "description": "마우스로 배경이 스크롤됩니다."
           }
         }
       },
       "backgroundImageRepeat": {
-        "label": "",
+        "label": "배경 이미지 반복",
         "option": {
           "repeat": {
-            "label": "",
-            "description": ""
+            "label": "반복",
+            "description": "전체 배경 이미지 영역을 채울 만큼 필요한 만큼 이미지가 반복됩니다."
           },
           "no-repeat": {
-            "label": "",
-            "description": ""
+            "label": "반복 없음",
+            "description": "이미지가 반복되지 않으며 전체 공간을 채우지 않을 수 있습니다."
           },
           "repeat-x": {
-            "label": "",
-            "description": ""
+            "label": "X축 반복",
+            "description": "'반복'과 동일하지만 수평 축에서만 적용됩니다."
           },
           "repeat-y": {
-            "label": "",
-            "description": ""
+            "label": "Y축 반복",
+            "description": "'반복'과 동일하지만 수직 축에서만 적용됩니다."
           }
         }
       },
@@ -4289,12 +4289,12 @@
         "label": "배경 이미지 크기",
         "option": {
           "cover": {
-            "label": "",
-            "description": ""
+            "label": "커버",
+            "description": "초과 공간을 잘라내어 전체 창을 덮도록 이미지를 가능한 한 작게 조정합니다."
           },
           "contain": {
-            "label": "",
-            "description": ""
+            "label": "컨테인",
+            "description": "자르거나 늘리지 않고 컨테이너 내에서 이미지를 가능한 한 크게 조정합니다."
           }
         }
       },
@@ -4318,7 +4318,7 @@
         "description": "또한 숙련된 사용자에게만 권장되는 CSS를 사용하여 대시보드를 사용자 지정할 수 있습니다.",
         "customClassesAlert": {
           "title": "사용자 지정 클래스",
-          "description": ""
+          "description": "각 항목의 고급 옵션에서 보드 항목에 사용자 정의 클래스를 추가하고 위의 사용자 정의 CSS에서 사용할 수 있습니다."
         }
       },
       "disableStatus": {
@@ -4348,7 +4348,7 @@
       }
     },
     "content": {
-      "metaTitle": ""
+      "metaTitle": "{boardName} 보드"
     },
     "setting": {
       "title": "{boardName} 보드 설정",
@@ -4522,12 +4522,12 @@
         "tools": {
           "label": "도구",
           "items": {
-            "docker": "",
-            "kubernetes": "",
-            "logs": "",
+            "docker": "Docker",
+            "kubernetes": "Kubernetes",
+            "logs": "로그",
             "api": "",
-            "certificates": "",
-            "tasks": "",
+            "certificates": "인증서",
+            "tasks": "작업",
             "backup": ""
           }
         },
@@ -4833,49 +4833,49 @@
             }
           },
           "search": {
-            "title": "",
+            "title": "검색",
             "defaultSearchEngine": {
-              "label": "",
-              "description": ""
+              "label": "전역 기본 검색 엔진",
+              "description": "통합 검색 엔진은 여기에서 선택할 수 없습니다"
             }
           },
           "appearance": {
             "title": "모양",
             "defaultColorScheme": {
-              "label": "",
+              "label": "기본 색상 구성표",
               "options": {
                 "auto": "",
-                "light": "",
-                "dark": ""
+                "light": "라이트",
+                "dark": "다크"
               }
             }
           },
           "culture": {
-            "title": "",
+            "title": "문화",
             "defaultLocale": {
-              "label": ""
+              "label": "기본 언어"
             }
           }
         }
       },
       "tool": {
         "tasks": {
-          "title": "",
+          "title": "작업",
           "status": {
-            "idle": "",
+            "idle": "대기",
             "running": "실행 중",
             "error": "오류",
             "disabled": ""
           },
           "job": {
             "iconsUpdater": {
-              "label": ""
+              "label": "아이콘 업데이터"
             },
             "analytics": {
-              "label": ""
+              "label": "분석"
             },
             "ping": {
-              "label": ""
+              "label": "핑"
             }
           },
           "interval": {
@@ -5195,24 +5195,24 @@
         }
       },
       "about": {
-        "version": "",
-        "text": "",
+        "version": "버전 {version}",
+        "text": "Homarr는 자원봉사자들에 의해 유지되는 커뮤니티 주도 오픈 소스 프로젝트입니다. 이 사람들 덕분에 Homarr는 2021년부터 성장해 왔습니다. 우리 팀은 보상 없이 여가 시간에 여러 나라에서 완전히 원격으로 Homarr 작업을 하고 있습니다.",
         "accordion": {
           "contributors": {
-            "title": "",
-            "subtitle": ""
+            "title": "기여자",
+            "subtitle": "{count}명이 코드 및 Homarr 유지 관리"
           },
           "translators": {
-            "title": "",
-            "subtitle": ""
+            "title": "번역가",
+            "subtitle": "{count}명이 여러 언어로 번역 기여"
           },
           "sponsors": {
             "title": "",
             "subtitle": ""
           },
           "libraries": {
-            "title": "",
-            "subtitle": ""
+            "title": "라이브러리",
+            "subtitle": "Homarr 코드에 사용된 {count}개"
           },
           "hotkeys": {
             "title": "",
@@ -5234,14 +5234,14 @@
     }
   },
   "docker": {
-    "title": "",
+    "title": "컨테이너",
     "table": {
-      "updated": "",
+      "updated": "{when} 업데이트됨",
       "refresh": {
         "lastUpdated": ""
       },
       "search": "",
-      "selected": "",
+      "selected": "{totalCount}개 중 {selectCount}개 컨테이너 선택됨",
       "footer": "",
       "totalCpu": "",
       "totalMemory": ""
@@ -5257,9 +5257,9 @@
           "running": "실행 중",
           "paused": "일시 중지됨",
           "restarting": "다시 시작",
-          "exited": "",
+          "exited": "종료됨",
           "removing": "제거",
-          "dead": ""
+          "dead": "죽음"
         }
       },
       "stats": {
@@ -5292,12 +5292,12 @@
         "label": "시작",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 시작됨",
+            "message": "컨테이너가 성공적으로 시작되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 시작 안 됨",
+            "message": "컨테이너를 시작할 수 없었습니다"
           }
         }
       },
@@ -5305,12 +5305,12 @@
         "label": "중지",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 중지됨",
+            "message": "컨테이너가 성공적으로 중지되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 중지 안 됨",
+            "message": "컨테이너를 중지할 수 없었습니다"
           }
         }
       },
@@ -5318,12 +5318,12 @@
         "label": "재시작",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 다시 시작됨",
+            "message": "컨테이너가 성공적으로 다시 시작되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 다시 시작 안 됨",
+            "message": "컨테이너를 다시 시작할 수 없었습니다"
           }
         }
       },
@@ -5331,12 +5331,12 @@
         "label": "제거",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 제거됨",
+            "message": "컨테이너가 성공적으로 제거되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 제거 안 됨",
+            "message": "컨테이너를 제거할 수 없었습니다"
           }
         }
       },
@@ -5344,275 +5344,275 @@
         "label": "새로고침",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 새로 고침됨",
+            "message": "이제 최신 데이터를 보고 있습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "컨테이너 새로 고침 안 됨",
+            "message": "컨테이너를 새로 고치는 중에 문제가 발생했습니다"
           }
         }
       },
       "addToHomarr": {
-        "label": "",
+        "label": "Homarr에 추가",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Homarr에 추가됨",
+            "message": "선택한 앱이 Homarr에 추가되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Homarr에 추가할 수 없습니다",
+            "message": "선택한 앱을 Homarr에 추가할 수 없습니다"
           }
         },
         "modal": {
-          "title": ""
+          "title": "Docker 컨테이너(들)를 Homarr에 추가"
         }
       }
     },
     "error": {
-      "internalServerError": "",
+      "internalServerError": "Docker 컨테이너를 가져오지 못했습니다",
       "noColumns": ""
     }
   },
   "kubernetes": {
     "cluster": {
-      "title": "",
-      "label": "",
-      "providers": "",
-      "version": "",
-      "architecture": "",
+      "title": "클러스터 대시보드",
+      "label": "클러스터",
+      "providers": "공급자",
+      "version": "버전",
+      "architecture": "아키텍처",
       "capacity": {
-        "title": "",
+        "title": "용량",
         "resource": {
-          "reserved": "",
-          "used": ""
+          "reserved": "예약됨",
+          "used": "사용 중"
         }
       },
       "resources": {
-        "title": "",
-        "nodes": "",
-        "namespaces": "",
-        "ingresses": "",
-        "services": "",
-        "pods": "",
-        "configmaps": "",
-        "secrets": "",
-        "volumes": ""
+        "title": "리소스",
+        "nodes": "노드",
+        "namespaces": "네임스페이스",
+        "ingresses": "인그레스",
+        "services": "서비스",
+        "pods": "파드",
+        "configmaps": "ConfigMaps",
+        "secrets": "보안 비밀",
+        "volumes": "볼륨"
       }
     },
     "nodes": {
-      "label": "",
+      "label": "노드",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "state": {
-          "label": "",
+          "label": "상태",
           "option": {
-            "ready": "",
-            "NotReady": ""
+            "ready": "준비됨",
+            "NotReady": "준비 안 됨"
           }
         },
         "cpu": {
-          "label": ""
+          "label": "CPU"
         },
         "memory": {
-          "label": ""
+          "label": "RAM"
         },
         "pods": {
-          "label": ""
+          "label": "파드"
         },
         "operatingSystem": {
-          "label": ""
+          "label": "OS"
         },
         "architecture": {
-          "label": ""
+          "label": "아키텍처"
         },
         "kubernetesVersion": {
-          "label": ""
+          "label": "Kubernetes 버전"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 노드 검색"
       }
     },
     "namespaces": {
-      "label": "",
+      "label": "네임스페이스",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "state": {
-          "label": "",
+          "label": "상태",
           "option": {
-            "active": "",
-            "terminating": ""
+            "active": "활성",
+            "terminating": "종료 중"
           }
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 네임스페이스 검색"
       }
     },
     "ingresses": {
-      "label": "",
+      "label": "인그레스",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "className": {
-          "label": ""
+          "label": "클래스 이름"
         },
         "rulesAndPaths": {
-          "label": ""
+          "label": "규칙 및 경로"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 인그레스 검색"
       }
     },
     "services": {
-      "label": "",
+      "label": "서비스",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "type": {
-          "label": ""
+          "label": "유형"
         },
         "ports": {
-          "label": ""
+          "label": "포트"
         },
         "targetPorts": {
-          "label": ""
+          "label": "대상 포트"
         },
         "clusterIP": {
-          "label": ""
+          "label": "클러스터 IP"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 서비스 검색"
       }
     },
     "pods": {
-      "label": "",
+      "label": "파드",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "image": {
-          "label": ""
+          "label": "이미지"
         },
         "applicationType": {
-          "label": ""
+          "label": "애플리케이션 유형"
         },
         "status": {
-          "label": ""
+          "label": "상태"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 파드 검색"
       }
     },
     "secrets": {
-      "label": "",
+      "label": "보안 비밀",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "type": {
-          "label": ""
+          "label": "유형"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 시크릿 검색"
       }
     },
     "configmaps": {
-      "label": "",
+      "label": "ConfigMaps",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 ConfigMap 검색"
       }
     },
     "volumes": {
-      "label": "",
+      "label": "볼륨",
       "field": {
         "name": {
-          "label": ""
+          "label": "이름"
         },
         "namespace": {
-          "label": ""
+          "label": "네임스페이스"
         },
         "accessModes": {
-          "label": ""
+          "label": "액세스 모드"
         },
         "storage": {
-          "label": ""
+          "label": "저장 공간"
         },
         "storageClassName": {
-          "label": ""
+          "label": "스토리지 클래스 이름"
         },
         "volumeMode": {
-          "label": ""
+          "label": "볼륨 모드"
         },
         "volumeName": {
-          "label": ""
+          "label": "볼륨 이름"
         },
         "status": {
-          "label": ""
+          "label": "상태"
         },
         "creationTimestamp": {
-          "label": ""
+          "label": "생성됨"
         }
       },
       "table": {
-        "search": ""
+        "search": "{count}개 볼륨 검색"
       }
     },
     "error": {
-      "internalServerError": ""
+      "internalServerError": "Kubernetes 데이터를 가져오지 못했습니다"
     }
   },
   "permission": {
@@ -5721,28 +5721,28 @@
         "kubernetes": {
           "label": "Kubernetes",
           "nodes": {
-            "label": ""
+            "label": "노드"
           },
           "namespaces": {
-            "label": ""
+            "label": "네임스페이스"
           },
           "ingresses": {
-            "label": ""
+            "label": "인그레스"
           },
           "services": {
-            "label": ""
+            "label": "서비스"
           },
           "pods": {
-            "label": ""
+            "label": "파드"
           },
           "configmaps": {
-            "label": ""
+            "label": "ConfigMaps"
           },
           "secrets": {
-            "label": ""
+            "label": "비밀"
           },
           "volumes": {
-            "label": ""
+            "label": "볼륨"
           }
         },
         "logs": {
@@ -5845,24 +5845,24 @@
                 "label": "보드 가져오기"
               },
               "newApp": {
-                "label": ""
+                "label": "새 앱 생성"
               },
               "newIntegration": {
-                "label": "",
+                "label": "새 통합 생성",
                 "children": {
                   "detail": {
-                    "title": ""
+                    "title": "생성할 통합 유형 선택"
                   }
                 }
               },
               "newUser": {
-                "label": ""
+                "label": "새 사용자 생성"
               },
               "newInvite": {
-                "label": ""
+                "label": "새 초대 생성"
               },
               "newGroup": {
-                "label": ""
+                "label": "새 그룹 생성"
               }
             }
           },
@@ -5985,9 +5985,9 @@
       },
       "media": {
         "help": "",
-        "requestMovie": "",
-        "requestSeries": "",
-        "openIn": "",
+        "requestMovie": "영화 요청",
+        "requestSeries": "시리즈 요청",
+        "openIn": "{kind}에서 열기",
         "group": {
           "title": ""
         },
@@ -6010,7 +6010,7 @@
         }
       },
       "external": {
-        "help": "",
+        "help": "외부 검색 엔진 사용",
         "group": {
           "searchEngine": {
             "title": "검색 엔진",
@@ -6025,14 +6025,14 @@
             "children": {
               "action": {
                 "search": {
-                  "label": ""
+                  "label": "{name}으로 검색"
                 }
               },
               "detail": {
                 "title": "검색 엔진 동작 선택"
               },
               "searchResults": {
-                "title": ""
+                "title": "동작을 위해 검색 결과 선택"
               }
             },
             "option": {
@@ -6091,74 +6091,74 @@
               },
               "no-default": {
                 "label": "기본 검색 엔진 없음",
-                "description": ""
+                "description": "환경 설정에서 기본 검색 엔진 설정"
               },
               "search": {
-                "label": ""
+                "label": "\"{query}\"을 {name}으로 검색"
               },
               "from-integration": {
-                "description": ""
+                "description": "검색을 시작하려면 입력하세요"
               }
             }
           },
           "local": {
-            "title": ""
+            "title": "로컬 결과"
           }
         }
       },
       "page": {
-        "help": "",
+        "help": "페이지 검색",
         "group": {
           "page": {
-            "title": "",
+            "title": "페이지",
             "option": {
               "manageHome": {
-                "label": ""
+                "label": "홈 페이지 관리"
               },
               "manageBoard": {
-                "label": ""
+                "label": "보드 관리"
               },
               "manageApp": {
-                "label": ""
+                "label": "앱 관리"
               },
               "manageIntegration": {
-                "label": ""
+                "label": "통합 관리"
               },
               "manageSearchEngine": {
-                "label": ""
+                "label": "검색 엔진 관리"
               },
               "manageMedia": {
-                "label": ""
+                "label": "미디어 관리"
               },
               "manageUser": {
                 "label": "사용자 관리"
               },
               "manageInvite": {
-                "label": ""
+                "label": "초대 관리"
               },
               "manageGroup": {
-                "label": ""
+                "label": "그룹 관리"
               },
               "manageDocker": {
-                "label": ""
+                "label": "Docker 관리"
               },
               "manageApi": {
-                "label": ""
+                "label": "Swagger API"
               },
               "manageLog": {
-                "label": ""
+                "label": "로그 보기"
               },
               "manageTask": {
-                "label": ""
+                "label": "작업 관리"
               },
               "manageSettings": {
-                "label": ""
+                "label": "전역 설정"
               },
               "about": {
                 "label": "정보"
               },
               "homeBoard": {
-                "label": ""
+                "label": "홈 보드"
               },
               "preferences": {
                 "label": "기본 설정"
@@ -6168,30 +6168,30 @@
         }
       },
       "userGroup": {
-        "help": "",
+        "help": "사용자 또는 그룹 검색",
         "group": {
           "user": {
             "title": "사용자",
             "children": {
               "action": {
                 "detail": {
-                  "label": ""
+                  "label": "사용자 세부 정보 표시"
                 }
               },
               "detail": {
-                "title": ""
+                "title": "사용자에 대한 동작 선택"
               }
             }
           },
           "group": {
-            "title": "",
+            "title": "그룹",
             "children": {
               "action": {
                 "detail": {
-                  "label": ""
+                  "label": "그룹 세부 정보 표시"
                 },
                 "manageMember": {
-                  "label": ""
+                  "label": "멤버 관리"
                 },
                 "managePermission": {
                   "label": "권한 관리"
@@ -6212,7 +6212,7 @@
           "label": "이름"
         },
         "short": {
-          "label": ""
+          "label": "짧음"
         },
         "urlTemplate": {
           "label": "URL 검색 템플릿"
@@ -6228,7 +6228,7 @@
             "title": "아직 검색 엔진이 없습니다",
             "action": "첫 검색 엔진을 생성"
           },
-          "interactive": ""
+          "interactive": "대화형, 통합 사용"
         },
         "create": {
           "title": "새 검색 엔진",
@@ -6257,8 +6257,8 @@
           },
           "configControl": "설정",
           "searchEngineType": {
-            "generic": "",
-            "fromIntegration": ""
+            "generic": "일반",
+            "fromIntegration": "통합에서"
           }
         },
         "delete": {
@@ -6279,11 +6279,11 @@
       "media": {
         "request": {
           "modal": {
-            "title": "",
+            "title": "\"{name}\" 요청",
             "table": {
               "header": {
-                "season": "",
-                "episodes": "",
+                "season": "시즌",
+                "episodes": "에피소드",
                 "status": ""
               },
               "status": {
@@ -6291,7 +6291,7 @@
               }
             },
             "button": {
-              "send": ""
+              "send": "요청 보내기"
             }
           }
         }
@@ -6347,29 +6347,29 @@
     },
     "action": {
       "create": {
-        "label": "",
+        "label": "인증서 추가",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "인증서 추가됨",
+            "message": "인증서가 성공적으로 추가되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "인증서 추가 실패",
+            "message": "인증서를 추가할 수 없습니다"
           }
         }
       },
       "remove": {
-        "label": "",
-        "confirm": "",
+        "label": "인증서 제거",
+        "confirm": "인증서를 제거하시겠습니까?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "인증서 제거됨",
+            "message": "인증서가 성공적으로 제거되었습니다"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "인증서 제거 안 됨",
+            "message": "인증서를 제거할 수 없습니다"
           }
         }
       },

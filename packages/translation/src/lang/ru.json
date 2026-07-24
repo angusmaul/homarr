@@ -2024,32 +2024,32 @@
       }
     },
     "anchorNote": {
-      "name": "",
-      "description": "",
+      "name": "Заметка Anchor",
+      "description": "Отображает выбранную заметку из Anchor",
       "option": {
         "noteId": {
-          "label": ""
+          "label": "Заметка"
         },
         "showTitle": {
-          "label": ""
+          "label": "Показывать заголовок"
         },
         "showUpdatedAt": {
-          "label": ""
+          "label": "Показывать последнее обновление"
         }
       },
-      "empty": "",
-      "emptyContent": "",
-      "notFound": "",
-      "noNotes": "",
-      "integrationRequired": "",
-      "updatedAt": "",
-      "untitled": "",
-      "edit": "",
-      "save": "",
-      "cancel": "",
-      "readOnlyViewer": "",
-      "saveForbidden": "",
-      "saveFailed": ""
+      "empty": "Выберите заметку для отображения",
+      "emptyContent": "Эта заметка не содержит текста",
+      "notFound": "Заметка не найдена",
+      "noNotes": "Заметки не найдены",
+      "integrationRequired": "Сначала выберите интеграцию Anchor",
+      "updatedAt": "Обновлено {date}",
+      "untitled": "Без названия",
+      "edit": "Редактировать",
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "readOnlyViewer": "У вас есть доступ только для просмотра этой заметки. Редактирование отключено.",
+      "saveForbidden": "У вас нет прав на редактирование этой заметки.",
+      "saveFailed": "Не удалось сохранить эту заметку. Пожалуйста, повторите попытку."
     },
     "iframe": {
       "name": "iFrame",
@@ -2560,30 +2560,30 @@
       }
     },
     "umami": {
-      "name": "",
-      "description": "",
-      "visitors": "",
-      "active": "",
-      "pageviews": "",
-      "visits": "",
-      "bounceRate": "",
-      "avgDuration": "",
+      "name": "Umami Аналитика",
+      "description": "Отображает статистику посетителей из вашего экземпляра Umami Analytics",
+      "visitors": "посетители",
+      "active": "активно",
+      "pageviews": "просмотры страниц",
+      "visits": "посещения",
+      "bounceRate": "отказы",
+      "avgDuration": "среднее",
       "option": {
         "websiteId": {
-          "label": "",
-          "description": "",
-          "placeholder": "",
-          "loading": "",
-          "noWebsites": "",
-          "configureIntegrationFirst": ""
+          "label": "Веб-сайт",
+          "description": "Выберите веб-сайт, отслеживаемый вашим экземпляром Umami",
+          "placeholder": "Выберите веб-сайт",
+          "loading": "Загрузка веб-сайтов...",
+          "noWebsites": "Веб-сайты не найдены",
+          "configureIntegrationFirst": "Сначала подключите интеграцию Umami"
         },
         "timeFrame": {
-          "label": "",
-          "description": "",
+          "label": "Временной период",
+          "description": "Временной период для отображения данных о посетителях",
           "option": {
-            "today": "",
-            "24h": "",
-            "7d": "",
+            "today": "Сегодня",
+            "24h": "Последние 24 часа",
+            "7d": "Последние 7 дней",
             "30d": "",
             "month": "",
             "lastMonth": ""
@@ -3383,7 +3383,7 @@
           "label": "Скрыть описание"
         },
         "showPosterImage": {
-          "label": ""
+          "label": "Показать постер"
         }
       }
     },
@@ -3613,42 +3613,42 @@
       }
     },
     "speedtestTracker": {
-      "name": "",
-      "description": "",
+      "name": "Спидтест Трекер",
+      "description": "Отображает результаты тестов скорости из вашего экземпляра Speedtest Tracker.",
       "option": {
         "showLatestResult": {
-          "label": ""
+          "label": "Показать последний результат"
         },
         "showStats": {
-          "label": ""
+          "label": "Показать средние значения"
         },
         "showRecentResults": {
-          "label": ""
+          "label": "Показать недавние результаты"
         },
         "showPingGraph": {
-          "label": ""
+          "label": "Показать график пинга"
         }
       },
-      "latestResult": "",
-      "averages": "",
-      "tests": "",
-      "recentResults": "",
-      "recentResultsSpeed": "",
-      "recentResultsPing": "",
-      "download": "",
-      "upload": "",
-      "ping": "",
-      "status": "",
-      "avgDownload": "",
-      "avgUpload": "",
-      "avgPing": "",
-      "healthy": "",
-      "unhealthy": "",
-      "ok": "",
-      "fail": "",
-      "noSectionsEnabled": "",
+      "latestResult": "Последний результат",
+      "averages": "Средние значения",
+      "tests": "{count} тестов",
+      "recentResults": "Недавние результаты",
+      "recentResultsSpeed": "Скорость",
+      "recentResultsPing": "Пинг",
+      "download": "Загрузка",
+      "upload": "Отправка",
+      "ping": "Пинг",
+      "status": "Статус",
+      "avgDownload": "Средняя загрузка",
+      "avgUpload": "Средняя отправка",
+      "avgPing": "Средний пинг",
+      "healthy": "Исправно",
+      "unhealthy": "Неисправен",
+      "ok": "ОК",
+      "fail": "Ошибка",
+      "noSectionsEnabled": "Включите хотя бы один раздел в настройках виджета.",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Не удалось получить данные теста скорости"
       }
     },
     "uptimeKuma": {
@@ -5207,8 +5207,8 @@
             "subtitle": "{count} помогают с переводами на разные языки"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Спонсоры",
+            "subtitle": "{count} поддерживают проект финансово"
           },
           "libraries": {
             "title": "Библиотеки",

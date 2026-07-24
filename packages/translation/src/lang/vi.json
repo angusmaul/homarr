@@ -193,10 +193,10 @@
         "label": "Mật khẩu trước đây"
       },
       "homeBoard": {
-        "label": ""
+        "label": "Bảng chính"
       },
       "pingIconsEnabled": {
-        "label": ""
+        "label": "Sử dụng biểu tượng cho ping"
       },
       "enableRightClickOnWidgets": {
         "label": "",
@@ -231,7 +231,7 @@
         },
         "forgotPassword": {
           "label": "Bạn đã quên mật khẩu?",
-          "description": ""
+          "description": "Quản trị viên có thể sử dụng lệnh sau để đặt lại mật khẩu của bạn:"
         }
       },
       "register": {
@@ -262,10 +262,10 @@
       "changeHomeBoard": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Đã thay đổi bảng chính thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể thay đổi bảng chính"
           }
         }
       },
@@ -292,10 +292,10 @@
       "changePingIconsEnabled": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Đã bật/tắt biểu tượng ping thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể bật/tắt biểu tượng ping"
           }
         }
       },
@@ -397,14 +397,14 @@
           },
           "use-all": {
             "label": "Sử dụng tất cả các ứng dụng",
-            "description": ""
+            "description": "Cho phép thành viên thêm bất kỳ ứng dụng nào vào bảng của họ"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Sửa đổi tất cả ứng dụng",
+            "description": "Cho phép thành viên sửa đổi tất cả ứng dụng"
           },
           "full-all": {
-            "label": "",
+            "label": "Toàn quyền truy cập ứng dụng",
             "description": "Cho phép thành viên quản lý, tạo và xóa mọi ứng dụng"
           }
         }
@@ -413,50 +413,50 @@
         "title": "Bảng",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Tạo bảng",
+            "description": "Cho phép thành viên tạo bảng"
           },
           "view-all": {
-            "label": "",
-            "description": ""
+            "label": "Xem tất cả bảng",
+            "description": "Cho phép thành viên xem tất cả bảng"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Sửa đổi tất cả bảng",
+            "description": "Cho phép thành viên sửa đổi tất cả bảng (Không bao gồm kiểm soát truy cập và vùng nguy hiểm)"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Toàn quyền truy cập bảng",
+            "description": "Cho phép thành viên xem, sửa đổi và xóa tất cả bảng (Bao gồm kiểm soát truy cập và vùng nguy hiểm)"
           }
         }
       },
       "integration": {
-        "title": "",
+        "title": "Tích hợp",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Tạo tích hợp",
+            "description": "Cho phép thành viên tạo tích hợp"
           },
           "use-all": {
-            "label": "",
-            "description": ""
+            "label": "Sử dụng tất cả tích hợp",
+            "description": "Cho phép thành viên thêm bất kỳ tích hợp nào vào bảng của họ"
           },
           "interact-all": {
-            "label": "",
-            "description": ""
+            "label": "Tương tác với bất kỳ tích hợp nào",
+            "description": "Cho phép thành viên tương tác với bất kỳ tích hợp nào"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Toàn quyền truy cập tích hợp",
+            "description": "Cho phép thành viên quản lý, sử dụng và tương tác với bất kỳ tích hợp nào"
           }
         }
       },
       "media": {
-        "title": "",
+        "title": "Media",
         "item": {
           "upload": {
-            "label": "",
-            "description": ""
+            "label": "Tải lên media",
+            "description": "Cho phép thành viên tải lên media"
           },
           "view-all": {
             "label": "Xem tất cả media",
@@ -489,18 +489,18 @@
             "description": "Cho phép thành viên nhóm này sửa đổi tất cả công cụ tìm kiếm"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Toàn quyền truy cập công cụ tìm kiếm",
+            "description": "Cho phép thành viên quản lý và xóa mọi công cụ tìm kiếm"
           }
         }
       }
     },
     "memberNotice": {
-      "mixed": "",
-      "external": ""
+      "mixed": "Một số thành viên đến từ nhà cung cấp bên ngoài và không thể quản lý tại đây",
+      "external": "Tất cả thành viên đến từ nhà cung cấp bên ngoài và không thể quản lý tại đây"
     },
     "reservedNotice": {
-      "message": ""
+      "message": "Nhóm này dành riêng cho hệ thống sử dụng và hạn chế một số hành động. <checkoutDocs></checkoutDocs>"
     },
     "action": {
       "create": {
@@ -523,7 +523,7 @@
             "message": "Đã chuyển thành công quyền sở hữu nhóm {group} cho {username}"
           },
           "error": {
-            "message": ""
+            "message": "Không thể chuyển quyền sở hữu"
           }
         }
       },
@@ -532,46 +532,46 @@
       },
       "removeMember": {
         "label": "Xóa thành viên khỏi nhóm",
-        "confirm": ""
+        "confirm": "Bạn có chắc chắn muốn xóa {user} khỏi nhóm này không?"
       },
       "delete": {
         "label": "Xóa nhóm",
-        "description": "",
+        "description": "Khi bạn xóa một nhóm, không thể hoàn tác. Hãy chắc chắn.",
         "confirm": "Bạn chắc chắn muốn xóa nhóm {name}?",
         "notification": {
           "success": {
             "message": "Đã xóa nhóm {name} thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể xóa nhóm {name}"
           }
         }
       },
       "changePermissions": {
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Đã lưu quyền",
+            "message": "Quyền đã được lưu thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Quyền chưa được lưu",
+            "message": "Quyền chưa được lưu"
           }
         }
       },
       "update": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Nhóm {name} đã được lưu thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể lưu nhóm {name}"
           }
         }
       },
       "select": {
-        "label": "",
-        "notFound": ""
+        "label": "Chọn nhóm",
+        "notFound": "Không tìm thấy nhóm"
       },
       "settings": {
         "board": {
@@ -617,39 +617,39 @@
         "title": "Ứng dụng mới",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Tạo thành công",
+            "message": "Ứng dụng đã được tạo thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Tạo không thành công",
+            "message": "Không thể tạo ứng dụng"
           }
         }
       },
       "edit": {
-        "title": "",
+        "title": "Chỉnh sửa ứng dụng",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Thay đổi đã được áp dụng thành công",
+            "message": "Ứng dụng đã được lưu thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Không thể áp dụng thay đổi",
+            "message": "Không thể lưu ứng dụng"
           }
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Xóa ứng dụng",
+        "message": "Bạn có chắc chắn muốn xóa ứng dụng {name} không?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Xóa thành công",
+            "message": "Ứng dụng đã được xóa thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Xóa không thành công",
+            "message": "Không thể xóa ứng dụng"
           }
         }
       }
@@ -896,22 +896,22 @@
   "integration": {
     "page": {
       "list": {
-        "title": "",
-        "search": "",
+        "title": "Tích hợp",
+        "search": "Tìm kiếm tích hợp",
         "noResults": {
-          "title": ""
+          "title": "Chưa có tích hợp nào"
         }
       },
       "create": {
-        "title": "",
+        "title": "Tích hợp {name} mới",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Tạo thành công",
+            "message": "Tích hợp đã được tạo thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Tạo không thành công",
+            "message": "Không thể tạo tích hợp"
           }
         },
         "app": {
@@ -931,15 +931,15 @@
         }
       },
       "edit": {
-        "title": "",
+        "title": "Chỉnh sửa tích hợp {name}",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Thay đổi đã được áp dụng thành công",
+            "message": "Tích hợp đã được lưu thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Không thể áp dụng thay đổi",
+            "message": "Không thể lưu tích hợp"
           }
         },
         "app": {
@@ -951,16 +951,16 @@
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Xóa tích hợp",
+        "message": "Bạn có chắc chắn muốn xóa tích hợp {name} không?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Xóa thành công",
+            "message": "Tích hợp đã được xóa thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Xóa không thành công",
+            "message": "Không thể xóa tích hợp"
           }
         }
       }
@@ -991,7 +991,7 @@
       }
     },
     "action": {
-      "create": ""
+      "create": "Tích hợp mới"
     },
     "grid": {
       "widgetCount": "",
@@ -1160,71 +1160,71 @@
           }
         }
       },
-      "alertNotice": "",
+      "alertNotice": "Nút Lưu được kích hoạt sau khi kết nối thành công",
       "notification": {
         "success": {
-          "title": "",
-          "message": ""
+          "title": "Kết nối thành công",
+          "message": "Kết nối đã được thiết lập thành công"
         },
         "invalidUrl": {
           "title": "URL không hợp lệ",
-          "message": ""
+          "message": "URL không hợp lệ"
         },
         "secretNotDefined": {
-          "title": "",
-          "message": ""
+          "title": "Thiếu thông tin xác thực",
+          "message": "Chưa cung cấp đầy đủ thông tin xác thực"
         },
         "invalidCredentials": {
-          "title": "",
-          "message": ""
+          "title": "Thông tin xác thực không hợp lệ",
+          "message": "Thông tin xác thực không hợp lệ"
         },
         "commonError": {
-          "title": "",
-          "message": ""
+          "title": "Kết nối không thành công",
+          "message": "Không thể thiết lập kết nối"
         },
         "badRequest": {
-          "title": "",
-          "message": ""
+          "title": "Yêu cầu không hợp lệ",
+          "message": "Yêu cầu bị sai định dạng"
         },
         "unauthorized": {
-          "title": "",
-          "message": ""
+          "title": "Trái phép",
+          "message": "Có thể sai thông tin xác thực"
         },
         "forbidden": {
-          "title": "",
-          "message": ""
+          "title": "Bị cấm",
+          "message": "Có thể thiếu quyền"
         },
         "notFound": {
-          "title": "",
-          "message": ""
+          "title": "Không tìm thấy",
+          "message": "Có thể sai url hoặc đường dẫn"
         },
         "internalServerError": {
-          "title": "",
-          "message": ""
+          "title": "Lỗi máy chủ nội bộ",
+          "message": "Máy chủ gặp lỗi"
         },
         "serviceUnavailable": {
-          "title": "",
-          "message": ""
+          "title": "Dịch vụ không khả dụng",
+          "message": "Máy chủ hiện không khả dụng"
         },
         "connectionAborted": {
-          "title": "",
-          "message": ""
+          "title": "Kết nối bị hủy",
+          "message": "Kết nối đã bị hủy"
         },
         "domainNotFound": {
-          "title": "",
-          "message": ""
+          "title": "Không tìm thấy tên miền",
+          "message": "Không thể tìm thấy tên miền"
         },
         "connectionRefused": {
-          "title": "",
-          "message": ""
+          "title": "Kết nối bị từ chối",
+          "message": "Kết nối đã bị từ chối"
         },
         "invalidJson": {
           "title": "JSON không hợp lệ",
-          "message": ""
+          "message": "Phản hồi không phải JSON hợp lệ"
         },
         "wrongPath": {
-          "title": "",
-          "message": ""
+          "title": "Sai đường dẫn",
+          "message": "Đường dẫn có thể không chính xác"
         },
         "tooManyRequests": {
           "title": "",
@@ -1233,29 +1233,29 @@
       }
     },
     "secrets": {
-      "title": "",
-      "lastUpdated": "",
+      "title": "Bí mật",
+      "lastUpdated": "Cập nhật lần cuối {date}",
       "notSet": {
         "label": "",
         "tooltip": ""
       },
-      "secureNotice": "",
+      "secureNotice": "Bí mật này không thể truy xuất sau khi tạo",
       "reset": {
-        "title": "",
-        "message": ""
+        "title": "Đặt lại bí mật",
+        "message": "Bạn có chắc chắn muốn đặt lại bí mật này không?"
       },
       "noSecretsRequired": {
-        "segmentTitle": "",
-        "text": ""
+        "segmentTitle": "Không có bí mật",
+        "text": "Tích hợp này không yêu cầu bí mật"
       },
       "kind": {
         "username": {
           "label": "Tên người dùng",
-          "newLabel": ""
+          "newLabel": "Tên người dùng mới"
         },
         "apiKey": {
-          "label": "",
-          "newLabel": ""
+          "label": "Khóa API",
+          "newLabel": "Khóa API mới"
         },
         "password": {
           "label": "Mật khẩu",
@@ -1316,9 +1316,9 @@
       }
     },
     "permission": {
-      "use": "",
-      "interact": "",
-      "full": ""
+      "use": "Chọn tích hợp trong các mục",
+      "interact": "Tương tác với tích hợp",
+      "full": "Toàn quyền truy cập tích hợp"
     },
     "audiobookshelf": {
       "name": "",
@@ -1358,8 +1358,8 @@
     }
   },
   "media": {
-    "plural": "",
-    "search": "",
+    "plural": "Media",
+    "search": "Tìm media",
     "field": {
       "name": "Tên",
       "size": "Kích cỡ",
@@ -1367,31 +1367,31 @@
     },
     "action": {
       "upload": {
-        "label": "",
-        "file": "",
+        "label": "Tải lên media",
+        "file": "Chọn tệp",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Media đã được tải lên thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể tải lên media"
           }
         }
       },
       "delete": {
-        "label": "",
-        "description": "",
+        "label": "Xóa media",
+        "description": "Bạn có chắc chắn muốn xóa media <bName></bName> không?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Media đã được xóa thành công"
           },
           "error": {
-            "message": ""
+            "message": "Không thể xóa media"
           }
         }
       },
       "copy": {
-        "label": ""
+        "label": "Sao chép URL"
       },
       "open": {
         "label": ""
@@ -1403,7 +1403,7 @@
   },
   "common": {
     "success": "",
-    "beta": "",
+    "beta": "Bản beta",
     "error": "Lỗi",
     "action": {
       "add": "Thêm",
@@ -1414,30 +1414,30 @@
       "create": "Tạo nên",
       "createAnother": "",
       "edit": "Sửa",
-      "import": "",
+      "import": "Nhập",
       "insert": "Thêm",
       "remove": "Xóa",
       "save": "Lưu",
       "saveChanges": "Lưu thay đổi",
       "cancel": "Hủy",
       "delete": "Xóa",
-      "discard": "",
+      "discard": "Hủy bỏ",
       "close": "",
       "confirm": "Xác nhận",
-      "continue": "",
+      "continue": "Tiếp tục",
       "previous": "Trước",
       "next": "Kế tiếp",
-      "checkoutDocs": "",
+      "checkoutDocs": "Xem tài liệu",
       "checkLogs": "",
       "tryAgain": "Thử lại",
-      "loading": "",
+      "loading": "Đang tải",
       "show": "",
       "hide": ""
     },
-    "here": "",
+    "here": "tại đây",
     "iconPicker": {
-      "label": "",
-      "header": "",
+      "label": "URL biểu tượng",
+      "header": "Nhập tên hoặc đối tượng để lọc biểu tượng... Homarr sẽ tìm qua {countIcons} biểu tượng cho bạn.",
       "headerLoading": "",
       "noResults": "",
       "error": ""
@@ -1450,54 +1450,54 @@
       }
     },
     "information": {
-      "min": "",
-      "max": "",
-      "days": "",
+      "min": "Tối thiểu",
+      "max": "Tối đa",
+      "days": "Ngày",
       "hours": "Giờ",
       "minutes": "Phút"
     },
     "notification": {
       "create": {
-        "success": "",
-        "error": ""
+        "success": "Tạo thành công",
+        "error": "Tạo không thành công"
       },
       "delete": {
-        "success": "",
-        "error": ""
+        "success": "Xóa thành công",
+        "error": "Xóa không thành công"
       },
       "update": {
-        "success": "",
-        "error": ""
+        "success": "Thay đổi đã được áp dụng thành công",
+        "error": "Không thể áp dụng thay đổi"
       },
       "transfer": {
-        "success": "",
-        "error": ""
+        "success": "Chuyển thành công",
+        "error": "Chuyển không thành công"
       }
     },
     "multiSelect": {
-      "placeholder": ""
+      "placeholder": "Chọn một hoặc nhiều giá trị"
     },
     "multiText": {
-      "placeholder": "",
-      "addLabel": ""
+      "placeholder": "Thêm giá trị khác",
+      "addLabel": "Thêm {value}"
     },
     "select": {
-      "placeholder": "",
+      "placeholder": "Chọn giá trị",
       "badge": {
-        "recommended": ""
+        "recommended": "Được đề xuất"
       }
     },
     "userAvatar": {
       "menu": {
-        "switchToDarkMode": "",
+        "switchToDarkMode": "Chuyển sang chế độ tối",
         "switchToLightMode": "Đổi qua chế độ nền sáng",
-        "management": "",
+        "management": "Quản lý",
         "docker": "",
         "preferences": "Cá nhân hoá",
-        "logout": "",
+        "logout": "Đăng xuất",
         "login": "Đăng nhập",
-        "homeBoard": "",
-        "loggedOut": "",
+        "homeBoard": "Bảng chính của bạn",
+        "loggedOut": "Đã đăng xuất",
         "updateAvailable": ""
       }
     },
@@ -1508,8 +1508,8 @@
     "applications": "",
     "services": "",
     "preview": {
-      "show": "",
-      "hide": ""
+      "show": "Hiển thị xem trước",
+      "hide": "Ẩn xem trước"
     },
     "zod": {
       "errors": {
@@ -1519,7 +1519,7 @@
           "startsWith": "Trường này phải bắt đầu bằng {startsWith}",
           "endsWith": "Trường này phải kết thúc bằng {endsWith}",
           "includes": "Trường này phải bao gồm {includes}",
-          "invalidEmail": ""
+          "invalidEmail": "Trường này phải là email hợp lệ"
         },
         "tooSmall": {
           "string": "Trường này phải dài ít nhất {minimum} ký tự",
@@ -1530,13 +1530,13 @@
           "number": "Trường này phải nhỏ hơn hoặc bằng {maximum}"
         },
         "custom": {
-          "passwordsDoNotMatch": "",
-          "passwordRequirements": "",
-          "boardAlreadyExists": "",
-          "invalidFileType": "",
+          "passwordsDoNotMatch": "Mật khẩu không khớp",
+          "passwordRequirements": "Mật khẩu không đáp ứng yêu cầu",
+          "boardAlreadyExists": "Bảng có tên này đã tồn tại",
+          "invalidFileType": "Loại tệp không hợp lệ, dự kiến {expected}",
           "invalidFileName": "",
-          "fileTooLarge": "",
-          "invalidConfiguration": "",
+          "fileTooLarge": "Tệp quá lớn, kích thước tối đa là {maxSize}",
+          "invalidConfiguration": "Cấu hình không hợp lệ",
           "groupNameTaken": ""
         }
       }
@@ -1551,8 +1551,8 @@
   "section": {
     "dynamic": {
       "action": {
-        "create": "",
-        "remove": ""
+        "create": "Phần động mới",
+        "remove": "Xóa phần động"
       },
       "option": {
         "title": {
@@ -1566,8 +1566,8 @@
         }
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Xóa phần động",
+        "message": "Bạn có chắc chắn muốn xóa phần động này không? Các mục sẽ được chuyển đến cùng vị trí trong phần cha."
       }
     },
     "category": {
@@ -1577,30 +1577,30 @@
         }
       },
       "action": {
-        "create": "",
-        "edit": "",
-        "remove": "",
+        "create": "Danh mục mới",
+        "edit": "Đổi tên danh mục",
+        "remove": "Xóa danh mục",
         "moveUp": "Đi lên",
         "moveDown": "Đi xuống",
-        "createAbove": "",
-        "createBelow": "",
+        "createAbove": "Danh mục mới phía trên",
+        "createBelow": "Danh mục mới phía dưới",
         "openAllInNewTabs": ""
       },
       "create": {
-        "title": "",
-        "submit": ""
+        "title": "Danh mục mới",
+        "submit": "Thêm danh mục"
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Xóa danh mục",
+        "message": "Bạn có chắc chắn muốn xóa danh mục {name} không?"
       },
       "edit": {
-        "title": "",
-        "submit": ""
+        "title": "Đổi tên danh mục",
+        "submit": "Đổi tên danh mục"
       },
       "menu": {
         "label": {
-          "create": "",
+          "create": "Danh mục mới",
           "changePosition": "Đổi vị trí",
           "settings": ""
         }
@@ -1613,12 +1613,12 @@
   },
   "item": {
     "action": {
-      "create": "",
-      "import": "",
-      "edit": "",
-      "moveResize": "",
-      "duplicate": "",
-      "remove": ""
+      "create": "Mục mới",
+      "import": "Nhập mục",
+      "edit": "Chỉnh sửa mục",
+      "moveResize": "Di chuyển / đổi cỡ mục",
+      "duplicate": "Nhân bản mục",
+      "remove": "Xóa mục"
     },
     "menu": {
       "label": {
@@ -1635,12 +1635,12 @@
       }
     },
     "create": {
-      "title": "",
+      "title": "Chọn mục để thêm",
       "search": "",
-      "addToBoard": ""
+      "addToBoard": "Thêm vào bảng"
     },
     "moveResize": {
-      "title": "",
+      "title": "Di chuyển / đổi cỡ mục",
       "field": {
         "width": {
           "label": "Chiều rộng"
@@ -1649,15 +1649,15 @@
           "label": "Chiều cao"
         },
         "xOffset": {
-          "label": ""
+          "label": "Dịch chuyển X"
         },
         "yOffset": {
-          "label": ""
+          "label": "Dịch chuyển Y"
         }
       }
     },
     "edit": {
-      "title": "",
+      "title": "Chỉnh sửa mục",
       "tab": {
         "widget": "",
         "app": ""
@@ -1666,18 +1666,18 @@
         "propagationNotice": ""
       },
       "advancedOptions": {
-        "label": "",
-        "title": ""
+        "label": "Tùy chọn nâng cao",
+        "title": "Tùy chọn mục nâng cao"
       },
       "field": {
         "integrations": {
-          "label": ""
+          "label": "Tích hợp"
         },
         "title": {
           "label": ""
         },
         "customCssClasses": {
-          "label": ""
+          "label": "Lớp css tùy chỉnh"
         },
         "borderColor": {
           "label": ""
@@ -1685,8 +1685,8 @@
       }
     },
     "remove": {
-      "title": "",
-      "message": ""
+      "title": "Xóa mục",
+      "message": "Bạn có chắc chắn muốn xóa mục này không?"
     }
   },
   "widget": {
@@ -1698,17 +1698,17 @@
       "loadError": ""
     },
     "app": {
-      "name": "",
-      "description": "",
+      "name": "Ứng dụng",
+      "description": "Nhúng một ứng dụng vào bảng.",
       "option": {
         "appId": {
-          "label": ""
+          "label": "Chọn ứng dụng"
         },
         "openInNewTab": {
           "label": "Mở trong tab mới"
         },
         "showTitle": {
-          "label": ""
+          "label": "Hiện tên ứng dụng"
         },
         "pingEnabled": {
           "label": ""
@@ -1734,17 +1734,17 @@
       },
       "error": {
         "notFound": {
-          "label": "",
-          "tooltip": ""
+          "label": "Không có ứng dụng",
+          "tooltip": "Bạn chưa chọn ứng dụng hợp lệ"
         }
       }
     },
     "bookmarks": {
-      "name": "",
-      "description": "",
+      "name": "Dấu trang",
+      "description": "Hiển thị nhiều liên kết ứng dụng",
       "option": {
         "title": {
-          "label": ""
+          "label": "Tiêu đề"
         },
         "layout": {
           "label": "Bố cục",
@@ -1756,7 +1756,7 @@
               "label": "Thẳng đứng"
             },
             "grid": {
-              "label": ""
+              "label": "Lưới"
             },
             "gridHorizontal": {
               "label": ""
@@ -1779,8 +1779,8 @@
           "label": ""
         },
         "items": {
-          "label": "",
-          "add": ""
+          "label": "Dấu trang",
+          "add": "Thêm dấu trang"
         }
       }
     },
@@ -1794,8 +1794,8 @@
       }
     },
     "dnsHoleSummary": {
-      "name": "",
-      "description": "",
+      "name": "Tổng quan DNS Hole",
+      "description": "Hiển thị tổng quan về DNS Hole của bạn",
       "option": {
         "layout": {
           "label": "Bố cục",
@@ -1807,28 +1807,28 @@
               "label": "Thẳng đứng"
             },
             "grid": {
-              "label": ""
+              "label": "Lưới"
             }
           }
         },
         "usePiHoleColors": {
-          "label": ""
+          "label": "Sử dụng màu Pi-Hole"
         }
       },
       "error": {
-        "internalServerError": "",
-        "integrationsDisconnected": ""
+        "internalServerError": "Không thể lấy Tổng quan DNS Hole",
+        "integrationsDisconnected": "Không có dữ liệu, tất cả tích hợp bị ngắt kết nối"
       },
       "data": {
         "adsBlockedToday": "Đã chặn hôm nay",
         "adsBlockedTodayPercentage": "Đã chặn hôm nay",
         "dnsQueriesToday": "Truy vấn hôm nay",
-        "domainsBeingBlocked": ""
+        "domainsBeingBlocked": "Tên miền trong danh sách chặn"
       },
       "domainsTooltip": ""
     },
     "dnsHoleControls": {
-      "name": "",
+      "name": "Điều khiển DNS Hole",
       "description": "Kiểm soát PiHole hoặc AdGuard từ bảng điều khiển của bạn",
       "option": {
         "layout": {
@@ -1841,62 +1841,62 @@
               "label": "Thẳng đứng"
             },
             "grid": {
-              "label": ""
+              "label": "Lưới"
             }
           }
         },
         "showToggleAllButtons": {
-          "label": ""
+          "label": "Hiện nút Bật/Tắt Tất cả"
         }
       },
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Không thể điều khiển DNS Hole"
       },
       "controls": {
-        "enableAll": "",
-        "disableAll": "",
-        "setTimer": "",
+        "enableAll": "Bật tất cả",
+        "disableAll": "Tắt tất cả",
+        "setTimer": "Đặt hẹn giờ",
         "set": "Đặt",
         "enabled": "Bật",
         "disabled": "Tắt",
-        "processing": "",
-        "disconnected": "",
+        "processing": "Đang xử lý",
+        "disconnected": "Đã ngắt kết nối",
         "hours": "Giờ",
         "minutes": "Phút",
-        "unlimited": ""
+        "unlimited": "Để trống để không giới hạn"
       }
     },
     "clock": {
-      "name": "",
+      "name": "Ngày và giờ",
       "description": "Hiện thị ngày giờ hiện tại.",
       "option": {
         "customTitleToggle": {
-          "label": "",
-          "description": ""
+          "label": "Hiển thị tiêu đề/thành phố tùy chỉnh",
+          "description": "Hiển thị tiêu đề tùy chỉnh hoặc tên thành phố/quốc gia phía trên đồng hồ."
         },
         "customTitle": {
-          "label": ""
+          "label": "Tiêu đề"
         },
         "is24HourFormat": {
-          "label": "",
-          "description": ""
+          "label": "Định dạng 24 giờ",
+          "description": "Sử dụng định dạng 24 giờ thay vì 12 giờ"
         },
         "showSeconds": {
-          "label": ""
+          "label": "Hiển thị giây"
         },
         "useCustomTimezone": {
-          "label": ""
+          "label": "Sử dụng múi giờ cố định"
         },
         "timezone": {
           "label": "Múi giờ",
-          "description": ""
+          "description": "Chọn múi giờ theo tiêu chuẩn IANA"
         },
         "showDate": {
-          "label": ""
+          "label": "Hiển thị ngày"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Định dạng ngày",
+          "description": "Ngày tháng sẽ hiển thị như thế nào"
         },
         "customTimeFormat": {
           "label": "",
@@ -1953,7 +1953,7 @@
     },
     "notebook": {
       "name": "Ghi chú",
-      "description": "",
+      "description": "Một widget sổ tay đơn giản hỗ trợ markdown",
       "option": {
         "showToolbar": {
           "label": "Hiển thị thanh công cụ giúp bạn viết markdown"
@@ -2052,7 +2052,7 @@
       "saveFailed": ""
     },
     "iframe": {
-      "name": "",
+      "name": "iFrame",
       "description": "Nhúng bất kỳ nội dung nào từ internet. Một số trang web có thể hạn chế quyền truy cập.",
       "option": {
         "embedUrl": {
@@ -2087,32 +2087,32 @@
         }
       },
       "error": {
-        "noUrl": "",
+        "noUrl": "Chưa cung cấp URL iFrame",
         "unsupportedProtocol": "",
         "noBrowerSupport": "Trình duyệt của bạn không hỗ trợ iframe. Vui lòng cập nhật trình duyệt của bạn."
       }
     },
     "smartHome-entityState": {
-      "name": "",
-      "description": "",
+      "name": "Trạng thái Thực thể",
+      "description": "Hiển thị trạng thái của một thực thể và có thể bật/tắt nó",
       "option": {
         "entityId": {
           "label": "ID thực thể"
         },
         "displayName": {
-          "label": ""
+          "label": "Tên hiển thị"
         },
         "entityUnit": {
-          "label": ""
+          "label": "Đơn vị Thực thể"
         },
         "clickable": {
-          "label": ""
+          "label": "Có thể nhấp"
         }
       }
     },
     "smartHome-executeAutomation": {
-      "name": "",
-      "description": "",
+      "name": "Thực thi Tự động hóa",
+      "description": "Kích hoạt một tự động hóa chỉ với một cú nhấp",
       "option": {
         "displayName": {
           "label": "Tên hiển thị"
@@ -2203,7 +2203,7 @@
     },
     "calendar": {
       "name": "Lịch",
-      "description": "",
+      "description": "Hiển thị sự kiện từ các tích hợp của bạn trong chế độ xem lịch trong một khoảng thời gian tương đối nhất định",
       "duration": {
         "allDay": ""
       },
@@ -2211,16 +2211,16 @@
         "releaseType": {
           "label": "Loại phát hành Radarr",
           "options": {
-            "inCinemas": "",
-            "digitalRelease": "",
-            "physicalRelease": ""
+            "inCinemas": "Tại rạp",
+            "digitalRelease": "Phát hành kỹ thuật số",
+            "physicalRelease": "Phát hành vật lý"
           }
         },
         "filterPastMonths": {
-          "label": ""
+          "label": "Bắt đầu từ"
         },
         "filterFutureMonths": {
-          "label": ""
+          "label": "Kết thúc tại"
         },
         "showUnmonitored": {
           "label": ""
@@ -2232,7 +2232,7 @@
       "description": "Hiển thị thông tin thời tiết của vị trí được đặt.",
       "option": {
         "isFormatFahrenheit": {
-          "label": ""
+          "label": "Nhiệt độ theo Fahrenheit"
         },
         "disableTemperatureDecimals": {
           "label": ""
@@ -2248,18 +2248,18 @@
           "label": "Vị trí thời tiết"
         },
         "showCity": {
-          "label": ""
+          "label": "Hiển thị thành phố"
         },
         "hasForecast": {
-          "label": ""
+          "label": "Hiển thị dự báo"
         },
         "forecastDayCount": {
-          "label": "",
-          "description": ""
+          "label": "Số ngày dự báo",
+          "description": "Khi widget không đủ rộng, sẽ hiển thị ít ngày hơn"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Định dạng ngày",
+          "description": "Ngày tháng sẽ hiển thị như thế nào"
         }
       },
       "currentWindSpeed": "",
@@ -2288,35 +2288,35 @@
       }
     },
     "indexerManager": {
-      "name": "",
-      "description": "",
+      "name": "Trạng thái quản lý indexer",
+      "description": "Trạng thái của các indexer của bạn",
       "option": {
         "openIndexerSiteInNewTab": {
-          "label": ""
+          "label": "Mở trang indexer trong tab mới"
         }
       },
-      "title": "",
-      "testAll": "",
+      "title": "Quản lý indexer",
+      "testAll": "Kiểm tra tất cả",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Không thể lấy trạng thái indexer"
       }
     },
     "healthMonitoring": {
       "name": "Giám sát tình trạng hệ thống",
-      "description": "",
+      "description": "Hiển thị thông tin về tình trạng và trạng thái hệ thống của bạn.",
       "tab": {
         "system": "",
         "cluster": ""
       },
       "option": {
         "fahrenheit": {
-          "label": ""
+          "label": "Nhiệt độ CPU theo Fahrenheit"
         },
         "cpu": {
-          "label": ""
+          "label": "Hiển thị thông tin CPU"
         },
         "memory": {
-          "label": ""
+          "label": "Hiển thị thông tin Bộ nhớ"
         },
         "gpu": {
           "label": ""
@@ -2325,7 +2325,7 @@
           "label": ""
         },
         "fileSystem": {
-          "label": ""
+          "label": "Hiển thị thông tin Hệ thống tệp"
         },
         "visibleStorageVolumes": {
           "label": "",
@@ -2343,22 +2343,22 @@
         }
       },
       "popover": {
-        "information": "",
-        "processor": "",
-        "memory": "",
-        "memoryAvailable": "",
-        "version": "",
+        "information": "Thông tin",
+        "processor": "Bộ xử lý: {cpuModelName}",
+        "memory": "Bộ nhớ: {memory}GiB",
+        "memoryAvailable": "Khả dụng: {memoryAvailable}GiB ({percent}%)",
+        "version": "Phiên bản: {version}",
         "uptime": "",
-        "loadAverage": "",
-        "minute": "",
-        "minutes": "",
-        "used": "",
+        "loadAverage": "Tải trung bình:",
+        "minute": "1 phút",
+        "minutes": "{count} phút",
+        "used": "Đã sử dụng",
         "available": "Khả dụng",
-        "lastSeen": ""
+        "lastSeen": "Cập nhật trạng thái lần cuối: {lastSeen}"
       },
       "memory": {},
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Không thể lấy trạng thái sức khỏe"
       },
       "cluster": {
         "summary": {
@@ -2659,21 +2659,21 @@
     },
     "common": {
       "location": {
-        "query": "",
-        "latitude": "",
-        "longitude": "",
-        "disabledTooltip": "",
-        "unknownLocation": "",
+        "query": "Thành phố / Mã bưu chính",
+        "latitude": "Vĩ độ",
+        "longitude": "Kinh độ",
+        "disabledTooltip": "Vui lòng nhập thành phố hoặc mã bưu chính",
+        "unknownLocation": "Vị trí không xác định",
         "search": "Tìm kiếm",
         "table": {
           "header": {
-            "city": "",
-            "country": "",
-            "coordinates": "",
-            "population": ""
+            "city": "Thành phố",
+            "country": "Quốc gia",
+            "coordinates": "Tọa độ",
+            "population": "Dân số"
           },
           "action": {
-            "select": ""
+            "select": "Chọn {city}, {countryCode}"
           },
           "population": {
             "fallback": "Không rõ"
@@ -2681,17 +2681,17 @@
         }
       },
       "integration": {
-        "noData": "",
-        "description": ""
+        "noData": "Không tìm thấy tích hợp",
+        "description": "Nhấp <here></here> để tạo tích hợp mới"
       },
       "app": {
-        "noData": "",
-        "description": "",
+        "noData": "Không tìm thấy ứng dụng",
+        "description": "Nhấp <here></here> để tạo ứng dụng mới",
         "quickCreate": ""
       },
       "error": {
-        "noIntegration": "",
-        "noData": ""
+        "noIntegration": "Chưa chọn tích hợp",
+        "noData": "Không có dữ liệu tích hợp"
       },
       "option": {}
     },
@@ -2704,23 +2704,23 @@
         },
         "hasAutoPlay": {
           "label": "Tự động phát",
-          "description": ""
+          "description": "Tự động phát chỉ hoạt động khi tắt tiếng do hạn chế của trình duyệt"
         },
         "isMuted": {
-          "label": ""
+          "label": "Tắt tiếng"
         },
         "hasControls": {
-          "label": ""
+          "label": "Hiển thị điều khiển"
         }
       },
       "error": {
-        "noUrl": "",
-        "forYoutubeUseIframe": ""
+        "noUrl": "Chưa cung cấp URL Video",
+        "forYoutubeUseIframe": "Đối với video YouTube, hãy sử dụng tùy chọn iframe"
       }
     },
     "mediaServer": {
-      "name": "",
-      "description": "",
+      "name": "Luồng máy chủ media hiện tại",
+      "description": "Hiển thị các luồng hiện tại trên máy chủ media của bạn",
       "option": {
         "showOnlyPlaying": {
           "label": "",
@@ -3040,41 +3040,41 @@
       "noPhotos": ""
     },
     "downloads": {
-      "name": "",
-      "description": "",
+      "name": "Trình tải xuống",
+      "description": "Cho phép bạn xem và quản lý các tải xuống từ cả Torrent và Usenet.",
       "option": {
         "columns": {
-          "label": ""
+          "label": "Các cột cần hiển thị"
         },
         "enableRowSorting": {
-          "label": ""
+          "label": "Bật sắp xếp mục"
         },
         "defaultSort": {
-          "label": ""
+          "label": "Cột dùng để sắp xếp mặc định"
         },
         "descendingDefaultSort": {
-          "label": ""
+          "label": "Đảo ngược sắp xếp"
         },
         "showCompletedUsenet": {
-          "label": ""
+          "label": "Hiển thị các mục usenet đã hoàn thành"
         },
         "showCompletedTorrent": {
-          "label": ""
+          "label": "Hiển thị các mục torrent đã hoàn thành"
         },
         "showCompletedHttp": {
           "label": ""
         },
         "activeTorrentThreshold": {
-          "label": ""
+          "label": "Ẩn torrent đã hoàn thành dưới ngưỡng này (kiB/s)"
         },
         "categoryFilter": {
-          "label": ""
+          "label": "Danh mục/nhãn để lọc"
         },
         "filterIsWhitelist": {
-          "label": ""
+          "label": "Lọc như danh sách trắng"
         },
         "applyFilterToRatio": {
-          "label": ""
+          "label": "Sử dụng bộ lọc để tính Tỷ lệ"
         },
         "limitPerIntegration": {
           "label": "",
@@ -3082,109 +3082,109 @@
         }
       },
       "errors": {
-        "noColumns": "",
-        "noCommunications": ""
+        "noColumns": "Chọn Cột trong Mục",
+        "noCommunications": "Không thể tải dữ liệu từ tích hợp"
       },
       "items": {
         "actions": {
-          "columnTitle": ""
+          "columnTitle": "Điều khiển"
         },
         "added": {
-          "columnTitle": "",
+          "columnTitle": "Đã thêm",
           "detailsTitle": "Ngày thêm"
         },
         "category": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Bổ sung",
+          "detailsTitle": "Danh mục (Hoặc thông tin bổ sung)"
         },
         "downSpeed": {
           "columnTitle": "Tải xuống",
           "detailsTitle": "Tốc độ tải"
         },
         "index": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "STT",
+          "detailsTitle": "Chỉ mục hiện tại trong client"
         },
         "id": {
-          "columnTitle": ""
+          "columnTitle": "ID"
         },
         "integration": {
           "columnTitle": "Tích hợp"
         },
         "name": {
-          "columnTitle": ""
+          "columnTitle": "Tên công việc"
         },
         "progress": {
           "columnTitle": "Tiến độ",
-          "detailsTitle": ""
+          "detailsTitle": "Tiến độ tải xuống"
         },
         "ratio": {
           "columnTitle": "Tỉ lệ",
-          "detailsTitle": ""
+          "detailsTitle": "Tỷ lệ torrent (nhận/gửi)"
         },
         "received": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Tổng tải xuống",
+          "detailsTitle": "Tổng dung lượng đã tải xuống"
         },
         "sent": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Tổng tải lên",
+          "detailsTitle": "Tổng dung lượng đã tải lên"
         },
         "size": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Kích thước tệp",
+          "detailsTitle": "Tổng kích thước lựa chọn/tệp"
         },
         "state": {
           "columnTitle": "Trạng thái",
-          "detailsTitle": ""
+          "detailsTitle": "Trạng thái công việc"
         },
         "time": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Thời gian hoàn thành",
+          "detailsTitle": "Thời gian từ/đến khi hoàn thành"
         },
         "type": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Loại",
+          "detailsTitle": "Loại Trình tải xuống"
         },
         "upSpeed": {
           "columnTitle": "Tải lên",
-          "detailsTitle": ""
+          "detailsTitle": "Tốc độ tải lên"
         }
       },
       "states": {
         "downloading": "Đang tải",
-        "queued": "",
+        "queued": "Đã xếp hàng",
         "paused": "Tạm dừng",
         "completed": "Đã hoàn thành",
-        "failed": "",
-        "processing": "",
-        "leeching": "",
-        "stalled": "",
+        "failed": "Thất bại",
+        "processing": "Đang xử lý",
+        "leeching": "Đang tải",
+        "stalled": "Đình trệ",
         "unknown": "Không rõ",
-        "seeding": ""
+        "seeding": "Đang chia sẻ"
       },
       "actions": {
         "clients": {
-          "modalTitle": "",
-          "pause": "",
-          "resume": ""
+          "modalTitle": "Danh sách trình tải xuống",
+          "pause": "Tạm dừng tất cả client/mục",
+          "resume": "Tiếp tục tất cả client/mục"
         },
         "client": {
-          "pause": "",
-          "resume": ""
+          "pause": "Tạm dừng client",
+          "resume": "Tiếp tục client"
         },
         "item": {
-          "pause": "",
-          "resume": "",
+          "pause": "Tạm dừng mục",
+          "resume": "Tiếp tục mục",
           "delete": {
-            "title": "",
-            "modalTitle": "",
-            "entry": "",
-            "entryAndFiles": ""
+            "title": "Xóa mục",
+            "modalTitle": "Bạn có chắc chắn muốn xóa công việc này không?",
+            "entry": "Xóa mục nhập",
+            "entryAndFiles": "Xóa mục nhập và (các) tệp"
           }
         }
       },
-      "globalRatio": ""
+      "globalRatio": "Tỷ lệ toàn cục"
     },
     "mediaReleases": {
       "name": "",
@@ -3216,7 +3216,7 @@
       }
     },
     "mediaRequests-requestList": {
-      "name": "",
+      "name": "Danh sách Yêu cầu Media",
       "description": "Xem danh sách các yêu cầu đa phương tiện từ Overseerr hoặc Jellyseerr của bạn",
       "option": {
         "linksTargetNewTab": {
@@ -3230,14 +3230,14 @@
         }
       },
       "pending": {
-        "approve": "",
-        "approving": "",
-        "decline": ""
+        "approve": "Phê duyệt yêu cầu",
+        "approving": "Đang phê duyệt yêu cầu...",
+        "decline": "Từ chối yêu cầu"
       },
       "availability": {
         "unknown": "Không rõ",
-        "pending": "",
-        "processing": "",
+        "pending": "Đang chờ",
+        "processing": "Đang xử lý",
         "requested": "",
         "partiallyAvailable": "Một phần",
         "available": "Khả dụng",
@@ -3251,10 +3251,10 @@
         "failed": "",
         "completed": ""
       },
-      "toBeDetermined": ""
+      "toBeDetermined": "Chưa xác định"
     },
     "mediaRequests-requestStats": {
-      "name": "",
+      "name": "Thống kê Yêu cầu Media",
       "description": "Thống kê về các yêu cầu đa phương tiện của bạn",
       "option": {},
       "titles": {
@@ -3262,16 +3262,16 @@
           "main": "Thống kê truyền thông",
           "approved": "Đã được phê duyệt",
           "pending": "Chờ duyệt",
-          "processing": "",
-          "declined": "",
-          "available": "",
+          "processing": "Đang xử lý",
+          "declined": "Đã bị từ chối",
+          "available": "Đã có sẵn",
           "tv": "Yêu cầu TV",
           "movie": "Yêu cầu phim",
           "total": "Tổng cộng"
         },
         "users": {
           "main": "Người dùng hàng đầu",
-          "requests": ""
+          "requests": "Yêu cầu"
         }
       }
     },
@@ -3364,20 +3364,20 @@
       "timeLeft": ""
     },
     "rssFeed": {
-      "name": "",
-      "description": "",
+      "name": "Nguồn cấp RSS",
+      "description": "Giám sát và hiển thị một hoặc nhiều nguồn cấp RSS, ATOM hoặc JSON chung",
       "option": {
         "feedUrls": {
-          "label": ""
+          "label": "URL nguồn cấp"
         },
         "enableRtl": {
-          "label": ""
+          "label": "Bật RTL"
         },
         "textLinesClamp": {
-          "label": ""
+          "label": "Giới hạn dòng mô tả"
         },
         "maximumAmountPosts": {
-          "label": ""
+          "label": "Giới hạn số lượng bài đăng"
         },
         "hideDescription": {
           "label": ""
@@ -4128,11 +4128,11 @@
   },
   "widgetPreview": {
     "toggle": {
-      "enabled": "",
-      "disabled": ""
+      "enabled": "Đã bật chế độ chỉnh sửa",
+      "disabled": "Đã tắt chế độ chỉnh sửa"
     },
     "dimensions": {
-      "title": ""
+      "title": "Thay đổi kích thước"
     }
   },
   "board": {
@@ -4154,52 +4154,52 @@
       "edit": {
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Thay đổi đã được áp dụng thành công",
+            "message": "Bảng đã được lưu thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Không thể áp dụng thay đổi",
+            "message": "Không thể lưu bảng"
           }
         },
         "confirmLeave": {
-          "title": "",
-          "message": ""
+          "title": "Thay đổi chưa lưu",
+          "message": "Bạn có thay đổi chưa lưu, bạn có chắc chắn muốn rời đi không?"
         }
       },
       "oldImport": {
-        "label": "",
+        "label": "Nhập từ Homarr trước 1.0.0",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Nhập thành công",
+            "message": "Bảng đã được nhập thành công"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nhập không thành công",
+            "message": "Không thể nhập bảng, kiểm tra nhật ký để biết chi tiết"
           }
         },
         "form": {
           "file": {
-            "label": "",
-            "invalidError": ""
+            "label": "Chọn tệp JSON",
+            "invalidError": "Tệp cấu hình không hợp lệ"
           },
           "apps": {
             "label": "Ứng dụng",
             "avoidDuplicates": {
-              "label": "",
-              "description": ""
+              "label": "Tránh trùng lặp",
+              "description": "Bỏ qua ứng dụng nếu đã có ứng dụng cùng href"
             },
             "onlyImportApps": {
-              "label": "",
-              "description": ""
+              "label": "Chỉ nhập ứng dụng",
+              "description": "Chỉ thêm ứng dụng, cần tạo lại bảng thủ công"
             }
           },
           "name": {
-            "label": ""
+            "label": "Tên bảng"
           },
           "screenSize": {
-            "label": "",
+            "label": "Kích thước màn hình",
             "description": "",
             "option": {
               "sm": "Bé nhỏ",
@@ -4208,16 +4208,16 @@
             }
           },
           "sidebarBehavior": {
-            "label": "",
-            "description": "",
+            "label": "Hành vi thanh bên",
+            "description": "Thanh bên đã bị loại bỏ trong 1.0, bạn có thể chọn điều gì xảy ra với các mục bên trong.",
             "option": {
               "lastSection": {
-                "label": "",
-                "description": ""
+                "label": "Phần cuối cùng",
+                "description": "Thanh bên sẽ hiển thị bên dưới phần cuối cùng"
               },
               "removeItems": {
-                "label": "",
-                "description": ""
+                "label": "Xóa mục",
+                "description": "Các mục trong thanh bên sẽ bị xóa"
               }
             }
           }
@@ -4232,19 +4232,19 @@
     },
     "field": {
       "pageTitle": {
-        "label": ""
+        "label": "Tiêu đề trang"
       },
       "metaTitle": {
-        "label": ""
+        "label": "Tiêu đề meta"
       },
       "logoImageUrl": {
-        "label": ""
+        "label": "URL hình ảnh logo"
       },
       "faviconImageUrl": {
-        "label": ""
+        "label": "URL favicon"
       },
       "backgroundImageUrl": {
-        "label": "",
+        "label": "URL hình ảnh nền",
         "placeholder": "",
         "group": {
           "your": "",
@@ -4255,24 +4255,24 @@
         "label": "Vị trí ảnh nền",
         "option": {
           "fixed": {
-            "label": "",
-            "description": ""
+            "label": "Cố định",
+            "description": "Hình nền giữ nguyên vị trí."
           },
           "scroll": {
-            "label": "",
-            "description": ""
+            "label": "Cuộn",
+            "description": "Hình nền cuộn theo chuột."
           }
         }
       },
       "backgroundImageRepeat": {
-        "label": "",
+        "label": "Lặp hình nền",
         "option": {
           "repeat": {
-            "label": "",
-            "description": ""
+            "label": "Lặp",
+            "description": "Hình ảnh được lặp lại khi cần để phủ toàn bộ khu vực nền."
           },
           "no-repeat": {
-            "label": "",
+            "label": "Không lặp",
             "description": ""
           },
           "repeat-x": {

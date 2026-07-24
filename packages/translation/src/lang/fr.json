@@ -1938,16 +1938,16 @@
       }
     },
     "timetable": {
-      "name": "",
+      "name": "Horaires",
       "description": "Affiche les heures de départ pour une station",
-      "title": "",
-      "noStation": "",
+      "title": "Départs {station}",
+      "noStation": "Aucune station sélectionnée",
       "option": {
         "baseUrl": {
           "label": ""
         },
         "station": {
-          "label": ""
+          "label": "Station"
         }
       }
     },
@@ -2024,26 +2024,26 @@
       }
     },
     "anchorNote": {
-      "name": "",
-      "description": "",
+      "name": "Note Anchor",
+      "description": "Affiche une note sélectionnée depuis Anchor",
       "option": {
         "noteId": {
-          "label": ""
+          "label": "Note"
         },
         "showTitle": {
-          "label": ""
+          "label": "Afficher le titre"
         },
         "showUpdatedAt": {
-          "label": ""
+          "label": "Afficher la dernière mise à jour"
         }
       },
-      "empty": "",
-      "emptyContent": "",
+      "empty": "Sélectionnez une note à afficher",
+      "emptyContent": "Cette note n'a pas de contenu",
       "notFound": "Note introuvable",
-      "noNotes": "",
-      "integrationRequired": "",
-      "updatedAt": "",
-      "untitled": "",
+      "noNotes": "Aucune note trouvée",
+      "integrationRequired": "Sélectionnez d'abord une intégration Anchor",
+      "updatedAt": "Mis à jour {date}",
+      "untitled": "Sans titre",
       "edit": "Modifier",
       "save": "Sauvegarder",
       "cancel": "Annuler",
@@ -2083,7 +2083,7 @@
           "label": "Autoriser la géolocalisation"
         },
         "allowModals": {
-          "label": ""
+          "label": "Autoriser les modales"
         }
       },
       "error": {
@@ -2319,7 +2319,7 @@
           "label": "Afficher les infos de la mémoire"
         },
         "gpu": {
-          "label": ""
+          "label": "Afficher les infos du GPU"
         },
         "showUptime": {
           "label": "Afficher le temps de disponibilité"
@@ -2536,16 +2536,16 @@
         "device": "Appareil",
         "progress": "Progression",
         "videoDecision": {
-          "directPlay": "",
-          "transcode": "",
-          "directStream": ""
+          "directPlay": "Lecture directe",
+          "transcode": "Transcodage",
+          "directStream": "Flux direct"
         }
       },
       "recentActivity": {
         "title": "Activité récente",
         "empty": "Aucune activité récente",
-        "watched": "",
-        "partial": ""
+        "watched": "Regardé",
+        "partial": "Partiel"
       },
       "violations": {
         "title": "Violations",
@@ -2553,21 +2553,21 @@
         "rule": "Règle",
         "user": "Utilisateur"
       },
-      "noSectionsEnabled": "",
+      "noSectionsEnabled": "Aucune section activée",
       "error": {
         "noIntegration": "Aucune intégration Tracearr configurée",
         "internalServerError": "Impossible de récupérer les données de Tracearr"
       }
     },
     "umami": {
-      "name": "",
-      "description": "",
-      "visitors": "",
-      "active": "",
-      "pageviews": "",
-      "visits": "",
-      "bounceRate": "",
-      "avgDuration": "",
+      "name": "Statistiques Umami",
+      "description": "Affiche les statistiques des visiteurs de votre instance Umami Analytics",
+      "visitors": "visiteurs",
+      "active": "actif",
+      "pageviews": "pages vues",
+      "visits": "visites",
+      "bounceRate": "rebond",
+      "avgDuration": "moy",
       "option": {
         "websiteId": {
           "label": "Site Web",
@@ -3383,7 +3383,7 @@
           "label": "Masquer la description"
         },
         "showPosterImage": {
-          "label": ""
+          "label": "Afficher l'image de l'affiche"
         }
       }
     },
@@ -3614,7 +3614,7 @@
     },
     "speedtestTracker": {
       "name": "Suivi de test de vitesse",
-      "description": "",
+      "description": "Affiche les résultats des tests de vitesse depuis votre instance Speedtest Tracker.",
       "option": {
         "showLatestResult": {
           "label": "Afficher le dernier résultat"
@@ -3631,24 +3631,24 @@
       },
       "latestResult": "Dernier résultat",
       "averages": "Moyennes",
-      "tests": "",
-      "recentResults": "",
-      "recentResultsSpeed": "",
-      "recentResultsPing": "",
-      "download": "",
-      "upload": "",
-      "ping": "",
-      "status": "",
-      "avgDownload": "",
-      "avgUpload": "",
-      "avgPing": "",
-      "healthy": "",
-      "unhealthy": "",
-      "ok": "",
-      "fail": "",
-      "noSectionsEnabled": "",
+      "tests": "{count, plural, one {test} other {tests}}",
+      "recentResults": "Résultats récents",
+      "recentResultsSpeed": "Vitesse",
+      "recentResultsPing": "Ping",
+      "download": "Téléchargement",
+      "upload": "Téléversement",
+      "ping": "Ping",
+      "status": "État",
+      "avgDownload": "Téléchargement moyen",
+      "avgUpload": "Téléversement moyen",
+      "avgPing": "Ping moyen",
+      "healthy": "Sain",
+      "unhealthy": "Dysfonctionnement",
+      "ok": "OK",
+      "fail": "Échec",
+      "noSectionsEnabled": "Activez au moins une section dans les options du widget.",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Impossible de récupérer les données du test de vitesse"
       }
     },
     "uptimeKuma": {
@@ -3805,7 +3805,7 @@
           "option": {
             "cpu": "CPU",
             "memory": "Mémoire",
-            "gpu": "",
+            "gpu": "GPU",
             "network": "Réseau"
           }
         },
@@ -3822,7 +3822,7 @@
       "card": {
         "cpu": "CPU",
         "memory": "RAM",
-        "gpu": "",
+        "gpu": "GPU",
         "network": "NET",
         "up": "UP",
         "down": "HORS SERVICE"
@@ -5207,8 +5207,8 @@
             "subtitle": "{count} ont contribué à des traductions dans de nombreuses langues"
           },
           "sponsors": {
-            "title": "",
-            "subtitle": ""
+            "title": "Commanditaires",
+            "subtitle": "{count} soutiens financiers pour le projet"
           },
           "libraries": {
             "title": "Bibliothèques",

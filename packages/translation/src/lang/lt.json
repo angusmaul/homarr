@@ -154,26 +154,26 @@
     "name": "Vartotojas",
     "page": {
       "login": {
-        "title": "",
-        "subtitle": ""
+        "title": "Prisijunkite prie savo paskyros",
+        "subtitle": "Sveiki sugrįžę! Prašome įvesti savo prisijungimo duomenis"
       },
       "invite": {
         "title": "Prisijungti prie Homarr",
-        "subtitle": "",
-        "description": ""
+        "subtitle": "Sveiki, čia Homarr! Prašome susikurti paskyrą",
+        "description": "Jus pakvietė {username}"
       },
       "init": {
-        "title": "",
-        "subtitle": ""
+        "title": "Nauja Homarr instaliacija",
+        "subtitle": "Prašome sukurti pradinį administratorių"
       }
     },
     "field": {
       "email": {
         "label": "El. paštas",
-        "verified": ""
+        "verified": "Patvirtinta"
       },
       "username": {
-        "label": ""
+        "label": "Vartotojo vardas"
       },
       "password": {
         "label": "Slaptažodis",
@@ -190,13 +190,13 @@
         "label": "Patvirtinti slaptažodį"
       },
       "previousPassword": {
-        "label": ""
+        "label": "Ankstesnis slaptažodis"
       },
       "homeBoard": {
-        "label": ""
+        "label": "Pagrindinė lenta"
       },
       "pingIconsEnabled": {
-        "label": ""
+        "label": "Naudoti piktogramas pingams"
       },
       "enableRightClickOnWidgets": {
         "label": "",
@@ -213,25 +213,25 @@
       }
     },
     "error": {
-      "usernameTaken": ""
+      "usernameTaken": "Vartotojo vardas jau užimtas"
     },
     "action": {
       "login": {
         "label": "Prisijungti",
-        "labelWith": "",
+        "labelWith": "Prisijungti su {provider}",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Prisijungimas sėkmingas",
+            "message": "Dabar esate prisijungę"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Prisijungti nepavyko",
+            "message": "Jūsų prisijungimas nepavyko"
           }
         },
         "forgotPassword": {
-          "label": "",
-          "description": ""
+          "label": "Pamiršote slaptažodį?",
+          "description": "Administratorius gali naudoti šią komandą norėdamas atkurti jūsų slaptažodį:"
         }
       },
       "register": {
@@ -239,33 +239,33 @@
         "notification": {
           "success": {
             "title": "Paskyra sukurta",
-            "message": ""
+            "message": "Norėdami tęsti, prašome prisijungti"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Paskyros sukūrimas nepavyko",
+            "message": "Jūsų paskyra negalėjo būti sukurta"
           }
         }
       },
       "create": "Sukurti vartotoją",
       "changePassword": {
-        "label": "",
+        "label": "Keisti slaptažodį",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Slaptažodis sėkmingai pakeistas"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko pakeisti slaptažodžio"
           }
         }
       },
       "changeHomeBoard": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Pagrindinė lenta sėkmingai pakeista"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko pakeisti pagrindinės lentos"
           }
         }
       },
@@ -282,20 +282,20 @@
       "changeFirstDayOfWeek": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Savaitės pirmoji diena sėkmingai pakeista"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko pakeisti savaitės pirmosios dienos"
           }
         }
       },
       "changePingIconsEnabled": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Ping piktogramos sėkmingai perjungtos"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko perjungti ping piktogramų"
           }
         }
       },
@@ -311,29 +311,29 @@
       },
       "manageAvatar": {
         "changeImage": {
-          "label": "",
+          "label": "Keisti paveikslėlį",
           "notification": {
             "success": {
-              "message": ""
+              "message": "Paveikslėlis sėkmingai pakeistas"
             },
             "error": {
-              "message": ""
+              "message": "Nepavyko pakeisti paveikslėlio"
             },
             "toLarge": {
-              "title": "",
-              "message": ""
+              "title": "Paveikslėlis per didelis",
+              "message": "Didžiausias paveikslėlio dydis yra {size}"
             }
           }
         },
         "removeImage": {
-          "label": "",
-          "confirm": "",
+          "label": "Pašalinti paveikslėlį",
+          "confirm": "Ar tikrai norite pašalinti paveikslėlį?",
           "notification": {
             "success": {
-              "message": ""
+              "message": "Paveikslėlis sėkmingai pašalintas"
             },
             "error": {
-              "message": ""
+              "message": "Nepavyko pašalinti paveikslėlio"
             }
           }
         }
@@ -341,34 +341,34 @@
       "editProfile": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Profilis sėkmingai atnaujintas"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko atnaujinti profilio"
           }
         }
       },
       "delete": {
-        "label": "",
-        "description": "",
-        "confirm": ""
+        "label": "Pašalinti vartotoją visam laikui",
+        "description": "Pašalina šį vartotoją kartu su jo nuostatomis. Lentos nebus ištrintos. Vartotojas nebus informuotas.",
+        "confirm": "Ar tikrai norite pašalinti vartotoją {username} su jo nuostatomis?"
       },
       "select": {
-        "label": "",
-        "notFound": ""
+        "label": "Pasirinkti vartotoją",
+        "notFound": "Vartotojas nerastas"
       },
       "transfer": {
-        "label": ""
+        "label": "Pasirinkti naują savininką"
       }
     }
   },
   "group": {
-    "title": "",
-    "name": "",
-    "search": "",
+    "title": "Grupės",
+    "name": "Grupė",
+    "search": "Ieškoti grupės",
     "field": {
       "name": "Pavadinimas",
-      "members": "",
+      "members": "Nariai",
       "homeBoard": {
         "label": "",
         "description": ""
@@ -383,8 +383,8 @@
         "title": "Administratorius",
         "item": {
           "admin": {
-            "label": "",
-            "description": ""
+            "label": "Administratorius",
+            "description": "Nariai su šiuo leidimu turi visišką prieigą prie visų funkcijų ir nustatymų"
           }
         }
       },
@@ -392,20 +392,20 @@
         "title": "Programėlės",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Kurti programas",
+            "description": "Leisti nariams kurti programas"
           },
           "use-all": {
-            "label": "",
-            "description": ""
+            "label": "Naudoti visas programas",
+            "description": "Leisti nariams pridėti bet kokias programas prie savo lentų"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modifikuoti visas programas",
+            "description": "Leisti nariams modifikuoti visas programas"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Visiška programų prieiga",
+            "description": "Leisti nariams tvarkyti, naudoti ir ištrinti bet kokią programą"
           }
         }
       },
@@ -413,165 +413,165 @@
         "title": "Lentos",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Kurti lentas",
+            "description": "Leisti nariams kurti lentas"
           },
           "view-all": {
-            "label": "",
-            "description": ""
+            "label": "Peržiūrėti visas lentas",
+            "description": "Leisti nariams peržiūrėti visas lentas"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modifikuoti visas lentas",
+            "description": "Leisti nariams modifikuoti visas lentas (neapima prieigos kontrolės ir pavojingos zonos)"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Visiška lentų prieiga",
+            "description": "Leisti nariams peržiūrėti, modifikuoti ir ištrinti visas lentas (įskaitant prieigos kontrolę ir pavojingą zoną)"
           }
         }
       },
       "integration": {
-        "title": "",
+        "title": "Integracijos",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Kurti integracijas",
+            "description": "Leisti nariams kurti integracijas"
           },
           "use-all": {
-            "label": "",
-            "description": ""
+            "label": "Naudoti visas integracijas",
+            "description": "Leisti nariams pridėti bet kokias integracijas prie savo lentų"
           },
           "interact-all": {
-            "label": "",
-            "description": ""
+            "label": "Sąveikauti su bet kokia integracija",
+            "description": "Leisti nariams sąveikauti su bet kokia integracija"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Visiška integracijų prieiga",
+            "description": "Leisti nariams tvarkyti, naudoti ir sąveikauti su bet kokia integracija"
           }
         }
       },
       "media": {
-        "title": "",
+        "title": "Medijos",
         "item": {
           "upload": {
-            "label": "",
-            "description": ""
+            "label": "Įkelti medijas",
+            "description": "Leisti nariams įkelti medijas"
           },
           "view-all": {
-            "label": "",
-            "description": ""
+            "label": "Peržiūrėti visas medijas",
+            "description": "Leisti nariams peržiūrėti visas medijas"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Visiška medijos prieiga",
+            "description": "Leisti nariams tvarkyti ir ištrinti bet kokią mediją"
           }
         }
       },
       "other": {
-        "title": "",
+        "title": "Kita",
         "item": {
           "view-logs": {
-            "label": "",
-            "description": ""
+            "label": "Peržiūrėti žurnalus",
+            "description": "Leisti nariams peržiūrėti žurnalus"
           }
         }
       },
       "search-engine": {
-        "title": "",
+        "title": "Paieškos sistemos",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Kurti paieškos sistemas",
+            "description": "Leisti nariams kurti paieškos sistemas"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modifikuoti visas paieškos sistemas",
+            "description": "Leisti nariams modifikuoti visas paieškos sistemas"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Visiška paieškos sistemų prieiga",
+            "description": "Leisti nariams tvarkyti ir ištrinti bet kokią paieškos sistemą"
           }
         }
       }
     },
     "memberNotice": {
-      "mixed": "",
-      "external": ""
+      "mixed": "Kai kurie nariai yra iš išorinių tiekėjų ir čia negali būti tvarkomi",
+      "external": "Visi nariai yra iš išorinių tiekėjų ir čia negali būti tvarkomi"
     },
     "reservedNotice": {
-      "message": ""
+      "message": "Ši grupė yra rezervuota sistemos naudojimui ir riboja kai kuriuos veiksmus. <checkoutDocs></checkoutDocs>"
     },
     "action": {
       "create": {
-        "label": "",
+        "label": "Nauja grupė",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupė sėkmingai sukurta"
           },
           "error": {
-            "message": ""
+            "message": "Grupės sukurti nepavyko"
           }
         }
       },
       "transfer": {
-        "label": "",
-        "description": "",
-        "confirm": "",
+        "label": "Perduoti nuosavybę",
+        "description": "Perduoti šios grupės nuosavybę kitam vartotojui.",
+        "confirm": "Ar tikrai norite perduoti grupės {name} nuosavybę {username}?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupė {group} sėkmingai perduota {user}"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko perduoti nuosavybės"
           }
         }
       },
       "addMember": {
-        "label": ""
+        "label": "Pridėti narį"
       },
       "removeMember": {
-        "label": "",
-        "confirm": ""
+        "label": "Pašalinti narį",
+        "confirm": "Ar tikrai norite pašalinti {user} iš šios grupės?"
       },
       "delete": {
-        "label": "",
-        "description": "",
-        "confirm": "",
+        "label": "Ištrinti grupę",
+        "description": "Ištrynus grupę, kelio atgal nėra. Būkite tikri.",
+        "confirm": "Ar tikrai norite ištrinti grupę {name}?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupė {name} sėkmingai ištrinta"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko ištrinti grupės {name}"
           }
         }
       },
       "changePermissions": {
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Leidimai išsaugoti",
+            "message": "Leidimai sėkmingai išsaugoti"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Leidimai neišsaugoti",
+            "message": "Leidimai nebuvo išsaugoti"
           }
         }
       },
       "update": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupė {name} sėkmingai išsaugota"
           },
           "error": {
-            "message": ""
+            "message": "Nepavyko išsaugoti grupės {name}"
           }
         }
       },
       "select": {
-        "label": "",
-        "notFound": ""
+        "label": "Pasirinkti grupę",
+        "notFound": "Grupė nerasta"
       },
       "settings": {
         "board": {
@@ -609,47 +609,47 @@
       "list": {
         "title": "Programėlės",
         "noResults": {
-          "title": "",
-          "action": ""
+          "title": "Kol kas programų nėra",
+          "action": "Sukurti pirmąją programą"
         }
       },
       "create": {
-        "title": "",
+        "title": "Nauja programa",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Sukūrimas sėkmingas",
+            "message": "Programa sėkmingai sukurta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Sukūrimas nepavyko",
+            "message": "Programos sukurti nepavyko"
           }
         }
       },
       "edit": {
-        "title": "",
+        "title": "Redaguoti programą",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Pakeitimai sėkmingai pritaikyti",
+            "message": "Programa sėkmingai išsaugota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nepavyko pritaikyti pakeitimų",
+            "message": "Programos išsaugoti nepavyko"
           }
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Ištrinti programą",
+        "message": "Ar tikrai norite ištrinti programą {name}?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Ištrynimas sėkmingas",
+            "message": "Programa sėkmingai ištrinta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Ištrynimas nepavyko",
+            "message": "Nepavyko ištrinti programos"
           }
         }
       }
@@ -659,10 +659,10 @@
         "label": "Pavadinimas"
       },
       "description": {
-        "label": ""
+        "label": "Aprašymas"
       },
       "url": {
-        "label": ""
+        "label": "URL"
       },
       "useDifferentUrlForPing": {
         "checkbox": {
@@ -673,8 +673,8 @@
     },
     "action": {
       "select": {
-        "label": "",
-        "notFound": "",
+        "label": "Pasirinkti programą",
+        "notFound": "Programa nerasta",
         "search": "",
         "noResults": "",
         "action": "",
@@ -896,22 +896,22 @@
   "integration": {
     "page": {
       "list": {
-        "title": "",
-        "search": "",
+        "title": "Integracijos",
+        "search": "Ieškoti integracijų",
         "noResults": {
-          "title": ""
+          "title": "Kol kas integracijų nėra"
         }
       },
       "create": {
-        "title": "",
+        "title": "Nauja {name} integracija",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Sukūrimas sėkmingas",
+            "message": "Integracija sėkmingai sukurta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Sukūrimas nepavyko",
+            "message": "Integracijos sukurti nepavyko"
           }
         },
         "app": {
@@ -931,15 +931,15 @@
         }
       },
       "edit": {
-        "title": "",
+        "title": "Redaguoti {name} integraciją",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Pakeitimai sėkmingai pritaikyti",
+            "message": "Integracija sėkmingai išsaugota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nepavyko pritaikyti pakeitimų",
+            "message": "Integracijos išsaugoti nepavyko"
           }
         },
         "app": {
@@ -951,16 +951,16 @@
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Ištrinti integraciją",
+        "message": "Ar tikrai norite ištrinti integraciją {name}?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Ištrynimas sėkmingas",
+            "message": "Integracija sėkmingai ištrinta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Ištrynimas nepavyko",
+            "message": "Nepavyko ištrinti integracijos"
           }
         }
       }
@@ -970,7 +970,7 @@
         "label": "Pavadinimas"
       },
       "url": {
-        "label": ""
+        "label": "URL"
       },
       "attemptSearchEngineCreation": {
         "label": "",
@@ -991,7 +991,7 @@
       }
     },
     "action": {
-      "create": ""
+      "create": "Nauja integracija"
     },
     "grid": {
       "widgetCount": "",
@@ -1031,8 +1031,8 @@
     },
     "testConnection": {
       "action": {
-        "create": "",
-        "edit": ""
+        "create": "Tikrinti ryšį ir kurti",
+        "edit": "Tikrinti ryšį ir išsaugoti"
       },
       "error": {
         "common": {
@@ -1160,71 +1160,71 @@
           }
         }
       },
-      "alertNotice": "",
+      "alertNotice": "Išsaugojimo mygtukas yra įjungtas, kai sėkmingai užmezgamas ryšys",
       "notification": {
         "success": {
-          "title": "",
-          "message": ""
+          "title": "Ryšys sėkmingas",
+          "message": "Ryšys sėkmingai užmegztas"
         },
         "invalidUrl": {
           "title": "Klaidingas URL",
-          "message": ""
+          "message": "URL yra netinkamas"
         },
         "secretNotDefined": {
-          "title": "",
-          "message": ""
+          "title": "Trūksta prisijungimo duomenų",
+          "message": "Ne visi prisijungimo duomenys buvo pateikti"
         },
         "invalidCredentials": {
-          "title": "",
-          "message": ""
+          "title": "Neteisingi prisijungimo duomenys",
+          "message": "Prisijungimo duomenys neteisingi"
         },
         "commonError": {
-          "title": "",
-          "message": ""
+          "title": "Ryšio nepavyko užmegzti",
+          "message": "Ryšio užmegzti nepavyko"
         },
         "badRequest": {
-          "title": "",
-          "message": ""
+          "title": "Bloga užklausa",
+          "message": "Užklausa buvo neteisingai suformuota"
         },
         "unauthorized": {
-          "title": "",
-          "message": ""
+          "title": "Neleidžiama",
+          "message": "Tikriausiai neteisingi prisijungimo duomenys"
         },
         "forbidden": {
-          "title": "",
-          "message": ""
+          "title": "Draudžiama",
+          "message": "Tikriausiai trūksta leidimų"
         },
         "notFound": {
-          "title": "",
-          "message": ""
+          "title": "Nerasta",
+          "message": "Tikriausiai neteisingas url ar kelias"
         },
         "internalServerError": {
-          "title": "",
-          "message": ""
+          "title": "Vidinė serverio klaida",
+          "message": "Serveris susidūrė su klaida"
         },
         "serviceUnavailable": {
-          "title": "",
-          "message": ""
+          "title": "Paslauga nepasiekiama",
+          "message": "Serveris šiuo metu nepasiekiamas"
         },
         "connectionAborted": {
-          "title": "",
-          "message": ""
+          "title": "Ryšys nutrauktas",
+          "message": "Ryšys buvo nutrauktas"
         },
         "domainNotFound": {
-          "title": "",
-          "message": ""
+          "title": "Domenas nerastas",
+          "message": "Domeno rasti nepavyko"
         },
         "connectionRefused": {
-          "title": "",
-          "message": ""
+          "title": "Ryšys atmestas",
+          "message": "Ryšys buvo atmestas"
         },
         "invalidJson": {
-          "title": "",
-          "message": ""
+          "title": "Netinkamas JSON",
+          "message": "Atsakymas nebuvo tinkamas JSON"
         },
         "wrongPath": {
-          "title": "",
-          "message": ""
+          "title": "Neteisingas kelias",
+          "message": "Tikriausiai kelias nėra teisingas"
         },
         "tooManyRequests": {
           "title": "",
@@ -1233,29 +1233,29 @@
       }
     },
     "secrets": {
-      "title": "",
-      "lastUpdated": "",
+      "title": "Paslaptys",
+      "lastUpdated": "Paskutinį kartą atnaujinta {date}",
       "notSet": {
         "label": "",
         "tooltip": ""
       },
-      "secureNotice": "",
+      "secureNotice": "Šios paslapties negalima gauti po sukūrimo",
       "reset": {
-        "title": "",
-        "message": ""
+        "title": "Atstatyti paslaptį",
+        "message": "Ar tikrai norite atstatyti šią paslaptį?"
       },
       "noSecretsRequired": {
-        "segmentTitle": "",
-        "text": ""
+        "segmentTitle": "Nėra paslapčių",
+        "text": "Šiai integracijai nereikia paslapčių"
       },
       "kind": {
         "username": {
-          "label": "",
-          "newLabel": ""
+          "label": "Vartotojo vardas",
+          "newLabel": "Naujas vartotojo vardas"
         },
         "apiKey": {
-          "label": "",
-          "newLabel": ""
+          "label": "API raktas",
+          "newLabel": "Naujas API raktas"
         },
         "password": {
           "label": "Slaptažodis",
@@ -1316,9 +1316,9 @@
       }
     },
     "permission": {
-      "use": "",
-      "interact": "",
-      "full": ""
+      "use": "Pasirinkite integracijas elementuose",
+      "interact": "Sąveikauti su integracijomis",
+      "full": "Visiška integracijų prieiga"
     },
     "audiobookshelf": {
       "name": "",
@@ -1358,40 +1358,40 @@
     }
   },
   "media": {
-    "plural": "",
-    "search": "",
+    "plural": "Medijos",
+    "search": "Ieškoti medijos",
     "field": {
       "name": "Pavadinimas",
-      "size": "",
+      "size": "Dydis",
       "creator": "Kūrėjas"
     },
     "action": {
       "upload": {
-        "label": "",
-        "file": "",
+        "label": "Įkelti mediją",
+        "file": "Pasirinkti failą",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Medija sėkmingai įkelta"
           },
           "error": {
-            "message": ""
+            "message": "Medijos įkelti nepavyko"
           }
         }
       },
       "delete": {
-        "label": "",
-        "description": "",
+        "label": "Ištrinti mediją",
+        "description": "Ar tikrai norite ištrinti mediją <bName></bName>?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Medija sėkmingai ištrinta"
           },
           "error": {
-            "message": ""
+            "message": "Medijos ištrinti nepavyko"
           }
         }
       },
       "copy": {
-        "label": ""
+        "label": "Kopijuoti URL"
       },
       "open": {
         "label": ""
@@ -1403,41 +1403,41 @@
   },
   "common": {
     "success": "",
-    "beta": "",
-    "error": "",
+    "beta": "Beta",
+    "error": "Klaida",
     "action": {
-      "add": "",
-      "apply": "",
-      "backToOverview": "",
+      "add": "Pridėti",
+      "apply": "Taikyti",
+      "backToOverview": "Atgal į apžvalgą",
       "skip": "",
       "change": "",
       "create": "Sukurti",
       "createAnother": "",
-      "edit": "",
-      "import": "",
-      "insert": "",
+      "edit": "Redaguoti",
+      "import": "Importuoti",
+      "insert": "Įterpti",
       "remove": "Pašalinti",
-      "save": "",
+      "save": "Išsaugoti",
       "saveChanges": "Išsaugoti pakeitimus",
       "cancel": "Atšaukti",
-      "delete": "",
-      "discard": "",
+      "delete": "Ištrinti",
+      "discard": "Atmesti",
       "close": "",
-      "confirm": "",
-      "continue": "",
-      "previous": "",
-      "next": "",
-      "checkoutDocs": "",
+      "confirm": "Patvirtinti",
+      "continue": "Tęsti",
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "checkoutDocs": "Peržiūrėti dokumentaciją",
       "checkLogs": "",
-      "tryAgain": "",
-      "loading": "",
+      "tryAgain": "Bandyti dar kartą",
+      "loading": "Įkeliama",
       "show": "",
       "hide": ""
     },
-    "here": "",
+    "here": "čia",
     "iconPicker": {
-      "label": "",
-      "header": "",
+      "label": "Piktogramos URL",
+      "header": "Įveskite pavadinimą ar objektus, kad filtruoti piktogramas... Homarr ieškos per {countIcons} piktogramas.",
       "headerLoading": "",
       "noResults": "",
       "error": ""
@@ -1450,93 +1450,93 @@
       }
     },
     "information": {
-      "min": "",
-      "max": "",
-      "days": "",
-      "hours": "",
-      "minutes": ""
+      "min": "Min",
+      "max": "Maks",
+      "days": "Dienos",
+      "hours": "Valandos",
+      "minutes": "Minutės"
     },
     "notification": {
       "create": {
-        "success": "",
-        "error": ""
+        "success": "Sukūrimas sėkmingas",
+        "error": "Sukūrimas nepavyko"
       },
       "delete": {
-        "success": "",
-        "error": ""
+        "success": "Ištrynimas sėkmingas",
+        "error": "Ištrynimas nepavyko"
       },
       "update": {
-        "success": "",
-        "error": ""
+        "success": "Pakeitimai sėkmingai pritaikyti",
+        "error": "Nepavyko pritaikyti pakeitimų"
       },
       "transfer": {
-        "success": "",
-        "error": ""
+        "success": "Perdavimas sėkmingas",
+        "error": "Perdavimas nepavyko"
       }
     },
     "multiSelect": {
-      "placeholder": ""
+      "placeholder": "Pasirinkite vieną ar daugiau reikšmių"
     },
     "multiText": {
-      "placeholder": "",
-      "addLabel": ""
+      "placeholder": "Pridėti daugiau reikšmių",
+      "addLabel": "Pridėti {value}"
     },
     "select": {
-      "placeholder": "",
+      "placeholder": "Pasirinkite reikšmę",
       "badge": {
-        "recommended": ""
+        "recommended": "Rekomenduojama"
       }
     },
     "userAvatar": {
       "menu": {
-        "switchToDarkMode": "",
-        "switchToLightMode": "",
-        "management": "",
+        "switchToDarkMode": "Perjungti į tamsų režimą",
+        "switchToLightMode": "Perjungti į šviesų režimą",
+        "management": "Valdymas",
         "docker": "",
-        "preferences": "",
-        "logout": "",
+        "preferences": "Jūsų nuostatos",
+        "logout": "Atsijungti",
         "login": "Prisijungti",
-        "homeBoard": "",
-        "loggedOut": "",
+        "homeBoard": "Jūsų pagrindinė lenta",
+        "loggedOut": "Atsijungta",
         "updateAvailable": ""
       }
     },
-    "dangerZone": "",
+    "dangerZone": "Pavojinga zona",
     "noResults": "Rezultatų nerasta",
     "unsavedChanges": "",
     "servers": "",
     "applications": "",
     "services": "",
     "preview": {
-      "show": "",
-      "hide": ""
+      "show": "Rodyti peržiūrą",
+      "hide": "Slėpti peržiūrą"
     },
     "zod": {
       "errors": {
-        "default": "",
+        "default": "Šis laukas neteisingas",
         "required": "Šis laukelis yra privalomas",
         "string": {
-          "startsWith": "",
-          "endsWith": "",
-          "includes": "",
-          "invalidEmail": ""
+          "startsWith": "Šis laukas turi prasidėti su {startsWith}",
+          "endsWith": "Šis laukas turi baigtis su {endsWith}",
+          "includes": "Šis laukas turi būti su {includes}",
+          "invalidEmail": "Šis laukas turi būti teisingas el. pašto adresas"
         },
         "tooSmall": {
-          "string": "",
-          "number": ""
+          "string": "Šis laukas turi būti bent {minimum} simbolių ilgio",
+          "number": "Šis laukas turi būti didesnis arba lygus {minimum}"
         },
         "tooBig": {
-          "string": "",
-          "number": ""
+          "string": "Šis laukas turi būti ne ilgesnis kaip {maximum} simbolių",
+          "number": "Šis laukas turi būti mažesnis arba lygus {maximum}"
         },
         "custom": {
-          "passwordsDoNotMatch": "",
-          "passwordRequirements": "",
-          "boardAlreadyExists": "",
-          "invalidFileType": "",
+          "passwordsDoNotMatch": "Slaptažodžiai nesutampa",
+          "passwordRequirements": "Slaptažodis neatitinka reikalavimų",
+          "boardAlreadyExists": "Lenta su tokiu pavadinimu jau yra",
+          "invalidFileType": "Netinkamas failo tipas, tikimasi {expected}",
           "invalidFileName": "",
-          "fileTooLarge": "",
-          "invalidConfiguration": "",
+          "fileTooLarge": "Failas per didelis, didžiausias dydis yra {maxSize}",
+          "invalidConfiguration": "Netinkama konfigūracija",
           "groupNameTaken": ""
         }
       }
@@ -1551,8 +1551,8 @@
   "section": {
     "dynamic": {
       "action": {
-        "create": "",
-        "remove": ""
+        "create": "Nauja dinaminė sekcija",
+        "remove": "Pašalinti dinaminę sekciją"
       },
       "option": {
         "title": {
@@ -1566,8 +1566,8 @@
         }
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Pašalinti dinaminę sekciją",
+        "message": "Ar tikrai norite pašalinti šią dinaminę sekciją? Elementai bus perkelti į tą pačią vietą pirminėje sekcijoje."
       }
     },
     "category": {
@@ -1577,31 +1577,31 @@
         }
       },
       "action": {
-        "create": "",
-        "edit": "",
-        "remove": "",
+        "create": "Nauja kategorija",
+        "edit": "Pervardyti kategoriją",
+        "remove": "Pašalinti kategoriją",
         "moveUp": "Pakelti aukštyn",
         "moveDown": "Perkelti žemyn",
-        "createAbove": "",
-        "createBelow": "",
+        "createAbove": "Nauja kategorija aukščiau",
+        "createBelow": "Nauja kategorija žemiau",
         "openAllInNewTabs": ""
       },
       "create": {
-        "title": "",
-        "submit": ""
+        "title": "Nauja kategorija",
+        "submit": "Pridėti kategoriją"
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Pašalinti kategoriją",
+        "message": "Ar tikrai norite pašalinti kategoriją {name}?"
       },
       "edit": {
-        "title": "",
-        "submit": ""
+        "title": "Pervardyti kategoriją",
+        "submit": "Pervardyti kategoriją"
       },
       "menu": {
         "label": {
-          "create": "",
-          "changePosition": "",
+          "create": "Nauja kategorija",
+          "changePosition": "Keisti poziciją",
           "settings": ""
         }
       },
@@ -1613,12 +1613,12 @@
   },
   "item": {
     "action": {
-      "create": "",
-      "import": "",
-      "edit": "",
-      "moveResize": "",
-      "duplicate": "",
-      "remove": ""
+      "create": "Naujas elementas",
+      "import": "Importuoti elementą",
+      "edit": "Redaguoti elementą",
+      "moveResize": "Perkelti / keisti dydį",
+      "duplicate": "Dubliuoti elementą",
+      "remove": "Pašalinti elementą"
     },
     "menu": {
       "label": {
@@ -1635,12 +1635,12 @@
       }
     },
     "create": {
-      "title": "",
+      "title": "Pasirinkite elementą pridėti",
       "search": "",
-      "addToBoard": ""
+      "addToBoard": "Pridėti prie lentos"
     },
     "moveResize": {
-      "title": "",
+      "title": "Perkelti / keisti dydį",
       "field": {
         "width": {
           "label": "Plotis"
@@ -1649,15 +1649,15 @@
           "label": "Aukštis"
         },
         "xOffset": {
-          "label": ""
+          "label": "X poslinkis"
         },
         "yOffset": {
-          "label": ""
+          "label": "Y poslinkis"
         }
       }
     },
     "edit": {
-      "title": "",
+      "title": "Redaguoti elementą",
       "tab": {
         "widget": "",
         "app": ""
@@ -1666,18 +1666,18 @@
         "propagationNotice": ""
       },
       "advancedOptions": {
-        "label": "",
-        "title": ""
+        "label": "Išplėstinės parinktys",
+        "title": "Išplėstinės elemento parinktys"
       },
       "field": {
         "integrations": {
-          "label": ""
+          "label": "Integracijos"
         },
         "title": {
           "label": ""
         },
         "customCssClasses": {
-          "label": ""
+          "label": "Individualios CSS klasės"
         },
         "borderColor": {
           "label": ""
@@ -1685,8 +1685,8 @@
       }
     },
     "remove": {
-      "title": "",
-      "message": ""
+      "title": "Pašalinti elementą",
+      "message": "Ar tikrai norite pašalinti šį elementą?"
     }
   },
   "widget": {
@@ -1698,17 +1698,17 @@
       "loadError": ""
     },
     "app": {
-      "name": "",
-      "description": "",
+      "name": "Programėlė",
+      "description": "Įdeda programėlę į lentą.",
       "option": {
         "appId": {
-          "label": ""
+          "label": "Pasirinkite programėlę"
         },
         "openInNewTab": {
           "label": "Atidaryti naujame skirtuke"
         },
         "showTitle": {
-          "label": ""
+          "label": "Rodyti programėlės pavadinimą"
         },
         "pingEnabled": {
           "label": ""
@@ -1734,20 +1734,20 @@
       },
       "error": {
         "notFound": {
-          "label": "",
-          "tooltip": ""
+          "label": "Nėra programėlės",
+          "tooltip": "Neturite pasirinktos tinkamos programėlės"
         }
       }
     },
     "bookmarks": {
-      "name": "",
-      "description": "",
+      "name": "Žymės",
+      "description": "Rodo kelias programėlių nuorodas",
       "option": {
         "title": {
-          "label": ""
+          "label": "Pavadinimas"
         },
         "layout": {
-          "label": "",
+          "label": "Išdėstymas",
           "option": {
             "row": {
               "label": "Horizontalus"
@@ -1756,7 +1756,7 @@
               "label": "Vertikalus"
             },
             "grid": {
-              "label": ""
+              "label": "Tinklelis"
             },
             "gridHorizontal": {
               "label": ""
@@ -1779,8 +1779,8 @@
           "label": ""
         },
         "items": {
-          "label": "",
-          "add": ""
+          "label": "Žymės",
+          "add": "Pridėti žymę"
         }
       }
     },
@@ -1794,11 +1794,11 @@
       }
     },
     "dnsHoleSummary": {
-      "name": "",
-      "description": "",
+      "name": "DNS skylės suvestinė",
+      "description": "Rodo jūsų DNS skylės suvestinę",
       "option": {
         "layout": {
-          "label": "",
+          "label": "Išdėstymas",
           "option": {
             "row": {
               "label": "Horizontalus"
@@ -1807,32 +1807,32 @@
               "label": "Vertikalus"
             },
             "grid": {
-              "label": ""
+              "label": "Tinklelis"
             }
           }
         },
         "usePiHoleColors": {
-          "label": ""
+          "label": "Naudoti Pi-Hole spalvas"
         }
       },
       "error": {
-        "internalServerError": "",
-        "integrationsDisconnected": ""
+        "internalServerError": "Nepavyko gauti DNS skylės suvestinės",
+        "integrationsDisconnected": "Nėra duomenų, visos integracijos atjungtos"
       },
       "data": {
         "adsBlockedToday": "Šiandien užblokuota",
         "adsBlockedTodayPercentage": "Šiandien užblokuota",
         "dnsQueriesToday": "Užklausos šiandien",
-        "domainsBeingBlocked": ""
+        "domainsBeingBlocked": "Domenai blokavimo sąraše"
       },
       "domainsTooltip": ""
     },
     "dnsHoleControls": {
-      "name": "",
+      "name": "DNS skylės valdymas",
       "description": "Valdykite PiHole arba AdGuard iš savo prietaisų skydelio",
       "option": {
         "layout": {
-          "label": "",
+          "label": "Išdėstymas",
           "option": {
             "row": {
               "label": "Horizontalus"
@@ -1841,62 +1841,62 @@
               "label": "Vertikalus"
             },
             "grid": {
-              "label": ""
+              "label": "Tinklelis"
             }
           }
         },
         "showToggleAllButtons": {
-          "label": ""
+          "label": "Rodyti perjungimo visus mygtukus"
         }
       },
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Nepavyko valdyti DNS skylės"
       },
       "controls": {
-        "enableAll": "",
-        "disableAll": "",
-        "setTimer": "",
-        "set": "",
-        "enabled": "",
-        "disabled": "",
-        "processing": "",
-        "disconnected": "",
-        "hours": "",
-        "minutes": "",
-        "unlimited": ""
+        "enableAll": "Įjungti visus",
+        "disableAll": "Išjungti visus",
+        "setTimer": "Nustatyti laikmatį",
+        "set": "Nustatyti",
+        "enabled": "Įjungta",
+        "disabled": "Išjungta",
+        "processing": "Apdorojama",
+        "disconnected": "Atjungta",
+        "hours": "Valandos",
+        "minutes": "Minutės",
+        "unlimited": "Palikite tuščią neribotam"
       }
     },
     "clock": {
-      "name": "",
+      "name": "Data ir laikas",
       "description": "Rodo dabartinę datą ir laiką.",
       "option": {
         "customTitleToggle": {
-          "label": "",
-          "description": ""
+          "label": "Individualus pavadinimas / miesto rodymas",
+          "description": "Rodo individualų pavadinimą arba miesto/šalies pavadinimą virš laikrodžio."
         },
         "customTitle": {
-          "label": ""
+          "label": "Pavadinimas"
         },
         "is24HourFormat": {
-          "label": "",
-          "description": ""
+          "label": "24 valandų formatas",
+          "description": "Naudoti 24 valandų formatą vietoj 12 valandų"
         },
         "showSeconds": {
-          "label": ""
+          "label": "Rodyti sekundes"
         },
         "useCustomTimezone": {
-          "label": ""
+          "label": "Naudoti fiksuotą laiko juostą"
         },
         "timezone": {
           "label": "Laiko juosta",
-          "description": ""
+          "description": "Pasirinkite laiko juostą pagal IANA standartą"
         },
         "showDate": {
-          "label": ""
+          "label": "Rodyti datą"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Datos formatas",
+          "description": "Kaip turėtų atrodyti data"
         },
         "customTimeFormat": {
           "label": "",
@@ -1953,7 +1953,7 @@
     },
     "notebook": {
       "name": "Užrašai",
-      "description": "",
+      "description": "Paprastas užrašų valdiklis, palaikantis markdown",
       "option": {
         "showToolbar": {
           "label": "Rodyti įrankių juostą, padedančią rašyti žymėjimą"
@@ -2001,7 +2001,7 @@
       },
       "align": {
         "left": "Kairėje",
-        "center": "",
+        "center": "Centruoti",
         "right": "Dešinėje"
       },
       "popover": {
@@ -2052,7 +2052,7 @@
       "saveFailed": ""
     },
     "iframe": {
-      "name": "",
+      "name": "iFrame",
       "description": "Įterpkite bet kokį turinį iš interneto. Kai kuriose svetainėse prieiga gali būti ribojama.",
       "option": {
         "embedUrl": {
@@ -2087,32 +2087,32 @@
         }
       },
       "error": {
-        "noUrl": "",
+        "noUrl": "Nenurodytas iFrame URL",
         "unsupportedProtocol": "",
         "noBrowerSupport": "Jūsų naršyklė nepalaiko iframe. Atnaujinkite savo naršyklę."
       }
     },
     "smartHome-entityState": {
-      "name": "",
-      "description": "",
+      "name": "Objekto būsena",
+      "description": "Rodyti objekto būseną ir pasirinktinai jį perjungti",
       "option": {
         "entityId": {
           "label": "Subjekto ID"
         },
         "displayName": {
-          "label": ""
+          "label": "Rodomas pavadinimas"
         },
         "entityUnit": {
-          "label": ""
+          "label": "Objekto vienetas"
         },
         "clickable": {
-          "label": ""
+          "label": "Paspaudžiamas"
         }
       }
     },
     "smartHome-executeAutomation": {
-      "name": "",
-      "description": "",
+      "name": "Vykdyti automatizaciją",
+      "description": "Aktyvuoti automatizaciją vienu paspaudimu",
       "option": {
         "displayName": {
           "label": "Rodomas vardas"
@@ -2203,7 +2203,7 @@
     },
     "calendar": {
       "name": "Kalendorius",
-      "description": "",
+      "description": "Rodyti įvykius iš jūsų integracijų kalendoriaus rodinyje per tam tikrą santykinį laikotarpį",
       "duration": {
         "allDay": ""
       },
@@ -2211,16 +2211,16 @@
         "releaseType": {
           "label": "\"Radarr\" išleidimo tipas",
           "options": {
-            "inCinemas": "",
-            "digitalRelease": "",
-            "physicalRelease": ""
+            "inCinemas": "Kino teatruose",
+            "digitalRelease": "Skaitmeninis leidimas",
+            "physicalRelease": "Fizinis leidimas"
           }
         },
         "filterPastMonths": {
-          "label": ""
+          "label": "Pradėti nuo"
         },
         "filterFutureMonths": {
-          "label": ""
+          "label": "Baigti"
         },
         "showUnmonitored": {
           "label": ""
@@ -2228,11 +2228,11 @@
       }
     },
     "weather": {
-      "name": "",
-      "description": "",
+      "name": "Oras",
+      "description": "Rodo dabartinę orų informaciją pasirinktoje vietoje.",
       "option": {
         "isFormatFahrenheit": {
-          "label": ""
+          "label": "Temperatūra Farenheitu"
         },
         "disableTemperatureDecimals": {
           "label": ""
@@ -2245,21 +2245,21 @@
           "label": ""
         },
         "location": {
-          "label": ""
+          "label": "Oro vieta"
         },
         "showCity": {
-          "label": ""
+          "label": "Rodyti miestą"
         },
         "hasForecast": {
-          "label": ""
+          "label": "Rodyti prognozę"
         },
         "forecastDayCount": {
-          "label": "",
-          "description": ""
+          "label": "Prognozės dienų skaičius",
+          "description": "Kai valdiklis nėra pakankamai platus, rodoma mažiau dienų"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Datos formatas",
+          "description": "Kaip turėtų atrodyti data"
         }
       },
       "currentWindSpeed": "",
@@ -2271,52 +2271,52 @@
         "humidity": ""
       },
       "kind": {
-        "clear": "",
-        "mainlyClear": "",
-        "fog": "",
-        "drizzle": "",
-        "freezingDrizzle": "",
-        "rain": "",
-        "freezingRain": "",
-        "snowFall": "",
-        "snowGrains": "",
-        "rainShowers": "",
-        "snowShowers": "",
-        "thunderstorm": "",
-        "thunderstormWithHail": "",
+        "clear": "Giedra",
+        "mainlyClear": "Dažniausiai giedra",
+        "fog": "Rūkas",
+        "drizzle": "Dulksna",
+        "freezingDrizzle": "Šąlanti dulksna",
+        "rain": "Lietus",
+        "freezingRain": "Šąlantis lietus",
+        "snowFall": "Sniegimas",
+        "snowGrains": "Sniego kruopos",
+        "rainShowers": "Liūtys",
+        "snowShowers": "Sniego škvalai",
+        "thunderstorm": "Audra",
+        "thunderstormWithHail": "Audra su kruša",
         "unknown": "Nežinoma"
       }
     },
     "indexerManager": {
       "name": "Indeksavimo tvarkytuvo būsena",
-      "description": "",
+      "description": "Jūsų indeksatorių būsena",
       "option": {
         "openIndexerSiteInNewTab": {
-          "label": ""
+          "label": "Atidaryti indeksatoriaus svetainę naujame skirtuke"
         }
       },
       "title": "Indeksavimo tvarkyklė",
       "testAll": "Išbandyk viską",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Nepavyko gauti indeksatorių būsenos"
       }
     },
     "healthMonitoring": {
       "name": "Sistemos būklės stebėjimas",
-      "description": "",
+      "description": "Rodo informaciją apie jūsų sistemos (-ų) sveikatą ir būseną.",
       "tab": {
         "system": "",
         "cluster": ""
       },
       "option": {
         "fahrenheit": {
-          "label": ""
+          "label": "CPU temperatūra Farenheitu"
         },
         "cpu": {
-          "label": ""
+          "label": "Rodyti CPU informaciją"
         },
         "memory": {
-          "label": ""
+          "label": "Rodyti atminties informaciją"
         },
         "gpu": {
           "label": ""
@@ -2325,7 +2325,7 @@
           "label": ""
         },
         "fileSystem": {
-          "label": ""
+          "label": "Rodyti failų sistemos informaciją"
         },
         "visibleStorageVolumes": {
           "label": "",
@@ -2343,22 +2343,22 @@
         }
       },
       "popover": {
-        "information": "",
-        "processor": "",
-        "memory": "",
-        "memoryAvailable": "",
-        "version": "",
+        "information": "Informacija",
+        "processor": "Procesorius: {cpuModelName}",
+        "memory": "Atmintis: {memory}GiB",
+        "memoryAvailable": "Prieinama: {memoryAvailable}GiB ({percent}%)",
+        "version": "Versija: {version}",
         "uptime": "",
-        "loadAverage": "",
-        "minute": "",
-        "minutes": "",
-        "used": "",
+        "loadAverage": "Vidutinė apkrova:",
+        "minute": "1 minutė",
+        "minutes": "{count} minutės",
+        "used": "Naudojama",
         "available": "Galima",
-        "lastSeen": ""
+        "lastSeen": "Paskutinis būsenos atnaujinimas: {lastSeen}"
       },
       "memory": {},
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Nepavyko gauti sveikatos būsenos"
       },
       "cluster": {
         "summary": {
@@ -2659,21 +2659,21 @@
     },
     "common": {
       "location": {
-        "query": "",
-        "latitude": "",
-        "longitude": "",
-        "disabledTooltip": "",
-        "unknownLocation": "",
+        "query": "Miestas / Pašto kodas",
+        "latitude": "Platuma",
+        "longitude": "Ilguma",
+        "disabledTooltip": "Prašome įvesti miestą arba pašto kodą",
+        "unknownLocation": "Nežinoma vieta",
         "search": "Ieškoti",
         "table": {
           "header": {
-            "city": "",
-            "country": "",
-            "coordinates": "",
-            "population": ""
+            "city": "Miestas",
+            "country": "Šalis",
+            "coordinates": "Koordinatės",
+            "population": "Gyventojų skaičius"
           },
           "action": {
-            "select": ""
+            "select": "Pasirinkite {city}, {countryCode}"
           },
           "population": {
             "fallback": "Nežinoma"
@@ -2681,46 +2681,46 @@
         }
       },
       "integration": {
-        "noData": "",
-        "description": ""
+        "noData": "Integracija nerasta",
+        "description": "Spustelėkite <here></here>, kad sukurtumėte naują integraciją"
       },
       "app": {
-        "noData": "",
-        "description": "",
+        "noData": "Programėlė nerasta",
+        "description": "Spustelėkite <here></here>, kad sukurtumėte naują programėlę",
         "quickCreate": ""
       },
       "error": {
-        "noIntegration": "",
-        "noData": ""
+        "noIntegration": "Nepasirinkta integracija",
+        "noData": "Nėra integracijos duomenų"
       },
       "option": {}
     },
     "video": {
-      "name": "",
-      "description": "",
+      "name": "Vaizdo srautas",
+      "description": "Įdėti vaizdo srautą arba vaizdo įrašą iš kameros ar svetainės",
       "option": {
         "feedUrl": {
-          "label": ""
+          "label": "Srauto URL"
         },
         "hasAutoPlay": {
-          "label": "",
-          "description": ""
+          "label": "Automatinis paleidimas",
+          "description": "Automatinis paleidimas veikia tik išjungus garsą dėl naršyklės apribojimų"
         },
         "isMuted": {
-          "label": ""
+          "label": "Išjungtas garsas"
         },
         "hasControls": {
-          "label": ""
+          "label": "Rodyti valdiklius"
         }
       },
       "error": {
-        "noUrl": "",
-        "forYoutubeUseIframe": ""
+        "noUrl": "Nenurodytas vaizdo URL",
+        "forYoutubeUseIframe": "YouTube vaizdo įrašams naudokite iframe parinktį"
       }
     },
     "mediaServer": {
-      "name": "",
-      "description": "",
+      "name": "Dabartiniai medijos serverio srautai",
+      "description": "Rodyti dabartinius srautus jūsų medijos serveriuose",
       "option": {
         "showOnlyPlaying": {
           "label": "",
@@ -3040,41 +3040,41 @@
       "noPhotos": ""
     },
     "downloads": {
-      "name": "",
-      "description": "",
+      "name": "Atsisiuntimų klientas",
+      "description": "Leidžia peržiūrėti ir valdyti atsisiuntimus tiek iš Torrent, tiek Usenet klientų.",
       "option": {
         "columns": {
-          "label": ""
+          "label": "Stulpeliai rodyti"
         },
         "enableRowSorting": {
-          "label": ""
+          "label": "Įgalinti elementų rūšiavimą"
         },
         "defaultSort": {
-          "label": ""
+          "label": "Stulpelis, naudojamas rūšiavimui pagal nutylėjimą"
         },
         "descendingDefaultSort": {
-          "label": ""
+          "label": "Apversti rūšiavimą"
         },
         "showCompletedUsenet": {
-          "label": ""
+          "label": "Rodyti usenet įrašus, pažymėtus kaip baigtus"
         },
         "showCompletedTorrent": {
-          "label": ""
+          "label": "Rodyti torrent įrašus, pažymėtus kaip baigtus"
         },
         "showCompletedHttp": {
           "label": ""
         },
         "activeTorrentThreshold": {
-          "label": ""
+          "label": "Slėpti baigtus torrent žemiau šios ribos (kiB/s)"
         },
         "categoryFilter": {
-          "label": ""
+          "label": "Kategorijos/žymos filtruoti"
         },
         "filterIsWhitelist": {
-          "label": ""
+          "label": "Filtras kaip baltasis sąrašas"
         },
         "applyFilterToRatio": {
-          "label": ""
+          "label": "Naudoti filtrą santykiui skaičiuoti"
         },
         "limitPerIntegration": {
           "label": "",
@@ -3082,109 +3082,109 @@
         }
       },
       "errors": {
-        "noColumns": "",
-        "noCommunications": ""
+        "noColumns": "Pasirinkite stulpelius elementuose",
+        "noCommunications": "Nepavyksta įkelti duomenų iš integracijos"
       },
       "items": {
         "actions": {
-          "columnTitle": ""
+          "columnTitle": "Valdymas"
         },
         "added": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Pridėta",
+          "detailsTitle": "Pridėjimo data"
         },
         "category": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Papildomai",
+          "detailsTitle": "Kategorijos (arba papildoma informacija)"
         },
         "downSpeed": {
           "columnTitle": "Žemyn",
           "detailsTitle": "Atsisiuntimo greitis"
         },
         "index": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "#",
+          "detailsTitle": "Dabartinis indeksas kliente"
         },
         "id": {
-          "columnTitle": ""
+          "columnTitle": "ID"
         },
         "integration": {
           "columnTitle": "Integracija"
         },
         "name": {
-          "columnTitle": ""
+          "columnTitle": "Užduoties pavadinimas"
         },
         "progress": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Progresas",
+          "detailsTitle": "Atsisiuntimo progresas"
         },
         "ratio": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Santykis",
+          "detailsTitle": "Torrent santykis (gauta/išsiųsta)"
         },
         "received": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Viso atsisiųsta",
+          "detailsTitle": "Viso atsisiųsta"
         },
         "sent": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Viso įkelta",
+          "detailsTitle": "Viso įkelta"
         },
         "size": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Failo dydis",
+          "detailsTitle": "Bendras pasirinkimo / failų dydis"
         },
         "state": {
           "columnTitle": "Būsena",
-          "detailsTitle": ""
+          "detailsTitle": "Užduoties būsena"
         },
         "time": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Pabaigos laikas",
+          "detailsTitle": "Laikas iki / nuo užbaigimo"
         },
         "type": {
-          "columnTitle": "",
-          "detailsTitle": ""
+          "columnTitle": "Tipas",
+          "detailsTitle": "Atsisiuntimo kliento tipas"
         },
         "upSpeed": {
           "columnTitle": "Aukštyn",
-          "detailsTitle": ""
+          "detailsTitle": "Įkėlimo greitis"
         }
       },
       "states": {
-        "downloading": "",
-        "queued": "",
-        "paused": "",
-        "completed": "",
-        "failed": "",
-        "processing": "",
-        "leeching": "",
-        "stalled": "",
+        "downloading": "Atsisiunčiama",
+        "queued": "Eilėje",
+        "paused": "Pristabdyta",
+        "completed": "Baigta",
+        "failed": "Nepavyko",
+        "processing": "Apdorojama",
+        "leeching": "Siurbiama",
+        "stalled": "Sustabdyta",
         "unknown": "Nežinoma",
-        "seeding": ""
+        "seeding": "Dalijamasi"
       },
       "actions": {
         "clients": {
-          "modalTitle": "",
-          "pause": "",
-          "resume": ""
+          "modalTitle": "Atsisiuntimo klientų sąrašas",
+          "pause": "Pristabdyti visus klientus/elementus",
+          "resume": "Tęsti visus klientus/elementus"
         },
         "client": {
-          "pause": "",
-          "resume": ""
+          "pause": "Pristabdyti klientą",
+          "resume": "Tęsti klientą"
         },
         "item": {
-          "pause": "",
-          "resume": "",
+          "pause": "Pristabdyti elementą",
+          "resume": "Tęsti elementą",
           "delete": {
-            "title": "",
-            "modalTitle": "",
-            "entry": "",
-            "entryAndFiles": ""
+            "title": "Ištrinti elementą",
+            "modalTitle": "Ar tikrai norite ištrinti šią užduotį?",
+            "entry": "Ištrinti įrašą",
+            "entryAndFiles": "Ištrinti įrašą ir failą (-us)"
           }
         }
       },
-      "globalRatio": ""
+      "globalRatio": "Bendras santykis"
     },
     "mediaReleases": {
       "name": "",
@@ -3216,7 +3216,7 @@
       }
     },
     "mediaRequests-requestList": {
-      "name": "",
+      "name": "Medijos užklausų sąrašas",
       "description": "Peržiūrėkite visų medijų užklausų iš \"Overseerr\" arba \"Jellyseerr\" sąrašą",
       "option": {
         "linksTargetNewTab": {
@@ -3230,14 +3230,14 @@
         }
       },
       "pending": {
-        "approve": "",
-        "approving": "",
-        "decline": ""
+        "approve": "Patvirtinti užklausą",
+        "approving": "Tvirtinama užklausa...",
+        "decline": "Atmesti užklausą"
       },
       "availability": {
         "unknown": "Nežinoma",
-        "pending": "",
-        "processing": "",
+        "pending": "Laukiama",
+        "processing": "Apdorojama",
         "requested": "",
         "partiallyAvailable": "Dalis",
         "available": "Galima",
@@ -3251,10 +3251,10 @@
         "failed": "",
         "completed": ""
       },
-      "toBeDetermined": ""
+      "toBeDetermined": "TBD"
     },
     "mediaRequests-requestStats": {
-      "name": "",
+      "name": "Medijos užklausų statistika",
       "description": "Statistikos apie jūsų medijų užklausas",
       "option": {},
       "titles": {
@@ -3262,16 +3262,16 @@
           "main": "Medijų statistikos",
           "approved": "Jau patvirtinta",
           "pending": "Laukia patvirtinimo",
-          "processing": "",
-          "declined": "",
-          "available": "",
+          "processing": "Apdorojama",
+          "declined": "Jau atmesta",
+          "available": "Jau prieinama",
           "tv": "TV užklausos",
           "movie": "Filmų užklausos",
           "total": "Iš viso"
         },
         "users": {
           "main": "Top vartotojai",
-          "requests": ""
+          "requests": "Užklausos"
         }
       }
     },
@@ -3364,20 +3364,20 @@
       "timeLeft": ""
     },
     "rssFeed": {
-      "name": "",
-      "description": "",
+      "name": "RSS srautai",
+      "description": "Stebėti ir rodyti vieną ar daugiau bendrų RSS, ATOM arba JSON srautų",
       "option": {
         "feedUrls": {
-          "label": ""
+          "label": "Srautų URL"
         },
         "enableRtl": {
-          "label": ""
+          "label": "Įgalinti RTL"
         },
         "textLinesClamp": {
-          "label": ""
+          "label": "Aprašymo eilučių apkarpymas"
         },
         "maximumAmountPosts": {
-          "label": ""
+          "label": "Įrašų skaičiaus riba"
         },
         "hideDescription": {
           "label": ""
@@ -4128,11 +4128,11 @@
   },
   "widgetPreview": {
     "toggle": {
-      "enabled": "",
-      "disabled": ""
+      "enabled": "Redagavimo režimas įjungtas",
+      "disabled": "Redagavimo režimas išjungtas"
     },
     "dimensions": {
-      "title": ""
+      "title": "Keisti matmenis"
     }
   },
   "board": {
@@ -4154,52 +4154,52 @@
       "edit": {
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Pakeitimai pritaikyti sėkmingai",
+            "message": "Lenta sėkmingai išsaugota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nepavyko pritaikyti pakeitimų",
+            "message": "Lentos išsaugoti nepavyko"
           }
         },
         "confirmLeave": {
-          "title": "",
-          "message": ""
+          "title": "Neišsaugoti pakeitimai",
+          "message": "Turite neišsaugotų pakeitimų, ar tikrai norite išeiti?"
         }
       },
       "oldImport": {
-        "label": "",
+        "label": "Importuoti iš homarr prieš 1.0.0",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Importavimas sėkmingas",
+            "message": "Lenta sėkmingai importuota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Importavimas nepavyko",
+            "message": "Lentos importuoti nepavyko, patikrinkite žurnalus dėl išsamesnės informacijos"
           }
         },
         "form": {
           "file": {
-            "label": "",
-            "invalidError": ""
+            "label": "Pasirinkite JSON failą",
+            "invalidError": "Netinkamas konfigūracijos failas"
           },
           "apps": {
             "label": "Programėlės",
             "avoidDuplicates": {
-              "label": "",
-              "description": ""
+              "label": "Vengti dublikatų",
+              "description": "Nepaiso programėlių, kai jau yra programėlė su tokiu pat href"
             },
             "onlyImportApps": {
-              "label": "",
-              "description": ""
+              "label": "Importuoti tik programėles",
+              "description": "Prideda tik programėles, lentą reikia perkurti rankiniu būdu"
             }
           },
           "name": {
-            "label": ""
+            "label": "Lentos pavadinimas"
           },
           "screenSize": {
-            "label": "",
+            "label": "Ekrano dydis",
             "description": "",
             "option": {
               "sm": "Mažas",
@@ -4208,16 +4208,16 @@
             }
           },
           "sidebarBehavior": {
-            "label": "",
-            "description": "",
+            "label": "Šoninės juostos elgsena",
+            "description": "Šoninės juostos buvo pašalintos 1.0, galite pasirinkti, kas turėtų nutikti su jose esančiais elementais.",
             "option": {
               "lastSection": {
-                "label": "",
-                "description": ""
+                "label": "Paskutinė sekcija",
+                "description": "Šoninė juosta bus rodoma po paskutine sekcija"
               },
               "removeItems": {
-                "label": "",
-                "description": ""
+                "label": "Pašalinti elementus",
+                "description": "Elementai, esantys šoninėje juostoje, bus pašalinti"
               }
             }
           }
@@ -4232,19 +4232,19 @@
     },
     "field": {
       "pageTitle": {
-        "label": ""
+        "label": "Puslapio pavadinimas"
       },
       "metaTitle": {
-        "label": ""
+        "label": "Meta pavadinimas"
       },
       "logoImageUrl": {
-        "label": ""
+        "label": "Logotipo paveikslėlio URL"
       },
       "faviconImageUrl": {
-        "label": ""
+        "label": "Favicon paveikslėlio URL"
       },
       "backgroundImageUrl": {
-        "label": "",
+        "label": "Fono paveikslėlio URL",
         "placeholder": "",
         "group": {
           "your": "",
@@ -4252,49 +4252,49 @@
         }
       },
       "backgroundImageAttachment": {
-        "label": "",
+        "label": "Fono paveikslėlio priedas",
         "option": {
           "fixed": {
-            "label": "",
-            "description": ""
+            "label": "Fiksuotas",
+            "description": "Fonas lieka toje pačioje pozicijoje."
           },
           "scroll": {
-            "label": "",
-            "description": ""
+            "label": "Slinkimas",
+            "description": "Fonas slenka su pele."
           }
         }
       },
       "backgroundImageRepeat": {
-        "label": "",
+        "label": "Fono paveikslėlio kartojimas",
         "option": {
           "repeat": {
-            "label": "",
-            "description": ""
+            "label": "Kartoti",
+            "description": "Paveikslėlis kartojamas tiek, kiek reikia, kad užpildytų visą fono paveikslėlio piešimo sritį."
           },
           "no-repeat": {
-            "label": "",
-            "description": ""
+            "label": "Nekartoti",
+            "description": "Paveikslėlis nekartojamas ir gali neužpildyti visos erdvės."
           },
           "repeat-x": {
-            "label": "",
-            "description": ""
+            "label": "Kartoti X",
+            "description": "Tas pats kaip 'Kartoti', bet tik horizontalioje ašyje."
           },
           "repeat-y": {
-            "label": "",
-            "description": ""
+            "label": "Kartoti Y",
+            "description": "Tas pats kaip 'Kartoti', bet tik vertikalioje ašyje."
           }
         }
       },
       "backgroundImageSize": {
-        "label": "",
+        "label": "Fono paveikslėlio dydis",
         "option": {
           "cover": {
-            "label": "",
-            "description": ""
+            "label": "Uždengti",
+            "description": "Keičia paveikslėlio mastelį kuo mažesnį, kad padengtų visą langą, apkarpant perteklinę erdvę."
           },
           "contain": {
-            "label": "",
-            "description": ""
+            "label": "Tilpti",
+            "description": "Keičia paveikslėlio mastelį kuo didesnį jo konteineryje, neapkarpant ir neištempiant."
           }
         }
       },
@@ -4305,7 +4305,7 @@
         "label": "Antrinė spalva"
       },
       "opacity": {
-        "label": ""
+        "label": "Nepermatomumas"
       },
       "iconColor": {
         "label": ""
@@ -4314,11 +4314,11 @@
         "label": ""
       },
       "customCss": {
-        "label": "",
-        "description": "",
+        "label": "Individualus CSS šiai lentai",
+        "description": "Be to, pritaikykite savo prietaisų skydelį naudodami CSS, rekomenduojama tik patyrusiems vartotojams",
         "customClassesAlert": {
-          "title": "",
-          "description": ""
+          "title": "Individualios klasės",
+          "description": "Galite pridėti individualių klasių prie lentos elementų išplėstinėse kiekvieno elemento parinktyse ir naudoti jas aukščiau esančiame individualiame CSS."
         }
       },
       "disableStatus": {
@@ -4326,7 +4326,7 @@
         "description": ""
       },
       "columnCount": {
-        "label": ""
+        "label": "Stulpelių skaičius"
       },
       "itemRadius": {
         "label": "",
@@ -4344,21 +4344,21 @@
       },
       "isPublic": {
         "label": "Vieša",
-        "description": ""
+        "description": "Viešos lentos yra prieinamos visiems, net ir be paskyros."
       }
     },
     "content": {
-      "metaTitle": ""
+      "metaTitle": "{boardName} lenta"
     },
     "setting": {
-      "title": "",
+      "title": "Nustatymai {boardName} lentai",
       "section": {
         "general": {
           "title": "Bendras",
-          "unrecognizedLink": ""
+          "unrecognizedLink": "Pateikta nuoroda neatpažinta ir nebus peržiūrėta, ji vis tiek gali veikti."
         },
         "layout": {
-          "title": "",
+          "title": "Išdėstymas",
           "responsive": {
             "title": "",
             "action": {
@@ -4367,72 +4367,72 @@
           }
         },
         "background": {
-          "title": ""
+          "title": "Fonas"
         },
         "appearance": {
           "title": ""
         },
         "customCss": {
-          "title": ""
+          "title": "Individualus CSS"
         },
         "behavior": {
           "title": ""
         },
         "access": {
-          "title": "",
+          "title": "Prieigos kontrolė",
           "permission": {
             "item": {
               "view": {
                 "label": "Žiūrėti lentą"
               },
               "modify": {
-                "label": ""
+                "label": "Keisti lentą"
               },
               "full": {
-                "label": ""
+                "label": "Visa prieiga"
               }
             }
           }
         },
         "dangerZone": {
-          "title": "",
+          "title": "Pavojinga zona",
           "action": {
             "rename": {
-              "label": "",
-              "description": "",
-              "button": "",
+              "label": "Pervardyti lentą",
+              "description": "Pakeitus pavadinimą, nutrūks visos nuorodos į šią lentą.",
+              "button": "Keisti pavadinimą",
               "modal": {
-                "title": ""
+                "title": "Pervardyti lentą"
               }
             },
             "visibility": {
-              "label": "",
+              "label": "Keisti lentos matomumą",
               "description": {
-                "public": "",
-                "private": ""
+                "public": "Ši lenta šiuo metu yra vieša.",
+                "private": "Ši lenta šiuo metu yra privati."
               },
               "button": {
-                "public": "",
-                "private": ""
+                "public": "Padaryti privačią",
+                "private": "Padaryti viešą"
               },
               "confirm": {
                 "public": {
-                  "title": "",
-                  "description": ""
+                  "title": "Padaryti lentą privačią",
+                  "description": "Ar tikrai norite padaryti šią lentą privačią? Tai paslėps lentą nuo viešumos. Nuorodos svečiams nutrūks."
                 },
                 "private": {
-                  "title": "",
-                  "description": ""
+                  "title": "Padaryti lentą viešą",
+                  "description": "Ar tikrai norite padaryti šią lentą viešą? Tai padarys lentą prieinamą visiems."
                 }
               }
             },
             "delete": {
-              "label": "",
-              "description": "",
-              "button": "",
+              "label": "Ištrinti šią lentą",
+              "description": "Ištrynus lentą, kelio atgal nėra. Prašome būti tikri.",
+              "button": "Ištrinti šią lentą",
               "confirm": {
                 "title": "Ištrinti lentą",
-                "description": ""
+                "description": "Ar tikrai norite ištrinti šią lentą? Tai visam laikui ištrins lentą ir visą jos turinį."
               }
             }
           }
@@ -4487,15 +4487,15 @@
     }
   },
   "management": {
-    "metaTitle": "",
+    "metaTitle": "Valdymas",
     "title": {
-      "morning": "",
-      "afternoon": "",
-      "evening": ""
+      "morning": "Labas rytas, {username}",
+      "afternoon": "Laba diena, {username}",
+      "evening": "Labas vakaras, {username}"
     },
     "notFound": {
-      "title": "",
-      "text": ""
+      "title": "Nerasta",
+      "text": "Nepavyko rasti prašomo ištekliaus"
     },
     "error": {
       "title": "",
@@ -4507,27 +4507,27 @@
         "home": "Pagrindinis",
         "boards": "Lentos",
         "apps": "Programėlės",
-        "integrations": "",
+        "integrations": "Integracijos",
         "customWidgets": "",
-        "searchEngies": "",
-        "medias": "",
+        "searchEngies": "Paieškos sistemos",
+        "medias": "Medijos",
         "users": {
           "label": "Vartotojai",
           "items": {
             "manage": "Valdyti",
             "invites": "Pakvietimai",
-            "groups": ""
+            "groups": "Grupės"
           }
         },
         "tools": {
           "label": "Įrankiai",
           "items": {
-            "docker": "",
+            "docker": "Docker",
             "kubernetes": "",
-            "logs": "",
+            "logs": "Žurnalai",
             "api": "",
             "certificates": "",
-            "tasks": "",
+            "tasks": "Užduotys",
             "backup": ""
           }
         },
@@ -4536,12 +4536,12 @@
           "label": "Pagalba",
           "items": {
             "documentation": "Dokumentacija",
-            "submitIssue": "",
+            "submitIssue": "Pateikti problemą",
             "discord": "Bendruomenės Discord",
-            "sourceCode": ""
+            "sourceCode": "Pirminis kodas"
           }
         },
-        "about": ""
+        "about": "Apie"
       }
     },
     "page": {
@@ -4550,17 +4550,17 @@
           "board": "Lentos",
           "user": "Vartotojai",
           "invite": "Pakvietimai",
-          "integration": "",
+          "integration": "Integracijos",
           "app": "Programėlės",
-          "group": "",
+          "group": "Grupės",
           "searchEngine": "",
           "media": ""
         },
         "statisticLabel": {
           "boards": "Lentos",
-          "resources": "",
-          "authentication": "",
-          "authorization": ""
+          "resources": "Ištekliai",
+          "authentication": "Autentifikacija",
+          "authorization": "Autorizacija"
         },
         "heroBanner": {
           "title": "",
@@ -4571,19 +4571,19 @@
         "title": "Jūsų lentos",
         "action": {
           "new": {
-            "label": ""
+            "label": "Nauja lenta"
           },
           "open": {
-            "label": ""
+            "label": "Atidaryti lentą"
           },
           "settings": {
             "label": "Nustatymai"
           },
           "setHomeBoard": {
-            "label": "",
+            "label": "Nustatyti kaip pagrindinę lentą",
             "badge": {
               "label": "Pagrindinis",
-              "tooltip": ""
+              "tooltip": "Ši lenta bus rodoma kaip jūsų pagrindinė lenta"
             }
           },
           "setMobileHomeBoard": {
@@ -4600,13 +4600,13 @@
             "label": "Ištrinti visam laikui",
             "confirm": {
               "title": "Ištrinti lentą",
-              "description": ""
+              "description": "Ar tikrai norite ištrinti {name} lentą?"
             }
           }
         },
         "visibility": {
-          "public": "",
-          "private": ""
+          "public": "Ši lenta yra vieša",
+          "private": "Ši lenta yra privati"
         },
         "noResults": {
           "title": ""
@@ -4622,16 +4622,16 @@
         }
       },
       "media": {
-        "includeFromAllUsers": ""
+        "includeFromAllUsers": "Įtraukti mediją iš visų vartotojų"
       },
       "user": {
-        "back": "",
-        "fieldsDisabledExternalProvider": "",
+        "back": "Atgal į vartotojus",
+        "fieldsDisabledExternalProvider": "Kai kurie laukai yra išjungti, nes juos valdo išorinis autentifikacijos teikėjas.",
         "setting": {
           "general": {
             "title": "Bendras",
             "item": {
-              "language": "",
+              "language": "Kalba ir regionas",
               "board": {
                 "title": "",
                 "type": {
@@ -4640,8 +4640,8 @@
                 }
               },
               "search": "",
-              "firstDayOfWeek": "",
-              "accessibility": "",
+              "firstDayOfWeek": "Pirmoji savaitės diena",
+              "accessibility": "Pritaikymas neįgaliesiems",
               "onboardingTours": {
                 "title": "",
                 "description": "",
@@ -4673,48 +4673,48 @@
           "title": "Vartotojai"
         },
         "edit": {
-          "metaTitle": ""
+          "metaTitle": "Redaguoti vartotoją {username}"
         },
         "create": {
           "metaTitle": "Sukurti vartotoją",
-          "title": "",
+          "title": "Sukurti naują vartotoją",
           "step": {
             "personalInformation": {
-              "label": ""
+              "label": "Asmeninė informacija"
             },
             "security": {
               "label": "Apsauga"
             },
             "groups": {
-              "label": "",
-              "title": "",
-              "description": ""
+              "label": "Grupės",
+              "title": "Pasirinkite visas grupes, kurių narys turėtų būti vartotojas",
+              "description": "Grupė {everyoneGroup} priskirta visiems vartotojams ir negali būti pašalinta."
             },
             "review": {
-              "label": ""
+              "label": "Peržiūra"
             },
             "completed": {
-              "title": ""
+              "title": "Vartotojas sukurtas"
             },
             "error": {
-              "title": ""
+              "title": "Vartotojo kūrimas nepavyko"
             }
           },
           "action": {
-            "createAnother": "",
-            "back": ""
+            "createAnother": "Sukurti kitą vartotoją",
+            "back": "Grįžti į vartotojų sąrašą"
           }
         },
         "invite": {
           "title": "Tvarkyti naudotojų kvietimus",
           "action": {
             "new": {
-              "title": "",
+              "title": "Naujas kvietimas",
               "description": "Pasibaigus galiojimo laikui, kvietimas nebegalios ir kvietimo gavėjas negalės sukurti paskyros."
             },
             "copy": {
-              "title": "",
-              "description": "",
+              "title": "Kopijuoti kvietimą",
+              "description": "Jūsų kvietimas sugeneruotas. Uždarius šį modalą, <b>nebegalėsite kopijuoti šios nuorodos.</b> Jei nebenorite kviesti to asmens, galite bet kada ištrinti šį kvietimą.",
               "link": "Kvietimo nuoroda",
               "button": ""
             },

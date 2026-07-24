@@ -154,23 +154,23 @@
     "name": "Lietotājs",
     "page": {
       "login": {
-        "title": "",
-        "subtitle": ""
+        "title": "Piesakieties savā kontā",
+        "subtitle": "Laipni lūgti! Lūdzu, ievadiet savus akreditācijas datus"
       },
       "invite": {
         "title": "Pievienoties Homarr",
-        "subtitle": "",
-        "description": ""
+        "subtitle": "Laipni lūgti Homarr! Lūdzu, izveidojiet savu kontu",
+        "description": "Jūs uzaicināja {username}"
       },
       "init": {
-        "title": "",
-        "subtitle": ""
+        "title": "Jauna Homarr instalācija",
+        "subtitle": "Lūdzu, izveidojiet sākotnējo administratora lietotāju"
       }
     },
     "field": {
       "email": {
         "label": "E-pasts",
-        "verified": ""
+        "verified": "Apstiprināts"
       },
       "username": {
         "label": "Lietotājvārds"
@@ -193,10 +193,10 @@
         "label": "Iepriekšējā parole"
       },
       "homeBoard": {
-        "label": ""
+        "label": "Sākuma dēlis"
       },
       "pingIconsEnabled": {
-        "label": ""
+        "label": "Izmantot ikonas pingiem"
       },
       "enableRightClickOnWidgets": {
         "label": "",
@@ -213,25 +213,25 @@
       }
     },
     "error": {
-      "usernameTaken": ""
+      "usernameTaken": "Lietotājvārds jau aizņemts"
     },
     "action": {
       "login": {
         "label": "Pieslēgties",
-        "labelWith": "",
+        "labelWith": "Pieteikties ar {provider}",
         "notification": {
           "success": {
-            "title": "",
+            "title": "Pieteikšanās veiksmīga",
             "message": "Jūs esat veiksmīgi pieteicies"
           },
           "error": {
             "title": "Pieteikšanās neizdevās",
-            "message": ""
+            "message": "Jūsu pieteikšanās neizdevās"
           }
         },
         "forgotPassword": {
-          "label": "",
-          "description": ""
+          "label": "Aizmirsāt paroli?",
+          "description": "Administrators var izmantot šo komandu, lai atiestatītu jūsu paroli:"
         }
       },
       "register": {
@@ -239,11 +239,11 @@
         "notification": {
           "success": {
             "title": "Konts izveidots",
-            "message": ""
+            "message": "Lūdzu, piesakieties, lai turpinātu"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Konta izveide neizdevās",
+            "message": "Jūsu kontu nevarēja izveidot"
           }
         }
       },
@@ -262,10 +262,10 @@
       "changeHomeBoard": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Sākuma dēlis veiksmīgi nomainīts"
           },
           "error": {
-            "message": ""
+            "message": "Nevar nomainīt sākuma dēli"
           }
         }
       },
@@ -282,20 +282,20 @@
       "changeFirstDayOfWeek": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Nedēļas pirmā diena veiksmīgi nomainīta"
           },
           "error": {
-            "message": ""
+            "message": "Nevar nomainīt nedēļas pirmo dienu"
           }
         }
       },
       "changePingIconsEnabled": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Pinga ikonas veiksmīgi pārslēgtas"
           },
           "error": {
-            "message": ""
+            "message": "Nevar pārslēgt pinga ikonas"
           }
         }
       },
@@ -311,29 +311,29 @@
       },
       "manageAvatar": {
         "changeImage": {
-          "label": "",
+          "label": "Mainīt attēlu",
           "notification": {
             "success": {
-              "message": ""
+              "message": "Attēls veiksmīgi nomainīts"
             },
             "error": {
-              "message": ""
+              "message": "Nevar nomainīt attēlu"
             },
             "toLarge": {
-              "title": "",
-              "message": ""
+              "title": "Attēls ir pārāk liels",
+              "message": "Maksimālais attēla izmērs ir {size}"
             }
           }
         },
         "removeImage": {
-          "label": "",
-          "confirm": "",
+          "label": "Noņemt attēlu",
+          "confirm": "Vai tiešām vēlaties noņemt attēlu?",
           "notification": {
             "success": {
-              "message": ""
+              "message": "Attēls veiksmīgi noņemts"
             },
             "error": {
-              "message": ""
+              "message": "Nevar noņemt attēlu"
             }
           }
         }
@@ -341,34 +341,34 @@
       "editProfile": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Profils veiksmīgi atjaunināts"
           },
           "error": {
-            "message": ""
+            "message": "Nevar atjaunināt profilu"
           }
         }
       },
       "delete": {
-        "label": "",
-        "description": "",
-        "confirm": ""
+        "label": "Dzēst lietotāju neatgriezeniski",
+        "description": "Dzēš šo lietotāju, ieskaitot viņa preferences. Dēļi netiks dzēsti. Lietotājs netiks informēts.",
+        "confirm": "Vai esat pārliecināts, ka vēlaties dzēst lietotāju {username} ar viņa preferencēm?"
       },
       "select": {
-        "label": "",
-        "notFound": ""
+        "label": "Atlasīt lietotāju",
+        "notFound": "Lietotājs nav atrasts"
       },
       "transfer": {
-        "label": ""
+        "label": "Atlasīt jauno īpašnieku"
       }
     }
   },
   "group": {
-    "title": "",
-    "name": "",
-    "search": "",
+    "title": "Grupas",
+    "name": "Grupa",
+    "search": "Atrast grupu",
     "field": {
       "name": "Nosaukums",
-      "members": "",
+      "members": "Dalībnieki",
       "homeBoard": {
         "label": "",
         "description": ""
@@ -383,8 +383,8 @@
         "title": "Administrators",
         "item": {
           "admin": {
-            "label": "",
-            "description": ""
+            "label": "Administrators",
+            "description": "Dalībniekiem ar šo atļauju ir pilna piekļuve visām funkcijām un iestatījumiem"
           }
         }
       },
@@ -392,20 +392,20 @@
         "title": "Lietotnes",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Izveidot lietotnes",
+            "description": "Atļaut dalībniekiem izveidot lietotnes"
           },
           "use-all": {
-            "label": "",
-            "description": ""
+            "label": "Izmantot visas lietotnes",
+            "description": "Atļaut dalībniekiem pievienot jebkuras lietotnes saviem dēļiem"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modificēt visas lietotnes",
+            "description": "Atļaut dalībniekiem modificēt visas lietotnes"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Pilna lietotņu piekļuve",
+            "description": "Atļaut dalībniekiem pārvaldīt, izmantot un dzēst jebkuru lietotni"
           }
         }
       },
@@ -413,165 +413,165 @@
         "title": "Dēļi",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Izveidot dēļus",
+            "description": "Atļaut dalībniekiem izveidot dēļus"
           },
           "view-all": {
-            "label": "",
-            "description": ""
+            "label": "Skatīt visus dēļus",
+            "description": "Atļaut dalībniekiem skatīt visus dēļus"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modificēt visus dēļus",
+            "description": "Atļaut dalībniekiem modificēt visus dēļus (neietver piekļuves kontroli un bīstamo zonu)"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Pilna dēļu piekļuve",
+            "description": "Atļaut dalībniekiem skatīt, modificēt un dzēst visus dēļus (ieskaitot piekļuves kontroli un bīstamo zonu)"
           }
         }
       },
       "integration": {
-        "title": "",
+        "title": "Integrācijas",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Izveidot integrācijas",
+            "description": "Atļaut dalībniekiem izveidot integrācijas"
           },
           "use-all": {
-            "label": "",
-            "description": ""
+            "label": "Izmantot visas integrācijas",
+            "description": "Atļauj dalībniekiem pievienot jebkuras integrācijas saviem dēļiem"
           },
           "interact-all": {
-            "label": "",
-            "description": ""
+            "label": "Mijiedarboties ar jebkuru integrāciju",
+            "description": "Atļaut dalībniekiem mijiedarboties ar jebkuru integrāciju"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Pilna integrāciju piekļuve",
+            "description": "Atļaut dalībniekiem pārvaldīt, izmantot un mijiedarboties ar jebkuru integrāciju"
           }
         }
       },
       "media": {
-        "title": "",
+        "title": "Multimediji",
         "item": {
           "upload": {
-            "label": "",
-            "description": ""
+            "label": "Augšupielādēt multimedijus",
+            "description": "Atļaut dalībniekiem augšupielādēt multimedijus"
           },
           "view-all": {
-            "label": "",
-            "description": ""
+            "label": "Skatīt visus multimedijus",
+            "description": "Atļaut dalībniekiem skatīt visus multimedijus"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Pilna multivides piekļuve",
+            "description": "Atļaut dalībniekiem pārvaldīt un dzēst jebkuru multividi"
           }
         }
       },
       "other": {
-        "title": "",
+        "title": "Cits",
         "item": {
           "view-logs": {
-            "label": "",
-            "description": ""
+            "label": "Skatīt žurnālus",
+            "description": "Atļaut dalībniekiem skatīt žurnālus"
           }
         }
       },
       "search-engine": {
-        "title": "",
+        "title": "Meklētājprogrammas",
         "item": {
           "create": {
-            "label": "",
-            "description": ""
+            "label": "Izveidot meklētājprogrammas",
+            "description": "Atļaut dalībniekiem izveidot meklētājprogrammas"
           },
           "modify-all": {
-            "label": "",
-            "description": ""
+            "label": "Modificēt visas meklētājprogrammas",
+            "description": "Atļaut dalībniekiem modificēt visas meklētājprogrammas"
           },
           "full-all": {
-            "label": "",
-            "description": ""
+            "label": "Pilna meklētājprogrammu piekļuve",
+            "description": "Atļaut dalībniekiem pārvaldīt un dzēst jebkuru meklētājprogrammu"
           }
         }
       }
     },
     "memberNotice": {
-      "mixed": "",
-      "external": ""
+      "mixed": "Daži dalībnieki ir no ārējiem pakalpojumu sniedzējiem un tos šeit nevar pārvaldīt",
+      "external": "Visi dalībnieki ir no ārējiem pakalpojumu sniedzējiem un tos šeit nevar pārvaldīt"
     },
     "reservedNotice": {
-      "message": ""
+      "message": "Šī grupa ir rezervēta sistēmas lietošanai un ierobežo dažas darbības. <checkoutDocs></checkoutDocs>"
     },
     "action": {
       "create": {
-        "label": "",
+        "label": "Jauna grupa",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupa tika veiksmīgi izveidota"
           },
           "error": {
-            "message": ""
+            "message": "Grupu nevarēja izveidot"
           }
         }
       },
       "transfer": {
-        "label": "",
-        "description": "",
-        "confirm": "",
+        "label": "Nodot īpašumtiesības",
+        "description": "Nodot šīs grupas īpašumtiesības citam lietotājam.",
+        "confirm": "Vai esat pārliecināts, ka vēlaties nodot īpašumtiesības grupai {name} lietotājam {username}?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupa {group} veiksmīgi nodota {user}"
           },
           "error": {
-            "message": ""
+            "message": "Nevar nodot īpašumtiesības"
           }
         }
       },
       "addMember": {
-        "label": ""
+        "label": "Pievienot dalībnieku"
       },
       "removeMember": {
-        "label": "",
-        "confirm": ""
+        "label": "Noņemt dalībnieku",
+        "confirm": "Vai esat pārliecināts, ka vēlaties noņemt {user} no šīs grupas?"
       },
       "delete": {
-        "label": "",
-        "description": "",
-        "confirm": "",
+        "label": "Dzēst grupu",
+        "description": "Kad grupa tiek dzēsta, atgriešanās vairs nav iespējama. Lūdzu, esiet pārliecināts.",
+        "confirm": "Vai esat pārliecināts, ka vēlaties dzēst grupu {name}?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupa {name} veiksmīgi dzēsta"
           },
           "error": {
-            "message": ""
+            "message": "Nevar dzēst grupu {name}"
           }
         }
       },
       "changePermissions": {
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Atļaujas saglabātas",
+            "message": "Atļaujas ir veiksmīgi saglabātas"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Atļaujas nav saglabātas",
+            "message": "Atļaujas nav saglabātas"
           }
         }
       },
       "update": {
         "notification": {
           "success": {
-            "message": ""
+            "message": "Grupa {name} tika veiksmīgi saglabāta"
           },
           "error": {
-            "message": ""
+            "message": "Nevar saglabāt grupu {name}"
           }
         }
       },
       "select": {
-        "label": "",
-        "notFound": ""
+        "label": "Atlasīt grupu",
+        "notFound": "Grupa nav atrasta"
       },
       "settings": {
         "board": {
@@ -609,47 +609,47 @@
       "list": {
         "title": "Lietotnes",
         "noResults": {
-          "title": "",
-          "action": ""
+          "title": "Vēl nav nevienas lietotnes",
+          "action": "Izveidojiet savu pirmo lietotni"
         }
       },
       "create": {
-        "title": "",
+        "title": "Jauna lietotne",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Izveide veiksmīga",
+            "message": "Lietotne tika veiksmīgi izveidota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Izveide neizdevās",
+            "message": "Lietotni nevarēja izveidot"
           }
         }
       },
       "edit": {
-        "title": "",
+        "title": "Rediģēt lietotni",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Izmaiņas veiksmīgi piemērotas",
+            "message": "Lietotne tika veiksmīgi saglabāta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nevar piemērot izmaiņas",
+            "message": "Lietotni nevarēja saglabāt"
           }
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Dzēst lietotni",
+        "message": "Vai esat pārliecināts, ka vēlaties dzēst lietotni {name}?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Dzēšana veiksmīga",
+            "message": "Lietotne tika veiksmīgi dzēsta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Dzēšana neizdevās",
+            "message": "Nevar dzēst lietotni"
           }
         }
       }
@@ -659,10 +659,10 @@
         "label": "Nosaukums"
       },
       "description": {
-        "label": ""
+        "label": "Apraksts"
       },
       "url": {
-        "label": ""
+        "label": "Url"
       },
       "useDifferentUrlForPing": {
         "checkbox": {
@@ -673,8 +673,8 @@
     },
     "action": {
       "select": {
-        "label": "",
-        "notFound": "",
+        "label": "Atlasīt lietotni",
+        "notFound": "Lietotne nav atrasta",
         "search": "",
         "noResults": "",
         "action": "",
@@ -896,22 +896,22 @@
   "integration": {
     "page": {
       "list": {
-        "title": "",
-        "search": "",
+        "title": "Integrācijas",
+        "search": "Meklēt integrācijas",
         "noResults": {
-          "title": ""
+          "title": "Vēl nav nevienas integrācijas"
         }
       },
       "create": {
-        "title": "",
+        "title": "Jauna {name} integrācija",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Izveide veiksmīga",
+            "message": "Integrācija tika veiksmīgi izveidota"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Izveide neizdevās",
+            "message": "Integrāciju nevarēja izveidot"
           }
         },
         "app": {
@@ -931,15 +931,15 @@
         }
       },
       "edit": {
-        "title": "",
+        "title": "Rediģēt {name} integrāciju",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Izmaiņas veiksmīgi piemērotas",
+            "message": "Integrācija tika veiksmīgi saglabāta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Nevar piemērot izmaiņas",
+            "message": "Integrāciju nevarēja saglabāt"
           }
         },
         "app": {
@@ -951,16 +951,16 @@
         }
       },
       "delete": {
-        "title": "",
-        "message": "",
+        "title": "Dzēst integrāciju",
+        "message": "Vai esat pārliecināts, ka vēlaties dzēst integrāciju {name}?",
         "notification": {
           "success": {
-            "title": "",
-            "message": ""
+            "title": "Dzēšana veiksmīga",
+            "message": "Integrācija tika veiksmīgi dzēsta"
           },
           "error": {
-            "title": "",
-            "message": ""
+            "title": "Dzēšana neizdevās",
+            "message": "Nevar dzēst integrāciju"
           }
         }
       }
@@ -970,7 +970,7 @@
         "label": "Nosaukums"
       },
       "url": {
-        "label": ""
+        "label": "Url"
       },
       "attemptSearchEngineCreation": {
         "label": "",
@@ -991,7 +991,7 @@
       }
     },
     "action": {
-      "create": ""
+      "create": "Jauna integrācija"
     },
     "grid": {
       "widgetCount": "",
@@ -1031,8 +1031,8 @@
     },
     "testConnection": {
       "action": {
-        "create": "",
-        "edit": ""
+        "create": "Testēt savienojumu un izveidot",
+        "edit": "Testēt savienojumu un saglabāt"
       },
       "error": {
         "common": {
@@ -1160,71 +1160,71 @@
           }
         }
       },
-      "alertNotice": "",
+      "alertNotice": "Saglabāšanas poga ir iespējota, kad ir izveidots veiksmīgs savienojums",
       "notification": {
         "success": {
-          "title": "",
-          "message": ""
+          "title": "Savienojums veiksmīgs",
+          "message": "Savienojums tika veiksmīgi izveidots"
         },
         "invalidUrl": {
           "title": "Nederīgs URL",
-          "message": ""
+          "message": "URL nav derīgs"
         },
         "secretNotDefined": {
-          "title": "",
-          "message": ""
+          "title": "Trūkst akreditācijas datu",
+          "message": "Netika norādīti visi akreditācijas dati"
         },
         "invalidCredentials": {
-          "title": "",
-          "message": ""
+          "title": "Nederīgi akreditācijas dati",
+          "message": "Akreditācijas dati ir nederīgi"
         },
         "commonError": {
-          "title": "",
-          "message": ""
+          "title": "Savienojums neizdevās",
+          "message": "Savienojumu nevarēja izveidot"
         },
         "badRequest": {
-          "title": "",
-          "message": ""
+          "title": "Slikts pieprasījums",
+          "message": "Pieprasījums bija nepareizi veidots"
         },
         "unauthorized": {
-          "title": "",
-          "message": ""
+          "title": "Neautorizēts",
+          "message": "Iespējams, nepareizi akreditācijas dati"
         },
         "forbidden": {
-          "title": "",
-          "message": ""
+          "title": "Aizliegts",
+          "message": "Iespējams, trūkst atļauju"
         },
         "notFound": {
-          "title": "",
-          "message": ""
+          "title": "Nav atrasts",
+          "message": "Iespējams, nepareizs url vai ceļš"
         },
         "internalServerError": {
-          "title": "",
-          "message": ""
+          "title": "Iekšēja servera kļūda",
+          "message": "Serveris saskārās ar kļūdu"
         },
         "serviceUnavailable": {
-          "title": "",
-          "message": ""
+          "title": "Pakalpojums nav pieejams",
+          "message": "Serveris pašlaik nav pieejams"
         },
         "connectionAborted": {
-          "title": "",
-          "message": ""
+          "title": "Savienojums pārtraukts",
+          "message": "Savienojums tika pārtraukts"
         },
         "domainNotFound": {
-          "title": "",
-          "message": ""
+          "title": "Domēns nav atrasts",
+          "message": "Domēnu nevarēja atrast"
         },
         "connectionRefused": {
-          "title": "",
-          "message": ""
+          "title": "Savienojums atteikts",
+          "message": "Savienojums tika atteikts"
         },
         "invalidJson": {
-          "title": "",
-          "message": ""
+          "title": "Nederīgs JSON",
+          "message": "Atbilde nebija derīgs JSON"
         },
         "wrongPath": {
-          "title": "",
-          "message": ""
+          "title": "Nepareizs ceļš",
+          "message": "Ceļš, iespējams, nav pareizs"
         },
         "tooManyRequests": {
           "title": "",
@@ -1233,29 +1233,29 @@
       }
     },
     "secrets": {
-      "title": "",
-      "lastUpdated": "",
+      "title": "Noslēpumi",
+      "lastUpdated": "Pēdējo reizi atjaunināts {date}",
       "notSet": {
         "label": "",
         "tooltip": ""
       },
-      "secureNotice": "",
+      "secureNotice": "Šo noslēpumu nevar iegūt pēc izveidošanas",
       "reset": {
-        "title": "",
-        "message": ""
+        "title": "Atiestatīt noslēpumu",
+        "message": "Vai esat pārliecināts, ka vēlaties atiestatīt šo noslēpumu?"
       },
       "noSecretsRequired": {
-        "segmentTitle": "",
-        "text": ""
+        "segmentTitle": "Nav noslēpumu",
+        "text": "Šai integrācijai nav nepieciešami noslēpumi"
       },
       "kind": {
         "username": {
           "label": "Lietotājvārds",
-          "newLabel": ""
+          "newLabel": "Jauns lietotājvārds"
         },
         "apiKey": {
-          "label": "",
-          "newLabel": ""
+          "label": "API atslēga",
+          "newLabel": "Jauna API atslēga"
         },
         "password": {
           "label": "Parole",
@@ -1316,9 +1316,9 @@
       }
     },
     "permission": {
-      "use": "",
-      "interact": "",
-      "full": ""
+      "use": "Atlasiet integrācijas vienumos",
+      "interact": "Mijiedarboties ar integrācijām",
+      "full": "Pilna integrāciju piekļuve"
     },
     "audiobookshelf": {
       "name": "",
@@ -1358,8 +1358,8 @@
     }
   },
   "media": {
-    "plural": "",
-    "search": "",
+    "plural": "Multimediji",
+    "search": "Atrast multividi",
     "field": {
       "name": "Nosaukums",
       "size": "Lielums",
@@ -1367,31 +1367,31 @@
     },
     "action": {
       "upload": {
-        "label": "",
-        "file": "",
+        "label": "Augšupielādēt multividi",
+        "file": "Izvēlēties failu",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Multivide tika veiksmīgi augšupielādēta"
           },
           "error": {
-            "message": ""
+            "message": "Multividi nevarēja augšupielādēt"
           }
         }
       },
       "delete": {
-        "label": "",
-        "description": "",
+        "label": "Dzēst multividi",
+        "description": "Vai esat pārliecināts, ka vēlaties dzēst multividi <bName></bName>?",
         "notification": {
           "success": {
-            "message": ""
+            "message": "Multivide tika veiksmīgi dzēsta"
           },
           "error": {
-            "message": ""
+            "message": "Multividi nevarēja dzēst"
           }
         }
       },
       "copy": {
-        "label": ""
+        "label": "Kopēt URL"
       },
       "open": {
         "label": ""
@@ -1403,41 +1403,41 @@
   },
   "common": {
     "success": "",
-    "beta": "",
+    "beta": "Beta",
     "error": "Kļūda",
     "action": {
       "add": "Pievienot",
       "apply": "Lietot",
-      "backToOverview": "",
+      "backToOverview": "Atpakaļ uz pārskatu",
       "skip": "",
       "change": "",
       "create": "Izveidot",
       "createAnother": "",
       "edit": "Rediģēt",
-      "import": "",
+      "import": "Importēt",
       "insert": "Ievietot",
       "remove": "Noņemt",
       "save": "Saglabāt",
       "saveChanges": "Saglabāt izmaiņas",
       "cancel": "Atcelt",
       "delete": "Dzēst",
-      "discard": "",
+      "discard": "Atmest",
       "close": "",
       "confirm": "Apstipriniet",
-      "continue": "",
+      "continue": "Turpināt",
       "previous": "Iepriekšējais",
       "next": "Nākamais",
-      "checkoutDocs": "",
+      "checkoutDocs": "Skatīt dokumentāciju",
       "checkLogs": "",
       "tryAgain": "Mēģiniet vēlreiz",
-      "loading": "",
+      "loading": "Notiek ielāde",
       "show": "",
       "hide": ""
     },
-    "here": "",
+    "here": "šeit",
     "iconPicker": {
-      "label": "",
-      "header": "",
+      "label": "Ikonas URL",
+      "header": "Rakstiet nosaukumu vai objektus, lai filtrētu ikonas... Homarr pārmeklēs {countIcons} ikonas jūsu vietā.",
       "headerLoading": "",
       "noResults": "",
       "error": ""
@@ -1450,54 +1450,54 @@
       }
     },
     "information": {
-      "min": "",
-      "max": "",
-      "days": "",
-      "hours": "",
-      "minutes": ""
+      "min": "Min",
+      "max": "Maks",
+      "days": "Dienas",
+      "hours": "Stundas",
+      "minutes": "Minūtes"
     },
     "notification": {
       "create": {
-        "success": "",
-        "error": ""
+        "success": "Izveide veiksmīga",
+        "error": "Izveide neizdevās"
       },
       "delete": {
-        "success": "",
-        "error": ""
+        "success": "Dzēšana veiksmīga",
+        "error": "Dzēšana neizdevās"
       },
       "update": {
-        "success": "",
-        "error": ""
+        "success": "Izmaiņas veiksmīgi piemērotas",
+        "error": "Nevar piemērot izmaiņas"
       },
       "transfer": {
-        "success": "",
-        "error": ""
+        "success": "Nodošana veiksmīga",
+        "error": "Nodošana neizdevās"
       }
     },
     "multiSelect": {
-      "placeholder": ""
+      "placeholder": "Izvēlieties vienu vai vairākas vērtības"
     },
     "multiText": {
-      "placeholder": "",
-      "addLabel": ""
+      "placeholder": "Pievienot vairāk vērtību",
+      "addLabel": "Pievienot {value}"
     },
     "select": {
-      "placeholder": "",
+      "placeholder": "Izvēlēties vērtību",
       "badge": {
-        "recommended": ""
+        "recommended": "Ieteicams"
       }
     },
     "userAvatar": {
       "menu": {
-        "switchToDarkMode": "",
-        "switchToLightMode": "",
-        "management": "",
+        "switchToDarkMode": "Pārslēgt uz tumšo režīmu",
+        "switchToLightMode": "Pārslēgt uz gaišo režīmu",
+        "management": "Pārvaldība",
         "docker": "",
         "preferences": "Jūsu iestatījumi",
-        "logout": "",
+        "logout": "Izrakstīties",
         "login": "Pieslēgties",
-        "homeBoard": "",
-        "loggedOut": "",
+        "homeBoard": "Jūsu sākuma dēlis",
+        "loggedOut": "Izrakstījies",
         "updateAvailable": ""
       }
     },
@@ -1508,8 +1508,8 @@
     "applications": "",
     "services": "",
     "preview": {
-      "show": "",
-      "hide": ""
+      "show": "Rādīt priekšskatījumu",
+      "hide": "Paslēpt priekšskatījumu"
     },
     "zod": {
       "errors": {
@@ -1519,7 +1519,7 @@
           "startsWith": "Šim laukam jāsākas ar {startsWith}",
           "endsWith": "Šim laukam jābeidzas ar {endsWith}",
           "includes": "Šajā laukā jāiekļauj {includes}",
-          "invalidEmail": ""
+          "invalidEmail": "Šim laukam jābūt derīgai e-pasta adresei"
         },
         "tooSmall": {
           "string": "Šim laukam jābūt vismaz {minimum} rakstzīmju garam",
@@ -1530,13 +1530,13 @@
           "number": "Šim laukam jābūt mazākam vai vienādam ar {maximum}"
         },
         "custom": {
-          "passwordsDoNotMatch": "",
-          "passwordRequirements": "",
-          "boardAlreadyExists": "",
-          "invalidFileType": "",
+          "passwordsDoNotMatch": "Paroles nesakrīt",
+          "passwordRequirements": "Parole neatbilst prasībām",
+          "boardAlreadyExists": "Dēlis ar šādu nosaukumu jau pastāv",
+          "invalidFileType": "Nederīgs faila tips, sagaidīts {expected}",
           "invalidFileName": "",
-          "fileTooLarge": "",
-          "invalidConfiguration": "",
+          "fileTooLarge": "Fails ir pārāk liels, maksimālais izmērs ir {maxSize}",
+          "invalidConfiguration": "Nederīga konfigurācija",
           "groupNameTaken": ""
         }
       }
@@ -1551,8 +1551,8 @@
   "section": {
     "dynamic": {
       "action": {
-        "create": "",
-        "remove": ""
+        "create": "Jauna dinamiskā sadaļa",
+        "remove": "Noņemt dinamisko sadaļu"
       },
       "option": {
         "title": {
@@ -1566,8 +1566,8 @@
         }
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Noņemt dinamisko sadaļu",
+        "message": "Vai esat pārliecināts, ka vēlaties noņemt šo dinamisko sadaļu? Vienumi tiks pārvietoti uz to pašu atrašanās vietu vecāku sadaļā."
       }
     },
     "category": {
@@ -1577,30 +1577,30 @@
         }
       },
       "action": {
-        "create": "",
-        "edit": "",
-        "remove": "",
+        "create": "Jauna kategorija",
+        "edit": "Pārdēvēt kategoriju",
+        "remove": "Noņemt kategoriju",
         "moveUp": "Virzīt augšup",
         "moveDown": "Virzīt lejup",
-        "createAbove": "",
-        "createBelow": "",
+        "createAbove": "Jauna kategorija augšā",
+        "createBelow": "Jauna kategorija apakšā",
         "openAllInNewTabs": ""
       },
       "create": {
-        "title": "",
-        "submit": ""
+        "title": "Jauna kategorija",
+        "submit": "Pievienot kategoriju"
       },
       "remove": {
-        "title": "",
-        "message": ""
+        "title": "Noņemt kategoriju",
+        "message": "Vai esat pārliecināts, ka vēlaties noņemt kategoriju {name}?"
       },
       "edit": {
-        "title": "",
-        "submit": ""
+        "title": "Pārdēvēt kategoriju",
+        "submit": "Pārdēvēt kategoriju"
       },
       "menu": {
         "label": {
-          "create": "",
+          "create": "Jauna kategorija",
           "changePosition": "Mainīt pozīciju",
           "settings": ""
         }
@@ -1613,12 +1613,12 @@
   },
   "item": {
     "action": {
-      "create": "",
-      "import": "",
-      "edit": "",
-      "moveResize": "",
-      "duplicate": "",
-      "remove": ""
+      "create": "Jauns vienums",
+      "import": "Importēt vienumu",
+      "edit": "Rediģēt vienumu",
+      "moveResize": "Pārvietot / mainīt izmēru vienumam",
+      "duplicate": "Dublēt vienumu",
+      "remove": "Noņemt vienumu"
     },
     "menu": {
       "label": {
@@ -1635,12 +1635,12 @@
       }
     },
     "create": {
-      "title": "",
+      "title": "Izvēlieties pievienojamo vienumu",
       "search": "",
-      "addToBoard": ""
+      "addToBoard": "Pievienot dēlim"
     },
     "moveResize": {
-      "title": "",
+      "title": "Pārvietot / mainīt izmēru vienumam",
       "field": {
         "width": {
           "label": "Platums"
@@ -1649,15 +1649,15 @@
           "label": "Augstums"
         },
         "xOffset": {
-          "label": ""
+          "label": "X nobīde"
         },
         "yOffset": {
-          "label": ""
+          "label": "Y nobīde"
         }
       }
     },
     "edit": {
-      "title": "",
+      "title": "Rediģēt vienumu",
       "tab": {
         "widget": "",
         "app": ""
@@ -1666,18 +1666,18 @@
         "propagationNotice": ""
       },
       "advancedOptions": {
-        "label": "",
-        "title": ""
+        "label": "Papildu opcijas",
+        "title": "Papildu vienumu opcijas"
       },
       "field": {
         "integrations": {
-          "label": ""
+          "label": "Integrācijas"
         },
         "title": {
           "label": ""
         },
         "customCssClasses": {
-          "label": ""
+          "label": "Pielāgotas css klases"
         },
         "borderColor": {
           "label": ""
@@ -1685,8 +1685,8 @@
       }
     },
     "remove": {
-      "title": "",
-      "message": ""
+      "title": "Noņemt vienumu",
+      "message": "Vai esat pārliecināts, ka vēlaties noņemt šo vienumu?"
     }
   },
   "widget": {
@@ -1698,17 +1698,17 @@
       "loadError": ""
     },
     "app": {
-      "name": "",
-      "description": "",
+      "name": "Lietotne",
+      "description": "Iegulst lietotni dēlī.",
       "option": {
         "appId": {
-          "label": ""
+          "label": "Izvēlēties lietotni"
         },
         "openInNewTab": {
           "label": "Atvērt jaunā cilnē"
         },
         "showTitle": {
-          "label": ""
+          "label": "Rādīt lietotnes nosaukumu"
         },
         "pingEnabled": {
           "label": ""
@@ -1734,17 +1734,17 @@
       },
       "error": {
         "notFound": {
-          "label": "",
-          "tooltip": ""
+          "label": "Nav lietotnes",
+          "tooltip": "Jums nav izvēlēta derīga lietotne"
         }
       }
     },
     "bookmarks": {
-      "name": "",
-      "description": "",
+      "name": "Grāmatzīmes",
+      "description": "Parāda vairākas lietotņu saites",
       "option": {
         "title": {
-          "label": ""
+          "label": "Nosaukums"
         },
         "layout": {
           "label": "Izkārtojums",
@@ -1756,7 +1756,7 @@
               "label": "Vertikāli"
             },
             "grid": {
-              "label": ""
+              "label": "Režģis"
             },
             "gridHorizontal": {
               "label": ""
@@ -1779,8 +1779,8 @@
           "label": ""
         },
         "items": {
-          "label": "",
-          "add": ""
+          "label": "Grāmatzīmes",
+          "add": "Pievienot grāmatzīmi"
         }
       }
     },
@@ -1794,8 +1794,8 @@
       }
     },
     "dnsHoleSummary": {
-      "name": "",
-      "description": "",
+      "name": "DNS cauruma kopsavilkums",
+      "description": "Parāda jūsu DNS cauruma kopsavilkumu",
       "option": {
         "layout": {
           "label": "Izkārtojums",
@@ -1807,28 +1807,28 @@
               "label": "Vertikāli"
             },
             "grid": {
-              "label": ""
+              "label": "Režģis"
             }
           }
         },
         "usePiHoleColors": {
-          "label": ""
+          "label": "Izmantot Pi-Hole krāsas"
         }
       },
       "error": {
-        "internalServerError": "",
-        "integrationsDisconnected": ""
+        "internalServerError": "Neizdevās iegūt DNS cauruma kopsavilkumu",
+        "integrationsDisconnected": "Nav datu, visas integrācijas ir atvienotas"
       },
       "data": {
         "adsBlockedToday": "Šodien bloķēti",
         "adsBlockedTodayPercentage": "Šodien bloķēti",
         "dnsQueriesToday": "Pieprasījumi šodien",
-        "domainsBeingBlocked": ""
+        "domainsBeingBlocked": "Domēni bloķēšanas sarakstā"
       },
       "domainsTooltip": ""
     },
     "dnsHoleControls": {
-      "name": "",
+      "name": "DNS cauruma vadības elementi",
       "description": "Vadiet PiHole vai AdGuard no sava informācijas paneļa",
       "option": {
         "layout": {
@@ -1841,62 +1841,62 @@
               "label": "Vertikāli"
             },
             "grid": {
-              "label": ""
+              "label": "Režģis"
             }
           }
         },
         "showToggleAllButtons": {
-          "label": ""
+          "label": "Rādīt Pārslēgt Visas pogas"
         }
       },
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Neizdevās vadīt DNS caurumu"
       },
       "controls": {
-        "enableAll": "",
-        "disableAll": "",
-        "setTimer": "",
-        "set": "",
+        "enableAll": "Iespējot visu",
+        "disableAll": "Atspējot visu",
+        "setTimer": "Iestatīt taimeri",
+        "set": "Iestatīt",
         "enabled": "Iespējots",
         "disabled": "Atspējots",
-        "processing": "",
-        "disconnected": "",
-        "hours": "",
-        "minutes": "",
-        "unlimited": ""
+        "processing": "Apstrādā",
+        "disconnected": "Atvienots",
+        "hours": "Stundas",
+        "minutes": "Minūtes",
+        "unlimited": "Atstāt tukšu, lai neierobežotu"
       }
     },
     "clock": {
-      "name": "",
+      "name": "Datums un laiks",
       "description": "Rāda pašreizējo datumu un laiku.",
       "option": {
         "customTitleToggle": {
-          "label": "",
-          "description": ""
+          "label": "Pielāgots nosaukums/pilsētas attēlojums",
+          "description": "Parādiet pielāgotu nosaukumu vai pilsētas/valsts nosaukumu pulksteņa augšpusē."
         },
         "customTitle": {
-          "label": ""
+          "label": "Nosaukums"
         },
         "is24HourFormat": {
-          "label": "",
-          "description": ""
+          "label": "24 stundu formāts",
+          "description": "Izmantot 24 stundu formātu, nevis 12 stundu formātu"
         },
         "showSeconds": {
-          "label": ""
+          "label": "Rādīt sekundes"
         },
         "useCustomTimezone": {
-          "label": ""
+          "label": "Izmantot fiksētu laika joslu"
         },
         "timezone": {
           "label": "Laika zona",
-          "description": ""
+          "description": "Izvēlieties laika joslu atbilstoši IANA standartam"
         },
         "showDate": {
-          "label": ""
+          "label": "Rādīt datumu"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Datuma formāts",
+          "description": "Kā datumam jāizskatās"
         },
         "customTimeFormat": {
           "label": "",
@@ -1953,7 +1953,7 @@
     },
     "notebook": {
       "name": "Piezīmes",
-      "description": "",
+      "description": "Vienkāršs piezīmju bloka logrīks, kas atbalsta markdown",
       "option": {
         "showToolbar": {
           "label": "Rādīt rīkjoslu, lai palīdzētu rakstīt markdown tekstu"
@@ -2052,7 +2052,7 @@
       "saveFailed": ""
     },
     "iframe": {
-      "name": "",
+      "name": "iFrame",
       "description": "Iegult jebkuru saturu no interneta. Dažas vietnes var ierobežot piekļuvi.",
       "option": {
         "embedUrl": {
@@ -2087,32 +2087,32 @@
         }
       },
       "error": {
-        "noUrl": "",
+        "noUrl": "Nav norādīts iFrame URL",
         "unsupportedProtocol": "",
         "noBrowerSupport": "Jūsu pārlūkprogramma neatbalsta iframe. Lūdzu, atjauniniet pārlūkprogrammu."
       }
     },
     "smartHome-entityState": {
-      "name": "",
-      "description": "",
+      "name": "Vienības stāvoklis",
+      "description": "Parādīt vienības stāvokli un pēc izvēles to pārslēgt",
       "option": {
         "entityId": {
           "label": "Vienības ID"
         },
         "displayName": {
-          "label": ""
+          "label": "Parādāmais nosaukums"
         },
         "entityUnit": {
-          "label": ""
+          "label": "Vienības mērvienība"
         },
         "clickable": {
-          "label": ""
+          "label": "Noklikšķināms"
         }
       }
     },
     "smartHome-executeAutomation": {
-      "name": "",
-      "description": "",
+      "name": "Izpildīt automatizāciju",
+      "description": "Aktivizēt automatizāciju ar vienu klikšķi",
       "option": {
         "displayName": {
           "label": "Parādāmais nosaukums"
@@ -2203,7 +2203,7 @@
     },
     "calendar": {
       "name": "Kalendārs",
-      "description": "",
+      "description": "Rādīt notikumus no jūsu integrācijām kalendāra skatā noteiktā relatīvā laika periodā",
       "duration": {
         "allDay": ""
       },
@@ -2211,16 +2211,16 @@
         "releaseType": {
           "label": "Radarr laiduma tips",
           "options": {
-            "inCinemas": "",
-            "digitalRelease": "",
-            "physicalRelease": ""
+            "inCinemas": "Kinoteātros",
+            "digitalRelease": "Digitālā izlaišana",
+            "physicalRelease": "Fiziskā izlaišana"
           }
         },
         "filterPastMonths": {
-          "label": ""
+          "label": "Sākt no"
         },
         "filterFutureMonths": {
-          "label": ""
+          "label": "Beigt pie"
         },
         "showUnmonitored": {
           "label": ""
@@ -2232,7 +2232,7 @@
       "description": "Rāda pašreizējo laikapstākļu informāciju par iestatīto atrašanās vietu.",
       "option": {
         "isFormatFahrenheit": {
-          "label": ""
+          "label": "Temperatūra pēc Fārenheita"
         },
         "disableTemperatureDecimals": {
           "label": ""
@@ -2248,18 +2248,18 @@
           "label": "Laikapstākļu atrašānās vieta"
         },
         "showCity": {
-          "label": ""
+          "label": "Rādīt pilsētu"
         },
         "hasForecast": {
-          "label": ""
+          "label": "Rādīt prognozi"
         },
         "forecastDayCount": {
-          "label": "",
-          "description": ""
+          "label": "Prognozes dienu skaits",
+          "description": "Ja logrīks nav pietiekami plats, tiek rādīts mazāk dienu"
         },
         "dateFormat": {
-          "label": "",
-          "description": ""
+          "label": "Datuma formāts",
+          "description": "Kā datumam jāizskatās"
         }
       },
       "currentWindSpeed": "",
@@ -2289,16 +2289,16 @@
     },
     "indexerManager": {
       "name": "Indeksētāja pārvaldnieka statuss",
-      "description": "",
+      "description": "Jūsu indeksētāju statuss",
       "option": {
         "openIndexerSiteInNewTab": {
-          "label": ""
+          "label": "Atvērt indeksētāja vietni jaunā cilnē"
         }
       },
       "title": "Indexer pārvaldnieks",
       "testAll": "Pārbaudīt visu",
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Neizdevās iegūt indeksētāju statusu"
       }
     },
     "healthMonitoring": {
@@ -2343,22 +2343,22 @@
         }
       },
       "popover": {
-        "information": "",
-        "processor": "",
-        "memory": "",
-        "memoryAvailable": "",
-        "version": "",
+        "information": "Informācija",
+        "processor": "Procesors: {cpuModelName}",
+        "memory": "Atmiņa: {memory} GiB",
+        "memoryAvailable": "Pieejams: {memoryAvailable} GiB ({percent}%)",
+        "version": "Versija: {version}",
         "uptime": "",
-        "loadAverage": "",
-        "minute": "",
-        "minutes": "",
-        "used": "",
+        "loadAverage": "Vidējā slodze:",
+        "minute": "1 minūte",
+        "minutes": "<b>{count}</b> minūtes",
+        "used": "Izmantots",
         "available": "Pieejams",
-        "lastSeen": ""
+        "lastSeen": "Pēdējais statusa atjauninājums: {lastSeen}"
       },
       "memory": {},
       "error": {
-        "internalServerError": ""
+        "internalServerError": "Neizdevās iegūt veselības statusu"
       },
       "cluster": {
         "summary": {
@@ -2659,9 +2659,9 @@
     },
     "common": {
       "location": {
-        "query": "",
-        "latitude": "",
-        "longitude": "",
+        "query": "Pilsēta / pasta indekss",
+        "latitude": "Platums",
+        "longitude": "Garums",
         "disabledTooltip": "",
         "unknownLocation": "",
         "search": "Meklēt",

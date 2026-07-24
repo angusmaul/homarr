@@ -1907,14 +1907,14 @@
           "description": "Usa ISO 8601 per formattare la data (questo sovrascriverà altre opzioni)"
         },
         "showWeather": {
-          "label": "",
-          "description": ""
+          "label": "Mostra meteo",
+          "description": "Mostra una piccola icona meteo animata e la temperatura nell'angolo della scheda"
         },
         "weatherLocation": {
-          "label": ""
+          "label": "Località meteo"
         },
         "isWeatherFormatFahrenheit": {
-          "label": ""
+          "label": "Usa i gradi Fahrenheit"
         }
       }
     },
